@@ -416,10 +416,11 @@ export function criarSom() {
     return enabled;
   }
 
-  function mundo(n, segundos = 1) {
+  // n = timbre; fundura (0 a 7) deixa a melodia mais lenta e grave conforme se entra na fase
+  function mundo(n, segundos = 1, fundura = n) {
     const next = clamp(Math.floor(Number(n) || 0), 0, 7);
     const duration = clamp(Number(segundos) || 0, 0, 12);
-    applyAgeForWorld(next, duration);
+    applyAgeForWorld(fundura, duration);
     if (ctx && worldBuses.length) {
       const now = ctx.currentTime;
       for (let i = 0; i < worldBuses.length; i++) ramp(worldBuses[i].gain, i === next ? 1 : 0, duration);
@@ -485,6 +486,18 @@ export function criarSom() {
     ramp(musicBus.gain, NIVEL_MUSICA * 0.14, 1.25);
   }
 
+  function chegada() {
+    if (!ctx || !enabled) return;
+    const now = ctx.currentTime + 0.03;
+    [57, 60, 64, 69, 72, 76].forEach((n, i) => effectTone(midiHz(n + 12), now + i * 0.11, 0.9, 0.05, 'triangle'));
+  }
+
+  function compra() {
+    if (!ctx || !enabled) return;
+    const now = ctx.currentTime + 0.02;
+    [76, 81, 88].forEach((n, i) => effectTone(midiHz(n), now + i * 0.07, 0.4, 0.05, 'sine'));
+  }
+
   function volta() {
     ending = false;
     phraseIndex = 0;
@@ -517,6 +530,8 @@ export function criarSom() {
     salto,
     pouso,
     fim,
+    chegada,
+    compra,
     volta
   });
 }

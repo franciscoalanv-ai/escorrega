@@ -1,21 +1,40 @@
 // Cada mundo é uma linha de dados. k = curvatura da pista (0 plana, + tubo, - planetoide).
-export const TAM = 320;            // metros por mundo
+// pele = desenho do chão (pista.js), feat = o que aparece no céu (ceu.js), som = timbre (som.js).
+export const TAM = 290;            // metros por mundo
 export const VAO = [-24, 40];      // começo e fim do salto em volta da fronteira
-export const MUNDOS = [
-  { id: 'anel',     pt: 'No anel de um planeta',  en: 'On a planet’s ring',      k: 0,     larg: 6,  g: 20, relevo: 0,
-    ceu: ['#04050d', '#151a3d', '#474a86'], luz: '#cdd6ff', po: '#dfe6ff', obst: 'asteroide', deco: 'gelo',   voa: 'pedra',    arco: 2.0, arcoCor: '#8f9be0', cor: ['#3a3350', '#a7b6ee', '#8088c0'] },
-  { id: 'dunas',    pt: 'Na pele do planeta',     en: 'On the planet’s skin',    k: 0,     larg: 6.5,g: 22, relevo: 7,
-    ceu: ['#4c2148', '#d4603f', '#ffc489'], luz: '#ffd9ae', po: '#ffd8a8', obst: 'rocha',     deco: 'mesa',   voa: 'balao',    arco: 1.6, arcoCor: '#8c3b34', cor: ['#5a2630', '#b4523c', '#e8825a'] },
-  { id: 'mar',      pt: 'No fundo do mar',        en: 'At the bottom of the sea',k: .022,  larg: 6.5,g: 13, relevo: 4,
-    ceu: ['#7fe3d6', '#12788f', '#07415c'], luz: '#bff5ee', po: '#d6fffa', obst: 'ourico',    deco: 'alga',   voa: 'medusa',   arco: 2.2, arcoCor: '#d8e6d8', cor: ['#22204a', '#1f8f6e', '#f29ac0'] },
-  { id: 'fazenda',  pt: 'Na fazenda',             en: 'On the farm',             k: 0,     larg: 5.5,g: 22, relevo: 3,
-    ceu: ['#4f7fb4', '#f0b184', '#ffe2ac'], luz: '#ffedc4', po: '#fff0c0', obst: 'feno',      deco: 'arvore', voa: 'lampiao',  arco: 9.0, arcoCor: '#6b4028', cor: ['#5b3d22', '#5d7a34', '#f06a4e'] },
-  { id: 'planetoide',pt:'Num planeta pequeno',    en: 'On a very small planet',  k: -.034, larg: 6,  g: 12,relevo: 0,
-    ceu: ['#0e0830', '#4d2b8c', '#d074b8'], luz: '#e6c4ff', po: '#ffd0f4', obst: 'cristal',   deco: 'cogumelo',voa: 'ilha',    arco: 1.0, arcoCor: '#5fd8d0', cor: ['#251650', '#58c8c4', '#9a6fd8'] },
-  { id: 'bacteria', pt: 'Dentro de uma bactéria', en: 'Inside a bacterium',      k: .115,  larg: 17, g: 20, relevo: 0,
-    ceu: ['#0a3a34', '#1f9476', '#c2f2b4'], luz: '#d8ffd8', po: '#e4ffd0', obst: 'ameba',     deco: 'flagelo',voa: 'ribossomo',arco: 2.0, arcoCor: '#9be8b0', cor: ['#0b3a3e', '#7fe0a0', '#c8f0a0'] },
-  { id: 'arteria',  pt: 'Dentro de alguém',       en: 'Inside someone',          k: .125,  larg: 15, g: 21, relevo: 0,
-    ceu: ['#38040f', '#a51d34', '#ff9a7c'], luz: '#ffd2c4', po: '#ffc4b4', obst: 'plaqueta',  deco: 'vilo',   voa: 'hemacia',  arco: 2.0, arcoCor: '#ffd9c4', cor: ['#3a0a20', '#e06a6a', '#d8283c'] },
-  { id: 'garrafa',  pt: 'Dentro de uma garrafa',  en: 'Inside a bottle',         k: .105,  larg: 16, g: 18, relevo: 0,
-    ceu: ['#04101c', '#0f4854', '#8edcc8'], luz: '#d4fff2', po: '#e0fff6', obst: 'rolha',     deco: 'bolha',  voa: 'barco',    arco: 2.0, arcoCor: '#c8fff0', cor: ['#3a2a22', '#8fe0d0', '#f4eed8'] },
-];
+const W = (pt, en, o) => ({ pt, en, relevo: 0, arco: 2, som: 0, ...o });
+export const MUNDOS = {
+  anel: W('No anel do planeta', 'On the planet’s ring', { pele: 0, feat: 0, k: 0, larg: 6, g: 20, som: 0, ceu: ['#04050d', '#151a3d', '#474a86'], luz: '#cdd6ff', po: '#dfe6ff', obst: 'asteroide', deco: 'gelo', voa: 'pedra', arcoCor: '#8f9be0', cor: ['#3a3350', '#a7b6ee', '#8088c0'] }),
+  dunas: W('Planeta vermelho', 'Red planet', { pele: 1, feat: 1, k: 0, larg: 6.5, g: 22, relevo: 7, som: 1, arco: 1.6, ceu: ['#4c2148', '#d4603f', '#ffc489'], luz: '#ffd9ae', po: '#ffd8a8', obst: 'rocha', deco: 'mesa', voa: 'balao', arcoCor: '#8c3b34', cor: ['#5a2630', '#b4523c', '#e8825a'] }),
+  planetoide: W('Planeta dos cogumelos', 'Mushroom planet', { pele: 4, feat: 4, k: -.034, larg: 6, g: 12, som: 4, arco: 1, ceu: ['#0e0830', '#4d2b8c', '#d074b8'], luz: '#e6c4ff', po: '#ffd0f4', obst: 'cristal', deco: 'cogumelo', voa: 'ilha', arcoCor: '#5fd8d0', cor: ['#251650', '#58c8c4', '#9a6fd8'] }),
+  estrela: W('Na superfície de uma estrela', 'On the surface of a star', { pele: 8, feat: 8, k: -.017, larg: 6.5, g: 22, som: 7, ceu: ['#02030f', '#0a2a6b', '#8fd4ff'], luz: '#e2f6ff', po: '#c8f0ff', obst: 'cristal', deco: 'chama', voa: 'chama', arcoCor: '#b8ecff', cor: ['#101a4a', '#7fd0ff', '#d8f6ff'] }),
+  buraco: W('Dentro do buraco negro', 'Inside the black hole', { pele: 9, feat: 5, k: .11, larg: 16, g: 19, som: 2, ceu: ['#04020c', '#24104e', '#ff9ad0'], luz: '#ffd8f6', po: '#ffd0ff', obst: 'asteroide', deco: 'gelo', voa: 'estrelinha', arcoCor: '#ff8fd0', cor: ['#140c2c', '#9a6cff', '#ffc0ea'] }),
+
+  cabelo: W('No meio do cabelo', 'Lost in the hair', { pele: 10, feat: 3, k: -.012, larg: 5.5, g: 22, som: 3, denso: 1, ceu: ['#3f7fc0', '#8fc0e0', '#ffe2c4'], luz: '#fff2e2', po: '#ffffff', obst: 'piolho', deco: 'fio', voa: 'caspa', arcoCor: '#3a2218', cor: ['#3a2430', '#40261a', '#fbf4ec'] }),
+  pele: W('Na pele', 'On the skin', { pele: 11, feat: 3, k: 0, larg: 6.5, g: 22, relevo: 4, som: 1, ceu: ['#2f86c8', '#8fd0ea', '#ffe6cc'], luz: '#fff0dc', po: '#e8fbff', obst: 'crosta', deco: 'pelo', voa: 'gota', arcoCor: '#5a3424', cor: ['#4a1a1e', '#5a3424', '#a8e2f6'] }),
+  garganta: W('Descendo a garganta', 'Down the throat', { pele: 12, feat: 5, k: .115, larg: 16, g: 20, som: 5, ceu: ['#3a0818', '#b8405c', '#ffb0a8'], luz: '#ffe0d8', po: '#fff0e8', obst: 'brocolis', deco: 'vilo', voa: 'pipoca', arcoCor: '#fff4e6', cor: ['#1f4a24', '#f08a90', '#fff2cc'] }),
+  estomago: W('No estômago', 'In the stomach', { pele: 13, feat: 5, k: .03, larg: 6.5, g: 20, relevo: 3, som: 5, ceu: ['#4a1030', '#a8406a', '#e4e08a'], luz: '#ffe8c8', po: '#eaff9a', obst: 'osso', deco: 'vilo', voa: 'bolha', arcoCor: '#e88ca0', cor: ['#3a1e30', '#e87a98', '#c8f06a'] }),
+  bacteria: W('Dentro de uma bactéria', 'Inside a bacterium', { pele: 5, feat: 5, k: .115, larg: 17, g: 20, som: 5, ceu: ['#0a3a34', '#1f9476', '#c2f2b4'], luz: '#d8ffd8', po: '#e4ffd0', obst: 'ameba', deco: 'flagelo', voa: 'ribossomo', arcoCor: '#9be8b0', cor: ['#0b3a3e', '#7fe0a0', '#c8f0a0'] }),
+  arteria: W('Na artéria, rumo ao coração', 'In the artery, towards the heart', { pele: 6, feat: 5, k: .125, larg: 15, g: 21, som: 6, ceu: ['#38040f', '#a51d34', '#ff9a7c'], luz: '#ffd2c4', po: '#ffc4b4', obst: 'plaqueta', deco: 'vilo', voa: 'hemacia', arcoCor: '#ffd9c4', cor: ['#3a0a20', '#e06a6a', '#d8283c'] }),
+
+  ondas: W('Em cima das ondas', 'On top of the waves', { pele: 14, feat: 3, k: 0, larg: 6.5, g: 21, relevo: 6, som: 1, ceu: ['#1f5f9e', '#6fb8dc', '#ffe0c0'], luz: '#fff2dc', po: '#ffffff', obst: 'rocha', deco: 'gelo', voa: 'gaivota', arcoCor: '#d8485a', cor: ['#22303e', '#dff2fa', '#ffffff'] }),
+  mar: W('No recife', 'In the reef', { pele: 2, feat: 2, k: .022, larg: 6.5, g: 14, relevo: 4, som: 2, ceu: ['#7fe3d6', '#12788f', '#07415c'], luz: '#bff5ee', po: '#d6fffa', obst: 'ourico', deco: 'alga', voa: 'medusa', arcoCor: '#d8e6d8', cor: ['#22204a', '#1f8f6e', '#f29ac0'] }),
+  abismo: W('No abismo', 'In the abyss', { pele: 15, feat: 5, k: .032, larg: 6, g: 14, relevo: 5, som: 2, ceu: ['#01030a', '#04142e', '#0b3a5c'], luz: '#8fd8ff', po: '#6ff0ff', obst: 'ourico', deco: 'chamine', voa: 'medusa', arcoCor: '#3ad8e8', cor: ['#1a1238', '#1c5a78', '#6ff0ff'] }),
+  baleia: W('Dentro da baleia', 'Inside the whale', { pele: 16, feat: 5, k: .1, larg: 17, g: 19, som: 6, ceu: ['#1a0a2e', '#6a2a6e', '#f0a0b0'], luz: '#ffdce8', po: '#d8f0ff', obst: 'barril', deco: 'vilo', voa: 'peixe', arcoCor: '#fff0dc', cor: ['#3a2418', '#c86a9a', '#8fd0e8'] }),
+  garrafa: W('Dentro da garrafa', 'Inside the bottle', { pele: 7, feat: 7, k: .105, larg: 16, g: 18, som: 7, ceu: ['#04101c', '#0f4854', '#8edcc8'], luz: '#d4fff2', po: '#e0fff6', obst: 'rolha', deco: 'bolha', voa: 'barco', arcoCor: '#c8fff0', cor: ['#3a2a22', '#8fe0d0', '#f4eed8'] }),
+
+  fazenda: W('No terreiro', 'In the farmyard', { pele: 3, feat: 3, k: 0, larg: 5.5, g: 22, relevo: 3, som: 3, arco: 9, casa: 1, ceu: ['#4f7fb4', '#f0b184', '#ffe2ac'], luz: '#ffedc4', po: '#fff0c0', obst: 'feno', deco: 'arvore', voa: 'lampiao', arcoCor: '#6b4028', cor: ['#5b3d22', '#5d7a34', '#f06a4e'] }),
+  milharal: W('No milharal, de noite', 'In the corn, at night', { pele: 17, feat: 10, k: 0, larg: 5.2, g: 22, relevo: 1.5, som: 0, arco: 5, denso: 1, ceu: ['#050a22', '#12285a', '#4a6a9a'], luz: '#a8c4ff', po: '#d8ff7a', obst: 'feno', deco: 'milho', voa: 'lampiao', arcoCor: '#3a2a1e', cor: ['#241a1e', '#3f7a48', '#ff9a4a'] }),
+  formigueiro: W('No formigueiro', 'In the ant nest', { pele: 18, feat: 5, k: .12, larg: 15, g: 21, som: 3, ceu: ['#1a0c06', '#6a3c20', '#e8a868'], luz: '#ffdcae', po: '#ffd8a0', obst: 'formiga', deco: 'raiz', voa: 'folha', arcoCor: '#8a5a34', cor: ['#22100c', '#b07a4a', '#6fae4a'] }),
+  maca: W('Dentro da maçã', 'Inside the apple', { pele: 19, feat: 5, k: .115, larg: 16, g: 20, som: 5, ceu: ['#7a1a1e', '#e8c890', '#fff6d8'], luz: '#fffbe6', po: '#ffffff', obst: 'semente', deco: 'bolha', voa: 'minhoca', arcoCor: '#d83a3a', cor: ['#2e140c', '#e6efb0', '#ef8a9a'] }),
+  nuvem: W('Em cima das nuvens', 'On top of the clouds', { pele: 20, feat: 11, k: 0, larg: 6.5, g: 15, relevo: 7, som: 4, ceu: ['#3f6fc0', '#f2a6b8', '#ffe8d2'], luz: '#fff0ee', po: '#ffffff', obst: 'trovoada', deco: 'nuvem', voa: 'balao', arcoCor: '#ffffff', cor: ['#3a3a5c', '#fff2f4', '#f0605a'] }),
+
+  cobertor: W('Embaixo do cobertor', 'Under the blanket', { pele: 21, feat: 5, k: .02, larg: 6.5, g: 21, relevo: 6, som: 4, ceu: ['#141033', '#4a3a78', '#e0a0a8'], luz: '#ffdfe6', po: '#ffe8f4', obst: 'botao', deco: 'almofada', voa: 'folha', arcoCor: '#f0d8e4', cor: ['#2a1c3e', '#f0e6f2', '#ffffff'] }),
+  lavadora: W('Dentro da máquina de lavar', 'Inside the washing machine', { pele: 22, feat: 5, k: .11, larg: 16, g: 19, som: 5, ceu: ['#0c2a4a', '#4f9cc4', '#e2f4fa'], luz: '#eefaff', po: '#ffffff', obst: 'prendedor', deco: 'espuma', voa: 'meia', arcoCor: '#d6e6ee', cor: ['#1f2440', '#f6f2ff', '#e8607c'] }),
+  meias: W('Planeta das meias sozinhas', 'Planet of the lonely socks', { pele: 23, feat: 4, k: -.034, larg: 6, g: 12, som: 0, ceu: ['#1c1440', '#7a4f9e', '#f4b0b8'], luz: '#ffe4ee', po: '#ffe0f0', obst: 'novelo', deco: 'meia', voa: 'meia', arcoCor: '#7fd0c4', cor: ['#2c1a3c', '#7fd0c4', '#f27c8e'] }),
+  vidro: W('Dentro da ampulheta', 'Inside the hourglass', { pele: 24, feat: 5, k: .105, larg: 16, g: 23, som: 7, ceu: ['#2a1838', '#a8607c', '#ffd8c8'], luz: '#ffeae0', po: '#ffd8c8', obst: 'concha', deco: 'coluna', voa: 'pedra', arcoCor: '#7a4438', cor: ['#35182c', '#7a4438', '#ffc4b4'] }),
+  piano: W('Nas teclas do piano', 'On the piano keys', { pele: 25, feat: 7, k: 0, larg: 6.5, g: 22, som: 0, arco: 7, ceu: ['#0a0a1c', '#3a2348', '#b0607a'], luz: '#fff0f4', po: '#ffd8e8', obst: 'tecla', deco: 'metronomo', voa: 'nota', arcoCor: '#7a3348', cor: ['#14101e', '#7a3348', '#8fd8e8'] }),
+  vinil: W('No sulco do disco', 'In the record’s groove', { pele: 26, feat: 5, k: -.006, larg: 6.5, g: 22, som: 1, arco: 1.1, ceu: ['#0c0620', '#5a2470', '#ff8c9c'], luz: '#ffd8e8', po: '#ffc0e0', obst: 'poeira', deco: 'agulha', voa: 'onda', arcoCor: '#7ce0e4', cor: ['#1a0e2c', '#d4dcec', '#7ce0e4'] }),
+};
+for (const id in MUNDOS) MUNDOS[id].id = id;
+export { FASES } from './fases.js';

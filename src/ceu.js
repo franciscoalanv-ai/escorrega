@@ -5,7 +5,7 @@ export function criarCeu(U) {
     uniforms: U, side: THREE.BackSide, depthWrite: false, depthTest: false,
     vertexShader: `varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); }`,
     fragmentShader: UTIL + CEU_COR + /* glsl */`
-    uniform float uP[8]; varying vec3 vD;
+    uniform float uP[12]; varying vec3 vD;
     float estrelas(vec3 d){ vec2 p=vec2(atan(d.x,-d.z)*26.,asin(clamp(d.y,-1.,1.))*26.); vec2 i=floor(p),f=fract(p)-.5; float h=h21(i);
       vec2 o=(vec2(h21(i+7.),h21(i+13.))-.5)*.6; float r=length(f-o); return step(.72,h)*smoothstep(.09*h,.0,r)*(.65+.35*sin(uTempo*.8+h*40.)); }
     vec4 planeta(vec3 d,vec3 c,float R,vec3 c1,vec3 c2){ vec3 x=normalize(cross(vec3(0,1,0),c)),y=cross(c,x); vec2 q=vec2(dot(d,x),dot(d,y))/R; if(dot(d,c)<0.) return vec4(0.);
@@ -13,7 +13,7 @@ export function criarCeu(U) {
       float f=ruido(vec2(q.x*2.+n.z,(q.y+q.x*.25)*9.)); vec3 k=pow(mix(c1,c2,f),vec3(1.7)); return vec4(k*(.05+l*1.15)+c2*pow(1.-n.z,3.)*.5*l,smoothstep(1.,.985,r)); }
     void main(){
       vec3 d=normalize(vD); vec3 c=corCeu(d.y);
-      float fora=uP[0]+uP[7]*.8, noite=fora+uP[4]*.9;
+      float fora=uP[0]+uP[7]*.8, noite=fora+uP[4]*.9+uP[8]+uP[10];
       if(noite>.01) c+=vec3(.9,.95,1.)*estrelas(d)*noite*smoothstep(-.1,.3,d.y);
       if(fora>.01){ vec3 C=normalize(vec3(.42,.40,-.82)); vec4 p=planeta(d,C,.30,vec3(.55,.27,.35),vec3(1.,.72,.52));
         vec3 x=normalize(cross(vec3(.35,1,0),C)),y=cross(C,x); vec2 q=vec2(dot(d,x),dot(d,y)*3.6)/.30; float r=length(q);
@@ -22,10 +22,14 @@ export function criarCeu(U) {
       if(uP[1]>.01){ vec3 C=normalize(vec3(-.25,.17,-1.)); float a=dot(d,C); c+=vec3(1.,.62,.35)*(pow(max(a,0.),220.)*.9+pow(max(a,0.),14.)*.35)*uP[1]; c=mix(c,vec3(1.,.93,.78),smoothstep(.9925,.9935,a)*uP[1]);
         float r=length(vec2(d.x+.15,(d.y+.55)*.9)); float an=smoothstep(1.03,1.05,r)*smoothstep(1.17,1.14,r)*(.4+.6*ruido(vec2(r*90.,2.))); c=mix(c,vec3(1.,.86,.78),an*.45*uP[1]*step(0.,-d.z)); }
       if(uP[2]>.01){ float a=atan(d.x,d.y+.25); float r=ruido(vec2(a*7.+uTempo*.12,1.))*ruido(vec2(a*15.-uTempo*.09,5.)); c+=vec3(.55,.95,.85)*r*smoothstep(-.05,.9,d.y)*1.1*uP[2]; }
-      if(uP[3]>.01){ vec3 C=normalize(vec3(.32,.13,-1.)); float a=max(dot(d,C),0.); c+=vec3(1.,.66,.32)*(pow(a,60.)*.6+pow(a,8.)*.28)*uP[3]; c=mix(c,vec3(1.,.97,.86),smoothstep(.9955,.9963,a)*uP[3]);
-        vec2 q=vec2(d.x/(abs(d.y)+.16),1./(abs(d.y)+.16)); float n=ruido(q*1.1+uTempo*.02)*.6+ruido(q*2.7)*.4; c=mix(c,vec3(1.,.90,.80),smoothstep(.52,.85,n)*.75*smoothstep(.02,.16,d.y)*uP[3]); }
+      float dia=uP[3]+uP[11]; if(dia>.01){ vec3 C=normalize(vec3(.32,.13,-1.)); float a=max(dot(d,C),0.); c+=vec3(1.,.66,.32)*(pow(a,60.)*.6+pow(a,8.)*.28)*dia; c=mix(c,vec3(1.,.97,.86),smoothstep(.9955,.9963,a)*dia);
+        vec2 q=vec2(d.x/(abs(d.y)+.16),1./(abs(d.y)+.16)); float n=ruido(q*1.1+uTempo*.02)*.6+ruido(q*2.7)*.4; c=mix(c,vec3(1.,.90,.80),smoothstep(.52,.85,n)*.75*smoothstep(.02,.16,d.y)*dia); }
       if(uP[4]>.01){ vec4 p=planeta(d,normalize(vec3(-.5,.42,-.8)),.16,vec3(.25,.75,.75),vec3(.75,1.,.9)); c=mix(c,p.rgb,p.a*uP[4])+p.rgb*(1.-p.a)*uP[4]; p=planeta(d,normalize(vec3(.35,.25,-1.)),.055,vec3(1.,.5,.6),vec3(1.,.8,.7)); c=mix(c,p.rgb,p.a*uP[4])+p.rgb*(1.-p.a)*uP[4];
         float au=ruido(vec2(d.x*3.+uTempo*.08,d.y*1.5)); c+=mix(vec3(.1,.7,.6),vec3(.7,.2,.7),d.x*.5+.5)*pow(au,2.)*smoothstep(.05,.4,d.y)*smoothstep(1.,.5,d.y)*.6*uP[4]; }
+      if(uP[8]>.01){ vec3 C=normalize(vec3(.12,.36,-1.)); vec3 X=normalize(cross(vec3(.25,1,0),C)),Y=cross(C,X); vec2 q=vec2(dot(d,X),dot(d,Y))/.15; float r=length(q),fr=step(0.,dot(d,C)); float len=exp(-abs(r-1.18)*7.); vec2 qd=vec2(q.x,q.y*4.6); float rd=length(qd); float an=smoothstep(1.35,1.6,rd)*smoothstep(3.4,1.7,rd)*(.45+.55*ruido(vec2(rd*9.,atan(qd.y,qd.x)*3.+uTempo*.6)));
+        vec3 fogo=mix(vec3(1.,.45,.75),vec3(1.,.92,.95),len); c=mix(c,vec3(0.),smoothstep(1.06,1.,r)*uP[8]*fr); c+=fogo*(len*.9*step(1.,r)+an*(q.y<0.||r>1.?1.:0.)*1.1)*uP[8]*fr; }
+      if(uP[10]>.01){ vec4 p=planeta(d,normalize(vec3(-.30,.36,-1.)),.115,vec3(.80,.82,.92),vec3(1.,.98,.92)); c=mix(c,p.rgb*1.15,p.a*uP[10])+p.rgb*(1.-p.a)*uP[10]; }
+      if(uP[11]>.01){ float r=length(vec2(d.x*.8-.1,d.y+.12))/max(-d.z,.2); float b=smoothstep(.50,.53,r)*smoothstep(.72,.69,r); vec3 a=.55+.45*cos(6.28*((r-.5)*3.6+vec3(0.,.33,.67))+.3); c=mix(c,a*1.15,b*.5*uP[11]*step(0.,-d.z)); }
       // iridescência lenta durante o salto
       float s=sin(uT*3.14159)*(1.-uCalmo*.8); c=mix(c,c*(.75+.6*cos(vec3(0.,2.1,4.2)+d.y*7.+length(d.xy)*5.+uTempo*.7)),s*.55);
       gl_FragColor=vec4(c,1.);
