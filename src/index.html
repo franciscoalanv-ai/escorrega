@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0c1c">
+<title>Escorrega</title>
+<style>
+:root{--t:#fbf7ee;--s:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0c1c;color:var(--t);font-family:var(--s);overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.c{position:fixed;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 1px 18px rgba(8,8,24,.6),0 0 3px rgba(8,8,24,.4)}
+#idade{top:calc(env(safe-area-inset-top,0px) + 14px);opacity:0;transition:opacity .8s}
+#idade b{display:block;font-weight:400;font-size:46px;line-height:1;font-variant-numeric:tabular-nums lining-nums}
+#idade span{font-size:15px;font-style:italic}
+#nome{top:25%;font-size:clamp(23px,5.6vw,38px);font-style:italic;opacity:0;transition:opacity 1s;padding:0 20px;text-wrap:balance}
+#lem{top:calc(env(safe-area-inset-top,0px) + 96px);font-size:19px;font-style:italic;opacity:0;transition:opacity .5s;padding:0 24px}
+.v{opacity:1!important}
+#cap,#fim{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:24px;text-align:center;cursor:pointer}
+#cap{justify-content:space-between;padding-top:max(11vh,54px);padding-bottom:max(9vh,60px)}
+#cap h1{font-weight:400;font-size:clamp(58px,17vw,132px);line-height:.95;letter-spacing:-.035em;margin:0;text-shadow:0 2px 40px rgba(6,6,24,.5)}
+#cap h1 i{display:inline-block;font-style:normal;transform-origin:50% 90%}
+#cap p{font-size:19px;line-height:1.4;margin:10px auto 0;max-width:24em;text-shadow:0 1px 14px rgba(8,8,24,.8)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.go{background:#fbf7ee;color:#1a1836;border:0;border-radius:99px;font-size:20px;padding:14px 32px;box-shadow:0 8px 40px rgba(6,6,24,.35)}
+.aj{font-size:15px;margin:16px 0 0;opacity:.92;text-shadow:0 1px 10px rgba(8,8,24,.9)}
+#fim{justify-content:center;gap:18px;background:rgba(8,8,24,.46);opacity:0;pointer-events:none;transition:opacity .45s}
+#fim.v{pointer-events:auto}
+#fim h2{font-weight:400;font-size:clamp(31px,8vw,56px);line-height:1.1;margin:0;max-width:14em;text-wrap:balance}
+#fim ul{list-style:none;margin:0;padding:0;font-style:italic;font-size:20px;line-height:1.5}
+#fim small{font-size:16px}
+#fim .l{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.se{background:rgba(10,10,30,.4);border:1px solid rgba(251,247,238,.6);border-radius:99px;font-size:18px;padding:13px 24px}
+#bt{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:4px;z-index:3}
+#bt button{background:none;border:0;font-size:15px;padding:12px;text-shadow:0 1px 8px rgba(8,8,24,.9)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="tela"></canvas>
+<div class="c" id="idade" aria-hidden="true"><b>2</b><span></span></div>
+<div class="c" id="nome" aria-live="polite"></div>
+<div class="c" id="lem"></div>
+<div id="cap"><div><h1>Escorrega</h1><p id="sub"></p></div><div><button class="go" id="go"></button><p class="aj" id="aj"></p></div></div>
+<div id="fim" role="dialog" aria-live="assertive"><h2></h2><ul></ul><small></small><div class="l"><button class="go" id="dn"></button><button class="se" id="mandar"></button></div></div>
+<div id="bt"><button id="bsom"></button><button id="bcal"></button></div>
+<script>/*JOGO*/</script>
+</body>
+</html>
