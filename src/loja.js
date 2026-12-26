@@ -27,6 +27,8 @@ export const PERSONAGENS = [
   { id: 'atena', pt: 'Atena', en: 'Athena', preco: 6000, dpt: 'A coruja vê os obstáculos antes.', den: 'The owl sees trouble first.' },
   { id: 'zeusinho', pt: 'Zeusinho', en: 'Little Zeus', preco: 6500, dpt: 'A barba é de mentira. O raio não.', den: 'The beard is fake. The bolt is not.' },
   { id: 'sucateira', pt: 'Sucateira', en: 'Scrapper', preco: 5500, dpt: 'Conserta o mundo com o que sobrou dele.', den: 'She mends the world with what is left of it.' },
+  { id: 'anjinho', pt: 'Anjinho', en: 'Little angel', real: 'Temporada', temp: 1, dpt: 'Junte 80 almas da temporada para ficar com ele.', den: 'Gather 80 season souls to keep him.' },
+  { id: 'diabinho', pt: 'Diabinho', en: 'Little devil', real: 'Temporada', temp: 1, dpt: 'Junte 80 almas da temporada para ficar com ele.', den: 'Gather 80 season souls to keep him.' },
   { id: 'lourdinha', pt: 'Lourdinha', en: 'Little Lourdes', real: 'Passe', passe: 1, dpt: 'A vó aos oito anos. Foi ela que desceu primeiro. Vem no passe.', den: 'Grandma at eight. She was the first to slide. Comes with the pass.' },
 ];
 // 3 por moedas (ajuda pequena), 5 por dinheiro (quanto mais caro, melhor) e 4 só visual, por moedas.
@@ -61,10 +63,12 @@ export const ESCORREGADORES = [
   { id: 'coluna', pt: 'Capitel de mármore', en: 'Marble capital', preco: 3500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
   { id: 'nuvem', pt: 'Nuvem de raio', en: 'Storm cloud', preco: 4000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
   { id: 'pneu_trator', pt: 'Pneu de trator', en: 'Tractor tyre', preco: 3000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'harpa', pt: 'Harpa', en: 'Harp', real: 'Temporada', temp: 1, pele: 1, dpt: 'Junte 40 almas da temporada.', den: 'Gather 40 season souls.' },
+  { id: 'tacho', pt: 'Tacho', en: 'Copper pot', real: 'Temporada', temp: 1, pele: 1, dpt: 'Junte 40 almas da temporada.', den: 'Gather 40 season souls.' },
   { id: 'jangada', pt: 'Jangada da temporada', en: 'Season raft', real: 'Passe', passe: 1, pele: 1, dpt: 'Vem no passe da temporada.', den: 'Comes with the season pass.' },
 ];
 // Passe da temporada: as missões já valem moedas para todo mundo. Quem tiver o passe ganha também a segunda coluna (bloqueado até existir pagamento).
-export const PASSE = { preco: 'R$ 19,90', moedas: 2500, itens: ['lourdinha', 'jangada'], missoes: [
+export const PASSE = { preco: 'R$ 19,90', moedas: 2500, itens: ['lourdinha', 'jangada', 'anjinho', 'harpa', 'diabinho', 'tacho'], missoes: [
   { id: 'moedas1', de: 'moedas', n: 100, da: 50, pt: 'Pegar 100 moedas', en: 'Take 100 coins' },
   { id: 'vaos', de: 'vaos', n: 10, da: 80, pt: 'Atravessar 10 vãos', en: 'Clear 10 gaps' },
   { id: 'imas', de: 'imas', n: 5, da: 80, pt: 'Pegar 5 ímãs', en: 'Pick up 5 magnets' },
@@ -84,5 +88,6 @@ export const CONJUNTOS = [
   ['esqueleto', 'caixao', 'Meia-noite', 'Midnight'], ['bailarina', 'caixinha', 'Caixinha de música', 'Music box'], ['astronauta', 'foguete', 'Lançamento', 'Lift-off'], ['robo', 'aspirador', 'Faxina', 'Cleaning day'], ['et', 'disco', 'Visita', 'Visitor'], ['dino', 'ovo', 'Ninho', 'Nest'], ['vaqueiro', 'chapeu', 'Vaquejada', 'Rodeo'], ['dragao', 'caldeirao', 'Fogo baixo', 'Low heat'],
   ['relojoeiro', 'relogio', 'Hora certa', 'Right on time'], ['rezadeira', 'lanterna', 'Luz da noite', 'Night light'], ['equilibrista', 'tapete', 'Circo', 'Circus'], ['sanfoneiro', 'zabumba', 'Forró', 'Forró'], ['zabumbeira', 'zabumba', 'Forró', 'Forró'], ['trianguleiro', 'zabumba', 'Forró', 'Forró'],
   ['sucateira', 'pneu_trator', 'Ferro-velho', 'Scrapyard'],
+  ['anjinho', 'harpa', 'Paraíso', 'Paradise'], ['diabinho', 'tacho', 'Fogo baixo', 'Low heat'],
   ['medusa', 'escudo', 'Medusa', 'Medusa'], ['minotauro', 'labirinto', 'Labirinto', 'Labyrinth'], ['icaro', 'ninho_cera', 'Perto do sol', 'Near the sun'], ['netuno', 'concha', 'Sete mares', 'Seven seas'], ['atena', 'coluna', 'Partenon', 'Parthenon'], ['zeusinho', 'nuvem', 'Olimpo', 'Olympus'],
 ].map(([p, e, pt, en]) => ({ p, e, pt, en }));

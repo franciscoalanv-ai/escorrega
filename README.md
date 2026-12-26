@@ -20,7 +20,11 @@ Grandma's aluminium basin gets loose on the seafront. Every time it hits the gro
 
 You don't choose the speed: it goes up with every place and every stage. Each stage is harder than the one before. Each place ends in a gap with arrows on the ground: whoever doesn't jump loses a life. In the air you sometimes ride something: a macaw, a ray, a dragonfly, a comet. In the last five stages, very rarely, there is a heart. Coins buy 28 characters and their matching sleds; a few change the game (one slows the world down, one lights up the dark). Coin packs, five sleds and a season pass show a price in reais, but they are locked: the game has no payments and no ads.
 
+**Seasons.** The opening screen is split between the two sides of the season, and your finger drags the border. The season stage is open to everyone, and it runs up or down depending on the side you pick. Collecting feathers or embers in any stage unlocks both characters and their sleds. Season 1, Angels and Demons, runs until January 20, 2027. A season is one file: `src/temporada.js`.
+
 Besides the stages there are three modes: **Endless**, the same track for everybody each day; **Faster and Faster**; and **Only Flying**.
+
+![Opening screen of season 1](img/season.jpg)
 
 ![Places from the game](img/worlds.jpg)
 
@@ -30,7 +34,7 @@ Arrow keys or A/D to steer, Space to jump. P pauses. On a phone, the basin follo
 
 ## What may be useful to you
 
-The game is one HTML file with no images, models or audio files. Three parts are easy to lift into another project:
+The game is one HTML file with no images or models. Recorded audio, when present, is loaded from `docs/sons/`. Three parts are easy to lift into another project:
 
 - **A track that rolls itself up** (`src/glsl.js`). Everything lives in flat coordinates (sideways, height, distance) and one shader function bends it. Changing a single number, the curvature, turns a flat road into a tube or a tiny planet while you are in the air.
 - **Anything can become anything** (`src/moldes.js`). Every object is a list of parts, and all parts share the same mesh, so a palm tree turns into a street lamp vertex by vertex, on the GPU.
@@ -53,7 +57,7 @@ npm test           # an autopilot slides each stage several times to check that 
 
 ## Status
 
-Version 0.7. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.8. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 

@@ -1633,7 +1633,7 @@
   "creditos": 675
  },
  {
-  "chave": "musica_olimpo",
+  "chave": "musica_sereia",
   "tipo": "musica",
   "loop": true,
   "segundos": 75,
@@ -1642,7 +1642,7 @@
   "creditos": 562
  },
  {
-  "chave": "musica_avesso",
+  "chave": "musica_olimpo",
   "tipo": "musica",
   "loop": true,
   "segundos": 75,
@@ -1766,5 +1766,95 @@
   "session_id": "jlXvwdibOec1MGUTm9X6",
   "generation_id": "naTc2rGn4KA8RpoSqwSw",
   "creditos": 187
+ },
+ {
+  "chave": "musica_inferno",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "0OpTXwA7QEUXes2NyjXX",
+  "generation_id": "xzGBy0rsTAfgDiftzfV1",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_ceu",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "YxGpK8fn7nYaYsX2Ummm",
+  "generation_id": "XaZXcfbF5i4tdHDyaIap",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_avesso",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "HmnRXBVr7KC8kmw6s6we",
+  "generation_id": "TOeDfN9JOrH00r3Ay38X",
+  "creditos": 562
+ },
+ {
+  "chave": "juizo_lava",
+  "tipo": "ambiente",
+  "loop": true,
+  "segundos": 18,
+  "session_id": "8O5mmcDZKNQiMgCL671j",
+  "generation_id": "ZGhTRDyEWWcmgRsQ6m8u",
+  "creditos": 30
+ },
+ {
+  "chave": "juizo_gelo",
+  "tipo": "ambiente",
+  "loop": true,
+  "segundos": 18,
+  "session_id": "mWIrrmz9Yb0qvZQSDLut",
+  "generation_id": "LBqpwVSex2ixnef9122e",
+  "creditos": 30
+ },
+ {
+  "chave": "juizo_escada",
+  "tipo": "ambiente",
+  "loop": true,
+  "segundos": 18,
+  "session_id": "iKuEIWsVetWglVaqWmx0",
+  "generation_id": "rSZzQUdS7R8TTAhn3wcp",
+  "creditos": 30
+ },
+ {
+  "chave": "juizo_vitral",
+  "tipo": "ambiente",
+  "loop": true,
+  "segundos": 18,
+  "session_id": "EAZzAslah5Fk881Tt4Ur",
+  "generation_id": "D5uwK0zOYar4NRateygZ",
+  "creditos": 30
+ },
+ {
+  "chave": "juizo_portoes",
+  "tipo": "ambiente",
+  "loop": true,
+  "segundos": 18,
+  "session_id": "VK2lmVr9VxSWbIrCtH5s",
+  "generation_id": "wMg3JAE3zZJDlZUJGwht",
+  "creditos": 30
+ },
+ {
+  "chave": "juizo_luz",
+  "tipo": "ambiente",
+  "loop": true,
+  "segundos": 18,
+  "session_id": "hDdtFSNWtgiK5twBXwCh",
+  "generation_id": "BDp9ik7gG2caTY3nE5Jp",
+  "creditos": 30
+ },
+ {
+  "chave": "musica_abertura",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 90,
+  "session_id": "rCbhtdZeX9T17EMRLQMq",
+  "generation_id": "UIGrjx0IX1ysj06lS0Er",
+  "creditos": 675
  }
 ]

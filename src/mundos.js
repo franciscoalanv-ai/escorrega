@@ -4,6 +4,7 @@
 import { mundosD } from './fases_d.js';
 import { mundosE } from './fases_e.js';
 import { mundosF } from './fases_f.js';
+import { mundosG } from './fases_g.js';
 import { mundosV } from './ceus.js';
 export const TAM = 800;
 const W = (pt, en, o) => ({ pt, en, relevo: 0, k: 0, larg: 6.5, g: 24, amb: 'vento', arco: 2, inv: 0, clima: '', ...o });
@@ -53,7 +54,7 @@ export const MUNDOS = {
   vinil: W('No sulco do disco', 'In the record’s groove', { pele: 26, feat: 5, amb: 'chiado', k: -.006, ceu: ['#0c0620', '#5a2470', '#ff8c9c'], luz: '#ffd8e8', po: '#ffc0e0', obst: [['bola_poeira', 'anda'], ['agulha_vinil'], ['bola_poeira'], ['bola_poeira']], deco: [['plateia', 24, 30, 9, { vira: 1 }], ['refletor', 17, 19, 38, { vira: 1 }], ['agulha_vinil', 6, 14, 58], ['bola_poeira', 3, 20, 14], ['fone_ouvido', 12, 18, 80]], voa: ['nota_musical', 'onda_som'] }),
   caixasom: W('Dentro da caixa de som', 'Inside the speaker', { pele: 48, feat: 5, amb: 'palco', k: .11, larg: 16, ceu: ['#08060e', '#2a1848', '#7ce0e4'], luz: '#d8fbff', po: '#b0f4ff', obst: [['botao_volume'], ['plugue', 'anda'], ['botao_volume'], ['plugue']], deco: [['botao_volume', 1, 7, 12]], voa: ['nota_musical', 'onda_som'], arcoCor: '#7ce0e4' }),
 };
-Object.assign(MUNDOS, mundosD(W), mundosE(W), mundosF(W));
+Object.assign(MUNDOS, mundosD(W), mundosE(W), mundosF(W), mundosG(W));
 MUNDOS.ceu_baloes.alto = 15; MUNDOS.ceu_baloes.monta = 'arara'; MUNDOS.nuvens.monta = 'arara'; Object.assign(MUNDOS, mundosV(W, MUNDOS));
 // Avesso: os mesmos lugares, andando pelo teto
 const vira = (id, pt, en, o = {}) => (MUNDOS[id + '_inv'] = { ...MUNDOS[id], pt, en, inv: 1, ...o });

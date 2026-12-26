@@ -2,14 +2,15 @@
 // Um som só. A música começa simples e ganha uma camada a cada lugar novo. A moeda não toca por cima: ela acende uma nota do próprio acorde, no tempo da música.
 // Todo efeito com nota usa o acorde que está tocando.
 import { MUSICAS } from './musicas.js';
-import { criarGravados, FILME, PASSA, BATE, acha } from './gravados.js';
+import { criarGravados, TRILHA, FILME, PASSA, BATE, acha } from './gravados.js';
 import * as FD from './fases_d.js';
 import * as FE from './fases_e.js';
 import * as FF from './fases_f.js';
-Object.assign(MUSICAS, FD.MUSICAS_D, FE.MUSICAS_E, FF.MUSICAS_F); MUSICAS.fim = { ...MUSICAS.universo, bpm: MUSICAS.universo.bpm * 1.18 };
+import * as FG from './fases_g.js';
+Object.assign(MUSICAS, FD.MUSICAS_D, FE.MUSICAS_E, FF.MUSICAS_F, FG.MUSICAS_G); MUSICAS.fim = { ...MUSICAS.universo, bpm: MUSICAS.universo.bpm * 1.18 };
 const { sin, exp, PI, random, floor, max, min, abs } = Math, cl = (v, a = 0, b = 1) => min(b, max(a, v)), hz = m => 440 * 2 ** ((m - 69) / 12);
 // quais notas da melodia tocam em cada nível (x = sempre, o = só quando a música está quase completa)
-const RITMO = { fim: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], ...FD.RITMO_D, ...FE.RITMO_E, ...FF.RITMO_F, fortaleza: ['x..x.ox.', 'x.x..ox.', 'x..x.ox.', 'x...x..o'], terra: ['x...x.x.', 'x..o....', 'x...x.x.', 'x.o.x...'], mercado: ['x.xo.x..', 'x.x.x..o', 'x.xo.x..', 'x...x...'], corpo: ['x.....x.', 'x.o.x...', 'x.....x.', 'x...o...'], mar: ['x....x..', 'x...o...', 'x....x..', 'x.....o.'], universo: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], banda: ['xx.x..x.', 'x.xo.x..', 'xx.x..x.', 'x..x.oo.'], avesso: ['.x..x..x', 'x.x...xo', '.x..x..x', 'x...x.o.'] };
+const RITMO = { fim: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], ...FD.RITMO_D, ...FE.RITMO_E, ...FF.RITMO_F, ...FG.RITMO_G, fortaleza: ['x..x.ox.', 'x.x..ox.', 'x..x.ox.', 'x...x..o'], terra: ['x...x.x.', 'x..o....', 'x...x.x.', 'x.o.x...'], mercado: ['x.xo.x..', 'x.x.x..o', 'x.xo.x..', 'x...x...'], corpo: ['x.....x.', 'x.o.x...', 'x.....x.', 'x...o...'], mar: ['x....x..', 'x...o...', 'x....x..', 'x.....o.'], universo: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], banda: ['xx.x..x.', 'x.xo.x..', 'xx.x..x.', 'x..x.oo.'], avesso: ['.x..x..x', 'x.x...xo', '.x..x..x', 'x...x.o.'] };
 export function criarSom() {
   let c = null, ligado = true, geral, bus = {}, inst = {}, ruidoB, relogio = null, prox = 0, passo = 0, M = MUSICAS.fortaleza, id = 'fortaleza', animo = .3, andamento = 1, calado = false, parado = false, ultMoeda = 0, filtroCorte, duck, volta, amb = null, ambId = '', atr, ar, vel = 0, cur = 0, voa = false, inv = false, filtroInv;
   let G = null, trilha = '', filme = '', temLugar = false, chave = '', atrG = null, venG = null; const fx = (k, v, tom, pan) => !!G && !parado && G.efeito(k, v, tom, pan);
@@ -66,8 +67,8 @@ export function criarSom() {
   let ultEv = 0; function eventos(t) { const dt = min(.3, t - ultEv); ultEv = t; const e = EV[ambId]; if (e && !calado && random() < e[0] * dt) { if (temLugar) { if (ambId === 'chuva') fx('trovao', .5, .85 + random() * .3, random() - .5); } else e[1](); } }
   function cena(a, seg = 2) { if (!c || a === ambId) { ambId = a; return; } ambId = a; const t = c.currentTime; if (amb) { const v = amb; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, seg / 3); setTimeout(() => { v.l.forEach(x => { try { x.stop(); } catch {} }); v.g.disconnect(); }, seg * 1000 + 900); } const g = c.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(1, t, seg / 3); g.connect(bus.amb); const l = []; for (const [tp, f, q, gn, fr, pr] of AMB[a] || []) { const k = laco(tp, f, q, g); k.g.value = gn * (1 - pr * .5); const o = c.createOscillator(), og = c.createGain(); o.frequency.value = fr; og.gain.value = gn * pr * .5; o.connect(og); og.connect(k.g); o.start(); l.push(k.s, o); } amb = { g, l }; }
   // trilha gravada. A Banda fica com a música sintetizada: lá os obstáculos andam na batida dela
-  function poeTrilha() { if (!G) return; const v = /^voo_|^ceu_baloes|^nuvens$/.test(chave), k = calado ? '' : v && G.tem('musica_voo') ? 'musica_voo' : 'musica_' + (noMenu && G.tem('musica_menu') ? 'menu' : id === 'banda' ? '-' : id); trilha = G.trilha(k) ? k : ''; }
-  let noMenu = false;
+  function poeTrilha() { if (!G) return; const v = /^voo_|^ceu_baloes|^nuvens$/.test(chave), k = calado ? '' : v && G.tem('musica_voo') ? 'musica_voo' : 'musica_' + (noMenu && G.tem('musica_' + noMenu) ? noMenu : id === 'banda' ? '-' : TRILHA[chave] || id); trilha = G.trilha(k) ? k : ''; }
+  let noMenu = '';
   // o lugar novo: ambiente gravado se houver, e cinema em alguns
   function lugar(k, depois, seg = 2) { chave = k; if (!c) return; const b = x => x?.replace(/_inv$/, ''); temLugar = G.lugar(b(k), b(depois), seg); alvo(bus.amb.gain, temLugar ? .05 : bus.amb.base, .8); poeTrilha(); const q = trilha ? '' : FILME[b(k)], f = q && G.tem(q) ? q : ''; if (f !== filme) { filme = f; G.clima(f, 3); camada(); } }
   const mov = () => { if (!c) return; if (atrG) alvo(atrG.v.gain, voa || calado ? 0 : .10 + vel * .34 + abs(cur) * vel * .16); if (atrG) alvo(atrG.s.playbackRate, .8 + vel * .5); if (venG) alvo(venG.v.gain, calado ? 0 : (voa ? .5 : .24) * vel * vel); alvo(atr.g, voa || calado ? 0 : .02 + vel ** 1.4 * .20 + abs(cur) * vel * .10); alvo(atr.f, 240 + vel * 1500 + abs(cur) * 900); alvo(ar.g, (voa ? .10 : .02) * vel); alvo(ar.f, 700 + vel * 1500); };
@@ -76,12 +77,14 @@ export function criarSom() {
   const golpe = (f0, f1, d, g) => { if (!c) return; const t = c.currentTime + .005, o = c.createOscillator(), v = c.createGain(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v); v.connect(bus.fx); o.start(t); o.stop(t + d + .02); };
   const sopro = (f0, f1, d, g, tp = 'bandpass') => { if (!c) return; const t = c.currentTime + .005, s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = ruidoB; f.type = tp; f.Q.value = .8; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + d); v.gain.setValueAtTime(.0001, t); v.gain.linearRampToValueAtTime(g, t + .02); v.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(f); f.connect(v); v.connect(bus.fx); s.start(t, random() * 2); s.stop(t + d + .03); };
   return {
-    iniciar() { if (!c && !monta()) return; if (c.state === 'suspended') c.resume(); prox = c.currentTime + .1; relogio ??= setInterval(agenda, 40); const a = ambId; ambId = ''; cena(a || 'vento', 1); if (chave) lugar(chave); camada(); }, lugar,
+    iniciar() { if (!c && !monta()) return; if (c.state === 'suspended') c.resume(); prox = c.currentTime + .1; relogio ??= setInterval(agenda, 40); G.solta(); const a = ambId; ambId = ''; cena(a || 'vento', 1); if (chave) lugar(chave); camada(); }, lugar,
     // efeitos avulsos do jogo: som.toca('missao'). Falso se a gravação não existe
     toca: fx, passa(n, pan) { const k = acha(PASSA, n, ''); if (k) fx(k, .8, .94 + random() * .12, pan); },
     ligar(v) { ligado = v; if (c) { alvo(geral.gain, v ? .9 : 0, .05); if (v && c.state === 'suspended') c.resume(); } },
     dorme(v) { parado = v; if (c) v ? c.suspend() : c.resume().then(() => { prox = c.currentTime + .08; }); },
-    menu(v) { noMenu = v; },
+    menu(v) { noMenu = v; if (v && G) poeTrilha(); },
+    // abertura: cada lado puxa a música para si
+    lado(v) { const k = v || 'abertura'; if (k === noMenu) return; noMenu = k; if (G) { const a = trilha; poeTrilha(); if (a !== trilha) camada(); } }, tem: k => !!G?.tem(k),
     musica(k, an = 1) { calado = false; if (k !== id || !c) { id = k; M = MUSICAS[k]; passo = 0; } andamento = an; if (c) { prox = max(prox, c.currentTime + .05); camada(); } }, recomeca() { passo = 0; if (c) prox = c.currentTime + .12; },
     cena, ritmo(v) { andamento = v; }, animo(v) { if (abs(v - animo) < .015) return; animo = cl(v); if (c) camada(); }, invertido(v) { if (v === inv) return; inv = v; if (c) alvo(filtroInv.gain, v ? -11 : 0, .6); },
     velocidade(v) { vel = v; mov(); }, curva(v) { cur = v; }, noAr(v) { voa = v; },

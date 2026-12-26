@@ -4,6 +4,7 @@
 import { FASES_D } from './fases_d.js';
 import { FASES_E } from './fases_e.js';
 import { FASES_F } from './fases_f.js';
+import { FASES_G } from './fases_g.js';
 import { FASE_FIM } from './ceus.js';
 export const FASES = [
   { id: 'fortaleza', pt: 'Fortaleza', en: 'Fortaleza', fpt: 'A bacia da vó escapou no calçadão.', fen: 'Grandma’s basin got loose on the seafront.', mundos: ['beiramar', 'jangadas', 'voo_orla', 'varjota', 'shopping', 'avenida'], pass: ['vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.14, muro: .10, vem: .5, anda: .4 }, ept: 'A avenida acabou no mato. A bacia não parou.', een: 'The avenue ended in the woods. The basin didn’t stop.' },
@@ -17,6 +18,8 @@ export const FASES = [
 ];
 // ordem: as novas entram antes do Avesso e do Universo, que fecham o jogo
 FASES.splice(6, 0, ...FASES_D, ...FASES_E, ...FASES_F); FASES.push(FASE_FIM);
+// a fase da temporada fica fora da escada: é a última da lista, aberta para todo mundo, com dificuldade própria
+FASES.push(...FASES_G);
 // O problema de cada fase. A primeira é a única sem nenhum.
 // mira: o que cai procura você. corrente: empurra de lado. gelo: demora a virar. pulso: a velocidade dá trancos. apagao: a luz cai. usa: trechos que aparecem mais.
 export const TRUQUE = {
@@ -31,6 +34,7 @@ export const TRUQUE = {
   sertao: { folga: 0.8, mira: 1, gelo: .2, usa: ['caca', 'fecha'], pt: 'Buscapé persegue, balão cai e a poeira escorrega.', en: 'Firecrackers chase, balloons fall and the dust is slippery.' },
   olimpo: { folga: 1.17, pulso: .26, usa: ['fecha', 'caca', 'giro'], pt: 'As portas do templo se fecham e o raio dá tranco.', en: 'The temple gates shut and the thunder jolts you.' },
   ruinas: { folga: 0.83, gelo: .35, apagao: 1, usa: ['queda', 'tempo', 'fecha'], pt: 'Tudo despenca, o chão é pó e a luz falha.', en: 'Things collapse, the ground is dust and the light fails.' },
+  juizo: { folga: 1.22, corrente: 2.6, usa: ['fecha', 'queda', 'tempo'], pt: 'O fogo empurra e as portas se fecham.', en: 'The fire pushes and the gates shut.' },
   avesso: { folga: 1.34, usa: ['fecha'], pt: 'De cabeça para baixo: esquerda e direita trocam.', en: 'Upside down: left and right are swapped.' },
   universo: { folga: 1.26, corrente: 4, apagao: 1, usa: ['caca', 'tempo'], pt: 'O buraco negro puxa, apaga e atira.', en: 'The black hole pulls, dims and throws.' },
   fim: { folga: 1.04, mira: 1, corrente: 3.2, apagao: 1, pulso: .22, usa: ['caca', 'fecha', 'tempo', 'queda'], pt: 'Tudo ao mesmo tempo. Leve ajuda.', en: 'Everything at once. Bring help.' },

@@ -54,7 +54,7 @@ const cidade = perto => { const c = ['#c8553c', '#e08a64', '#b84a3c', '#ecbc8c',
 
 export const FASES_F = [
   { id: 'olimpo', pt: 'Mitologia grega', en: 'Greek mythology', fpt: 'Os deuses saíram e deixaram a porta aberta.', fen: 'The gods went out and left the door open.', mundos: ['porto_grego', 'labirinto', 'ponte_mosaico', 'estige', 'forja', 'escadaria'], pass: ['vao', 'vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.24, muro: .22, vem: .85, anda: .8 }, ept: 'Quem desce do Olimpo desce muito. Quando a bacia tocou no trilho, já não morava ninguém no mundo.', een: 'It is a long way down from Olympus. When the basin hit the rails, nobody lived in the world anymore.' },
-  { id: 'ruinas', pt: 'O mundo depois de nós', en: 'The world after us', fpt: 'Ninguém voltou. As plantas voltaram.', fen: 'Nobody came back. The plants did.', mundos: ['trilhos_ceu', 'avenida_mato', 'shopping_alagado', 'usina', 'praia_vermelha', 'parque_ruina'], pass: ['vao', 'vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.24, muro: .22, vem: .9, anda: .85 }, ept: 'A roda-gigante virou mais uma vez, sozinha. O mundo virou junto.', een: 'The big wheel turned one more time, on its own. The world turned with it.' },
+  { id: 'ruinas', pt: 'O mundo depois de nós', en: 'The world after us', fpt: 'Ninguém voltou. As plantas voltaram.', fen: 'Nobody came back. The plants did.', mundos: ['trilhos_ceu', 'avenida_mato', 'shopping_alagado', 'usina', 'praia_vermelha', 'parque_ruina'], pass: ['vao', 'vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.24, muro: .22, vem: .9, anda: .85 }, ept: 'A roda-gigante virou mais uma vez, sozinha. O mundo virou junto.', een: 'The big wheel turned once more, by itself. The world turned with it.' },
 ];
 export const mundosF = W => ({
   // ---- Olimpo

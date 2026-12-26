@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 (2026-12-26)
+
+Seasons. Season 1, Angels and Demons, until January 20. A new interactive opening screen, made for phones first: heaven and hell share the screen and your finger drags the border between them.
+
+New stage, Heaven and Hell, open to everyone from the start. With the angel you climb from the fire to the light; with the devil you fall the other way. You wear the character of your side while you play it, and feathers or embers collected in any stage unlock both characters, the harp and the copper pot for good.
+
+A winged horse in the last stage. Slots for 22 recorded songs, streamed instead of decoded in memory.
+
 ## 0.7.0 (2026-12-26)
 
 Fifteen stages. New ones: Greek Mythology, The World After Us and The End of the World. More flying, each on a different mount: macaw, ray, dragonfly and comet.
