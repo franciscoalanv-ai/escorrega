@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.0 (2026-12-26)
+
+Four new stages: Norse Mythology, In the Beginning, Gregorian Chant and Ancient Egypt. 20 stages and 111 places.
+
+Characters remodelled as one continuous body, with softer movement. In Crew and Sleds, your finger turns the character around.
+
+New: pick any stage and race your own ghost; a letter from Grandma hidden in each stage; three missions a day. The two season characters now have powers: the angel glides and is saved from one fall, the devil catches fire every 25 coins.
+
+Sound reviewed place by place: seven new songs (a siren in the sea, jungle drums in the forest, monks, Norse horns), 24 ambiences and 35 passing sounds such as gulls, whales, cars and monkeys. All songs at the same loudness. The Greek and ruined places now play the ambiences recorded for them, which a wrong name had kept silent.
+
+The shop is open, with Stripe. Progress can be copied to another device. The site installs as an app and works offline.
+
+Fixed: on phones in low-power mode the picture lost sharpness for nothing. Fixed: a new song could be muted by the previous one ending.
+
 ## 0.8.1 (2026-12-26)
 
 Sound: 22 songs, 88 ambiences and 57 effects, recorded.

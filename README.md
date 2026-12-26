@@ -14,15 +14,21 @@ Grandma's aluminium basin gets loose on the seafront. Every time it hits the gro
 - **São João**: a June festival in the backlands of Ceará.
 - **Greek Mythology**: a harbour, the labyrinth, a floating mosaic, the river Styx, a forge and the stairs of Olympus.
 - **The World After Us**: rails above an empty city, an overgrown avenue, a flooded mall, a power plant, a dry beach and the old park.
+- **Norse Mythology**: a fjord, the wolf forest, the dwarves' forge, an ice field, the rainbow bridge and Valhalla.
+- **In the Beginning**: a garden, the ark, the tower, the parted sea, the desert and the star.
+- **Gregorian Chant**: a mountain monastery, its cloister, library, candle nave, crypt and bell tower.
+- **Ancient Egypt**: the Nile, the sphinxes, inside the pyramid, the treasure, the underworld and the boat of the sun.
 - **Inside Out**: places you already know, all of them on the ceiling, with left and right swapped.
 - **Universe**: the Sun, the Moon, Mars, Saturn's ring and a black hole.
 - **The End of the World**: pieces of every other stage, all the tricks at once. Almost impossible without help.
 
-You don't choose the speed: it goes up with every place and every stage. Each stage is harder than the one before. Each place ends in a gap with arrows on the ground: whoever doesn't jump loses a life. In the air you sometimes ride something: a macaw, a ray, a dragonfly, a comet. In the last five stages, very rarely, there is a heart. Coins buy 28 characters and their matching sleds; a few change the game (one slows the world down, one lights up the dark). Coin packs, five sleds and a season pass show a price in reais, but they are locked: the game has no payments and no ads.
+You don't choose the speed: it goes up with every place and every stage. Each stage is harder than the one before. Each place ends in a gap with arrows on the ground: whoever doesn't jump loses a life. In the air you sometimes ride something: a macaw, a ray, a dragonfly, a comet. In the last five stages, very rarely, there is a heart. Coins buy 30 characters and their matching sleds; a few change the game (one slows the world down, one lights up the dark). Three coin packs, five sleds and the season pass are sold for real money through Stripe payment pages, on the website only. Everything the game needs to be finished is free, and there are no ads.
 
 **Seasons.** The opening screen is split between the two sides of the season, and your finger drags the border. The season stage is open to everyone, and it runs up or down depending on the side you pick. Collecting feathers or embers in any stage unlocks both characters and their sleds. Season 1, Angels and Demons, runs until January 20, 2027. A season is one file: `src/temporada.js`.
 
-Besides the stages there are three modes: **Endless**, the same track for everybody each day; **Faster and Faster**; and **Only Flying**.
+**Grandma's letters.** Every stage hides one envelope, a little off the safe path. Together they tell where the basin came from.
+
+Besides the stages there are other modes: **Pick a Stage**, any stage against the clock and the ghost of your best run; **Endless**, the same track for everybody each day; **Faster and Faster**; and **Only Flying**.
 
 ![Opening screen of season 1](img/season.jpg)
 
@@ -34,7 +40,7 @@ Arrow keys or A/D to steer, Space to jump. P pauses. On a phone, the basin follo
 
 ## What may be useful to you
 
-The game is one HTML file with no images or models. Recorded audio, when present, is loaded from `docs/sons/`. Three parts are easy to lift into another project:
+The game is one HTML file with no models; the only images are the stage thumbnails and icons. Recorded audio, when present, is loaded from `docs/sons/`. Three parts are easy to lift into another project:
 
 - **A track that rolls itself up** (`src/glsl.js`). Everything lives in flat coordinates (sideways, height, distance) and one shader function bends it. Changing a single number, the curvature, turns a flat road into a tube or a tiny planet while you are in the air.
 - **Anything can become anything** (`src/moldes.js`). Every object is a list of parts, and all parts share the same mesh, so a palm tree turns into a street lamp vertex by vertex, on the GPU.
@@ -55,9 +61,15 @@ npm test           # an autopilot slides each stage several times to check that 
 
 `window.__pular(2, 3)` in the browser console jumps to stage 2, place 3.
 
+## As an app
+
+The site installs from the browser and works offline. `app/` wraps the same files with Capacitor, and `.github/workflows/aplicativo.yml` builds the Android and iPhone projects in the cloud. Steps for the stores, in Portuguese, are in [app/LEIA.md](app/LEIA.md).
+
+Purchases: `src/ranking.js` points to one Stripe payment page per item. The page returns with a receipt number and the item is unlocked on that device. There is no server checking it, so a determined person can unlock items without paying; `servidor/` has a starting point for a checked version.
+
 ## Status
 
-Version 0.8.1. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.9.0. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 
@@ -65,6 +77,6 @@ Idea and direction by [franciscoalanv-ai](https://github.com/franciscoalanv-ai).
 
 ## Leia em português
 
-Você desce numa bacia de alumínio por quinze fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
+Você desce numa bacia de alumínio por vinte fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
 
 MIT license. Uses [three.js](https://threejs.org) (MIT) and the fonts Titan One, Signika and Bagel Fat One (SIL OFL, texts in `src/fontes`).
