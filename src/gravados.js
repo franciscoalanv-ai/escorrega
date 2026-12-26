@@ -4,7 +4,7 @@ const TEM = new Set(typeof SONS_NO_AR === 'undefined' ? [] : SONS_NO_AR), BASE =
 // lugares em que a música sai de cena e entra o clima de cinema
 export const FILME = { voo_orla: 'clima_voo', voo_jardim: 'clima_voo', voo_noite: 'clima_voo', ceu_baloes: 'clima_voo', nuvens: 'clima_voo', voo_raia: 'clima_mar', abismo: 'clima_mar', voo_cometa: 'clima_universo', lua: 'clima_universo', buraco: 'clima_universo', voo_tempestade: 'clima_fim', fim_ceu: 'clima_fim', fim_tudo: 'clima_fim', olimpo_mosaico: 'clima_olimpo', olimpo_escadaria: 'clima_olimpo', ruinas_trilhos: 'clima_ruinas', ruinas_roda: 'clima_ruinas' };
 export function criarGravados(c, saidas) {
-  const guard = {}, nunca = new Set(), tocando = {}; let lugar = null, clima = null;
+  const guard = {}, nunca = new Set(), tocando = {}; let lugar = null, clima = null, trilha = null, vezT = 0, qualT = '';
   // tira o silêncio do codec e cose o fim no começo, para o laço não estalar; depois iguala o volume
   function prepara(b, laco) {
     const sr = b.sampleRate, nc = b.numberOfChannels, D = [...Array(nc)].map((_, k) => b.getChannelData(k)), lim = .004; let a = 0, z = b.length - 1; while (a < z && D.every(d => Math.abs(d[a]) < lim)) a++; while (z > a && D.every(d => Math.abs(d[z]) < lim)) z--; a = Math.max(0, a - 40);
@@ -23,6 +23,8 @@ export function criarGravados(c, saidas) {
     // troca o ambiente; `depois` já vai sendo baixado. Responde se há gravação para este lugar.
     lugar(k, depois, seg = 2) { const v = ++vezL; if (lugar) { liga(lugar, 0, seg); lugar = null; } limpa([k, depois, FILME[k], FILME[depois]]); laco(k, saidas.amb, seg).then(o => { if (guard[k]) guard[k].longo = 1; if (v !== vezL) { if (o) liga(o, 0, .3); return; } lugar = o; }); if (depois) pega(depois, 1).then(() => { if (guard[depois]) guard[depois].longo = 1; }); return this.tem(k); },
     clima(k, seg = 3) { const v = ++vezC; if (clima) { liga(clima, 0, seg); clima = null; } if (!k || !this.tem(k)) return false; laco(k, saidas.clima, seg).then(o => { if (guard[k]) guard[k].longo = 1; if (v !== vezC) { if (o) liga(o, 0, .3); return; } clima = o; }); return true; },
+    // música da fase: uma só por vez, e a anterior sai da memória
+    trilha(k, vol = 1, seg = 1.6) { if (k === qualT) return this.tem(k); const v = ++vezT; if (trilha) liga(trilha, 0, seg); trilha = null; if (qualT) delete guard[qualT]; qualT = this.tem(k) ? k : ''; if (!qualT) return false; laco(k, saidas.clima, seg, vol).then(o => { if (v !== vezT) { if (o) liga(o, 0, .3); return; } if (!o) qualT = ''; trilha = o; }); return true; },
     // efeito solto. Devolve falso quando ainda não chegou, e aí toca o sintetizado
     efeito(k, vol = 1, tom = 1, pan = 0) { const q = guard[k]?.pronto; if (!q) { pega(k); return false; } const t = c.currentTime; if (tocando[k] > t - .05) return true; tocando[k] = t; const s = c.createBufferSource(), v = c.createGain(); s.buffer = q.b; s.playbackRate.value = tom; v.gain.value = q.g * vol; s.connect(v); let f = v; if (pan && c.createStereoPanner) { f = c.createStereoPanner(); f.pan.value = Math.max(-1, Math.min(1, pan)); v.connect(f); } f.connect(saidas.fx); s.start(); return true; },
     junta(l) { let p = Promise.resolve(); l.filter(k => TEM.has(k)).forEach(k => { p = p.then(() => pega(k)); }); return p; }, laco, liga,

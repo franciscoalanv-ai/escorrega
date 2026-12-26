@@ -1622,5 +1622,149 @@
   "session_id": "cDeOYp9aPcYqKtSLbUCl",
   "generation_id": "tBfVRn2gzoDUNrwi95xZ",
   "creditos": 562
+ },
+ {
+  "chave": "musica_menu",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 90,
+  "session_id": "2gP8vm8bIVBSeuFkmt8u",
+  "generation_id": "aMVKiP6BgWMR62VzWzcr",
+  "creditos": 675
+ },
+ {
+  "chave": "musica_olimpo",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "OHqbdYfqhV5Cf7Txi0Tt",
+  "generation_id": "I7SIASw0YK0ZKQKR1bec",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_avesso",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "l3tKEGNpUh8bgSZ9VfOE",
+  "generation_id": "f1ZdRKDgpj9Jk0zE7zbT",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_voo",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "lc36RYtVO1DaFW6wkUwr",
+  "generation_id": "l5Nkq8WICmMbdZw9RSG1",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_mar",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "LY8ffwqT9GlpRRxDD9yq",
+  "generation_id": "3ogHvhbhl64kPMkgVAsK",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_ruinas",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "rBShGfYhGge9R3ooF6Uk",
+  "generation_id": "uisvVoXhIjSpwPLiiu1O",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_fim",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "mkcERNYNuWv3wcM7ZfaE",
+  "generation_id": "GCiK8VIT3V8HUmXV8dUN",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_sertao",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "vnY4YVE4cuQSrkZqVe96",
+  "generation_id": "ru5j27iT0j4TX0nAkpiM",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_terra",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "9zkpVOWNDPV4gD5HFBOy",
+  "generation_id": "zOaqFCuR2CMwJPacNiV8",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_quarto",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "xtwO9QuwWiuIPShjSKdx",
+  "generation_id": "xNtuMnGtDhBKN1BCTXnN",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_jardim",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "8whUwKIPHZKiZERNDAn1",
+  "generation_id": "56zPs4VB9LniZ99HUHGn",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_corpo",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "wzINBsl95zGgLgFlicBf",
+  "generation_id": "OXAQ1QdACtJuR3VAthms",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_parque",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "l5saOKruCWhZIMGylYvw",
+  "generation_id": "3tH8PP3CQqZ5qgJP4Bc1",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_banda",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "asADmwoK8Jzyst2Y1Bve",
+  "generation_id": "Jt0fcFIiZiLWi0wZKwf7",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_mercado",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 75,
+  "session_id": "7IIeRqpa12lWFEp0MTM8",
+  "generation_id": "KcrCmujWLeRPkkBpv3Wz",
+  "creditos": 562
+ },
+ {
+  "chave": "musica_vitoria",
+  "tipo": "musica",
+  "loop": false,
+  "segundos": 25,
+  "session_id": "jlXvwdibOec1MGUTm9X6",
+  "generation_id": "naTc2rGn4KA8RpoSqwSw",
+  "creditos": 187
  }
 ]
