@@ -11,6 +11,8 @@ import { PROPS_C } from './props_c.js';
 const NF = 12, NV = 6, PV = (NF + 1) * (NV + 1), { PI, sin, cos, abs, max } = Math, FAIXAS = 3;
 const ang = i => PI / 4 + i / NF * 2 * PI, quad = a => 1 / max(abs(cos(a)), abs(sin(a)));
 const IDX = (() => { const r = []; for (let j = 0; j < NV; j++) for (let i = 0; i < NF; i++) { const a = j * (NF + 1) + i, b = a + NF + 1; r.push(a, b, a + 1, b, b + 1, a + 1); } return r; })();
+// De longe a mesma peça usa menos triângulos: redondas com 6 lados, as outras com 4 (os cantos da caixa continuam no lugar).
+const leve = ps => { const r = [], L = [0, 1, 3, 5, 6]; for (let j = 0; j < 4; j++) for (let i = 0; i < NF; i += ps) { const a = L[j] * (NF + 1) + i, b = L[j + 1] * (NF + 1) + i; r.push(a, b, a + ps, b, b + ps, a + ps); } return r; }, LEVE = [leve(2), leve(3)];
 const LISO = { esf: 1, anel: 1 };
 const PT = {
   caixa: (a, j) => { const r = [0, 1, 1, 1, 1, 1, 0][j] * .5 * quad(a); return [cos(a) * r, [-.5, -.5, -.5, 0, .5, .5, .5][j], sin(a) * r]; },
@@ -46,6 +48,6 @@ export function malhaPar(a, b) {
   const ch = a + '>' + b; let d = pares[ch];
   if (!d) { const A = molde(a), B = molde(b), N = max(A.length, B.length), V = N * PV; d = { p: new Float32Array(V * 3), n: new Float32Array(V * 3), c: new Float32Array(V * 4), p2: new Float32Array(V * 3), n2: new Float32Array(V * 3), c2: new Float32Array(V * 4), f: new Float32Array(V * 2), idx: new Uint32Array(N * IDX.length) };
     const poe = (L, i, p, n, c, fo) => { const q = L[i], ref = q || L[i % L.length]; const m = [0, 0, 0]; if (!q) for (let k = 0; k < PV * 3; k++) m[k % 3] += ref.p[k] / PV; for (let k = 0; k < PV * 3; k++) { p[i * PV * 3 + k] = q ? q.p[k] : m[k % 3]; n[i * PV * 3 + k] = ref.n[k]; } c.set(ref.c, i * PV * 4); for (let k = 0; k < PV; k++) d.f[(i * PV + k) * 2 + fo] = ref.f; };
-    for (let i = 0; i < N; i++) { poe(A, i, d.p, d.n, d.c, 0); poe(B, i, d.p2, d.n2, d.c2, 1); for (let k = 0; k < IDX.length; k++) d.idx[i * IDX.length + k] = IDX[k] + i * PV; } pares[ch] = d; }
-  const g = new THREE.InstancedBufferGeometry(), at = (n, v, k) => g.setAttribute(n, new THREE.BufferAttribute(v, k)); at('position', d.p, 3); at('normal', d.n, 3); at('cA', d.c, 4); at('pos2', d.p2, 3); at('nor2', d.n2, 3); at('cB', d.c2, 4); at('aF', d.f, 2); g.setIndex(new THREE.BufferAttribute(d.idx, 1)); return g;
+    for (let i = 0; i < N; i++) { poe(A, i, d.p, d.n, d.c, 0); poe(B, i, d.p2, d.n2, d.c2, 1); for (let k = 0; k < IDX.length; k++) d.idx[i * IDX.length + k] = IDX[k] + i * PV; } { const q = []; for (let i = 0; i < N; i++) { const f = (B[i] || A[i]).f || (A[i] || B[i]).f; for (const k of LEVE[f ? 1 : 0]) q.push(k + i * PV); } d.longe = new Uint32Array(q); } pares[ch] = d; }
+  const g = new THREE.InstancedBufferGeometry(), at = (n, v, k) => g.setAttribute(n, new THREE.BufferAttribute(v, k)); at('position', d.p, 3); at('normal', d.n, 3); at('cA', d.c, 4); at('pos2', d.p2, 3); at('nor2', d.n2, 3); at('cB', d.c2, 4); at('aF', d.f, 2); const perto = new THREE.BufferAttribute(d.idx, 1), longe = new THREE.BufferAttribute(d.longe, 1); g.setIndex(perto); g.userData = { perto, longe }; return g;
 }
