@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2 (2026-12-26)
+
+The very first slide teaches one gesture at a time and cannot hurt you until you have learned both; the first change of place now comes in about 15 seconds. The sea stage was a wall and is not any more. The first "go on from here" of each run is free, and after three losses in a stage Grandma sends an extra basin. Links sent from a stage open that stage, with your time to beat. Dark stretches are less dark.
+
 ## 0.9.1 (2026-12-26)
 
 The season pass has its own showcase, with everything it includes turning in 3D, before any payment. A new picture for shared links. Healing, records and the end of the countdown can be heard again over recorded songs.
