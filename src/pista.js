@@ -71,12 +71,12 @@ export function criarPista(U) {
       float o=ruido(vec2(u*.28,s*.20))*.6+ruido(vec2(u*.8,s*.6))*.4; vec3 c=mix(vec3(.78,.62,.80),vec3(1.,.96,.95),smoothstep(.25,.75,o+vH*.05)); c=mix(c,vec3(1.,.76,.70),smoothstep(.5,.2,o)*.35); molhado=.18; return c; }
     void main(){
       float u=vP.x,d=vP.y,s=vP.z,au=abs(u);
-      float b=s-uFr; float n0=ruido(vec2(u,s)*.16)*.65+ruido(vec2(u,s)*.7)*.35;
+      float b=s-uFr; float n0=uImp.z<0.?.5:ruido(vec2(u,s)*.16)*.65+ruido(vec2(u,s)*.7)*.35;
       if(uFimSeg==0&&uVao.y>0.){ float serra=(ruido(vec2(u*1.3,2.))-.5)*1.6; if(b>uVao.x+serra&&b<uVao.y+serra) discard; }
       int t=uA; float fo=uImp.z<0.?-999.:frente(u,s)+(n0-.5)*(2.+uImp.z*.05); pal(step(0.,fo)); if(fo>0.) t=uB;
       if(t==0&&au>13.+7.*ruido(vec2(u*2.,s*.3))) discard;
       float mo,br; vec3 c=pow(pele(t,u,s,mo,br),vec3(1.55))*1.12;
-      float pt=smoothstep(52.,5.,d); vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N; if(pt>.01){ float g0=ruido(vec2(u,s)*6.1),g1=ruido(vec2(u+.09,s)*6.1),g2=ruido(vec2(u,s-.09)*6.1); N=normalize(N+vec3(g0-g1,0.,g0-g2)*.34*pt*(1.-mo*.6)); c*=1.+(g0-.5)*.12*pt; }
+      float pt=smoothstep(34.,5.,d); vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N; if(pt>.01){ float g0=ruido(vec2(u,s)*6.1),g1=ruido(vec2(u+.09,s)*6.1),g2=ruido(vec2(u,s-.09)*6.1); N=normalize(N+vec3(g0-g1,0.,g0-g2)*.34*pt*(1.-mo*.6)); c*=1.+(g0-.5)*.12*pt; }
       float lz=.60+.34*N.y+.34*gS*max(dot(N,normalize(vec3(SOL.x,.42,SOL.z))),0.); c*=mix(vec3(.8),gL,.55)*lz*1.10;
       // água: reflexo falso do céu com ondulação
       float on=(ruido(vec2(u*1.3,s*.55+uTempo*.6))-.5)*.16; vec3 R=reflect(-V,normalize(N+vec3(on,0.,on*.6))); float fr=pow(1.-max(dot(N,V),0.),3.);
