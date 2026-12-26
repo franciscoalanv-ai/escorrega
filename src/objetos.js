@@ -4,16 +4,18 @@ import { malhaPar, molde } from './moldes.js';
 import { malhaArco } from './formas.js';
 const COMUM = CEU_COR + `uniform float uNoite,uPre;`;
 const PINTA = /* glsl */`
+vec3 baixoG(){ return gH*.22; }
 // c: cor, bri: 0 fosco a 1 espelhado, met: metal, fo: folha (deixa o sol passar)
 vec3 pinta(vec3 c,vec3 N,vec3 V,float brilho,float alt,float d,float bri,float met,float fo){
-  float ndl=dot(N,normalize(vec3(-.42,.78,.46))), l=smoothstep(-.35,1.,ndl); vec3 S=normalize(vec3(SOL.x*1.6,.50,SOL.z*.75)); float so=max(dot(N,S),0.); float nv=max(dot(N,V),0.), fr=pow(1.-nv,4.);
-  vec3 cima=mix(gM,gT,.35)*.55+.24, baixo=gH*.34+.05; vec3 amb=mix(baixo,cima,.5+.5*N.y); float ao=mix(.30,1.,smoothstep(-.15,1.7,alt));
-  c=mix(c,c*c*1.25,.38); vec3 q=c*(amb*.74+gL*l*l*.98)*mix(1.10,.98,uNoite); q+=c*gL*vec3(1.,.78,.48)*so*1.05*gS; q*=ao;
-  vec3 R=reflect(-V,N); float e=mix(12.,150.,bri*bri); vec3 h1=normalize(V+normalize(vec3(-.42,.78,.46))), h2=normalize(V+S); float es=pow(max(dot(N,h1),0.),e)*.55+pow(max(dot(N,h2),0.),e)*gS*1.1; vec3 F=mix(vec3(.04),c,met)+(1.-mix(vec3(.04),c,met))*fr*bri;
-  vec3 amb2=corCeu(R.y*.9+.05); q=mix(q,q*.35,met); q+=amb2*F*(bri*bri)*mix(1.6,1.,met)*ao; q+=gL*es*bri*mix(vec3(.38),c,met)*ao;
-  if(fo>0.){ float tr=pow(max(dot(-V,SOL),0.),3.)*gS+.10; q+=c*vec3(1.25,1.12,.45)*gL*tr*fo*.85; }
-  q+=mix(gH,gL,.5)*fr*(.12+.38*gS)*(1.-bri*.5)*ao; q=mix(q,c*1.25+.06,brilho*mix(.65,1.,uNoite));
-  float f=1.-exp(-pow(max(d,0.)*.0098,1.8)); return mix(q,nevoa(-V),f*.96*(1.-brilho*uNoite*.45)); }
+  vec3 K=normalize(vec3(-.42,.78,.46)), S=normalize(vec3(SOL.x*1.6,.50,SOL.z*.75)); float ro=clamp(mix(.94,.16,bri),.12,1.), nk=dot(N,K), ns=max(dot(N,S),0.), nv=max(dot(N,V),.001), ao=mix(.34,1.,smoothstep(-.15,1.7,alt));
+  vec3 al=mix(c,c*c*1.25,.34), F0=mix(vec3(.04),al,met), di=al*(1.-met), so=gL*vec3(1.,.80,.52)*gS;
+  // luz do ambiente (o céu do lugar), luz principal e sol de frente
+  vec3 E=amb_(N,5.); float w=smoothstep(-.35,1.,nk); vec3 q=di*(E*.66+baixoG()*max(-N.y*.5+.35,0.)+gL*w*w*1.42+so*ns*2.3)*ao;
+  vec3 R=reflect(-V,N); vec2 vo=volta(ro,nv); vec3 es=amb_(R,ro*5.)*(F0*vo.x+vo.y)*mix(ao,1.,.35)*(1.+met*.5); vec3 Fk=F0+(1.-F0)*pow(1.-max(dot(V,normalize(V+K)),0.),5.);
+  es+=Fk*ggx(N,V,K,ro)*max(nk,0.)*gL*1.5*ao+(F0+.10)*ggx(N,V,S,ro)*ns*so*3.2*ao; q+=es;
+  if(fo>0.){ float tr=pow(max(dot(-V,SOL),0.),3.)*gS*1.5+.10; q+=c*vec3(1.25,1.12,.45)*gL*tr*fo*.85; }
+  float fr=pow(1.-nv,4.); q+=mix(gH,gL,.5)*fr*(.07+.34*gS)*(1.-bri*.5)*ao; q=mix(q,c*mix(1.7,3.4,uNoite)+.05,brilho*mix(.65,1.,uNoite));
+  float f=1.-exp(-pow(max(d,0.)*(.0092+.0030*exp(-max(alt,0.)*.16)),1.8)); return mix(q,nevoa(-V),f*.96*(1.-brilho*uNoite*.45)); }
 vec3 pinta(vec3 c,vec3 N,vec3 V,float brilho,float alt,float d){ return pinta(c,N,V,brilho,alt,d,.55,0.,0.); }`;
 const TEXTURA = /* glsl */`
 uniform highp sampler2DArray uMat; const float ESC[15]=float[15](.5,.42,.40,.34,.22,.30,1.1,.33,.6,.55,.5,.4,.6,.35,.45);
@@ -51,7 +53,7 @@ export function lote(U, a, b, itens, { ouro = 0, giro = 0, boia = 0, fixo = 0, c
       gl_Position=projectionMatrix*z; }`,
     fragmentShader: UTIL + COMUM + PINTA + TEXTURA + /* glsl */`uniform float uOuro,uPer,uChao; varying vec3 vN,vW; varying vec4 vC; varying float vA,vD,vF,vK,vO; varying vec3 vL,vNl; varying float vM;
     void main(){ pal(max(vO,uPre*.38)); vec3 V=normalize(cameraPosition-vW),N=vF>.5?normalize(cross(dFdx(vW),dFdy(vW))):normalize(vN); float mt=floor(vM+.5), alfa=1.; vec3 c;
-      if(uOuro>.5){ if(dot(N,V)<0.)N=-N; vec3 R=reflect(-V,N); float l=.5+.5*dot(N,normalize(vec3(-.45,.75,.35))); float s=pow(max(dot(R,normalize(vec3(-.3,.7,.6))),0.),18.); c=vC.rgb*(.50+.55*l)+vC.rgb*corCeu(R.y)*.55+vec3(1.,.9,.6)*s*1.1; float f=1.-exp(-pow(max(vD,0.)*.0075,2.)); c=mix(c,gH,f*.5); }
+      if(uOuro>.5){ if(dot(N,V)<0.)N=-N; vec3 R=reflect(-V,N); float l=.5+.5*dot(N,normalize(vec3(-.45,.75,.35))); float s=pow(max(dot(R,normalize(vec3(-.3,.7,.6))),0.),18.); c=vC.rgb*(amb_(R,1.4)*1.15+.22+.42*l*gL)+vC.rgb*vec3(1.,.92,.7)*s*2.6; float f=1.-exp(-pow(max(vD,0.)*.0075,2.)); c=mix(c,gH,f*.5); }
       else { vec4 x=materia(mt,vL,vNl); 
 #ifdef CHEIO
         const bool fol=false;
@@ -60,7 +62,7 @@ export function lote(U, a, b, itens, { ouro = 0, giro = 0, boia = 0, fixo = 0, c
 #endif
         if(dot(N,V)<0.) N=-N;
         float r=x.r*1.5; r=fol?r:mix(1.,r,1.55); vec3 k=vC.rgb*mix(max(r,.12),1.,vC.a); float bri=fol?.22:x.a, met=mt==8.?.75:0.;
-        if(!fol&&vD<70.) N=relevoN(N,x.gb,2.3*smoothstep(70.,18.,vD)); if(mt==7.){ k=x.a<.5?vec3(.52,.53,.55)*r:vC.rgb*.60*r; if(vC.a>.5) k=vC.rgb*(x.a<.5?.38:.62+.42*r); }
+        if(!fol&&vD<70.) N=relevoN(N,x.gb,3.0*smoothstep(70.,18.,vD)); if(mt==7.){ k=x.a<.5?vec3(.52,.53,.55)*r:vC.rgb*.60*r; if(vC.a>.5) k=vC.rgb*(x.a<.5?.38:.62+.42*r); }
         c=pinta(k,N,V,vC.a,vA,vD,bri,met,fol?1.:0.); if(uPer>.5){ vec3 G=normalize(vN); float q=pow(1.-abs(dot(G,V)),2.2)*smoothstep(110.,45.,vD); c=c*1.10+vec3(1.,.60,.18)*q*.55; } else if(uChao>.5){ float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,.80); c=mix(c,nevoa(-V),.05+.22*smoothstep(12.,110.,vD)); } }
       c=mix(c,mix(gL,vec3(1.),.5),vK*.30); gl_FragColor=vec4(tom(c),alfa);
       #include <colorspace_fragment>

@@ -36,12 +36,19 @@ float longe(float u,float s){ return length(vec2(u-uImp.x,s-uImp.y)); }
 float frente(float u,float s){ return uImp.z-longe(u,s); }
 float ergue(float u,float s){ if(uImp.z<0.) return 0.; float r=longe(u,s),f=uImp.z-r; return uImp.w*exp(-f*f*.012)*smoothstep(5.,26.,r); }
 `;
+// O céu do lugar, desenhado num cubo pequeno em HDR a cada troca. É ele que ilumina e se reflete em tudo
+export const AMBIENTE = { value: null };
 // Duas paletas: a do lugar de agora e a do próximo. pal() escolhe.
 export const CEU_COR = /* glsl */`
 uniform vec3 uTopo,uMeio,uHoriz,uLuz,uTopo2,uMeio2,uHoriz2,uLuz2; uniform vec2 uSol; vec3 gT,gM,gH,gL; float gS;
+uniform mediump samplerCube uEnv;
+vec3 amb_(vec3 d,float l){ return textureLod(uEnv,d,l).rgb; }
+// quanto do reflexo volta, por ângulo e aspereza (aproximação de Karis)
+vec2 volta(float ro,float nv){ vec4 r=ro*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04); float a=min(r.x*r.x,exp2(-9.28*nv))*r.x+r.y; return vec2(-1.04,1.04)*a+r.zw; }
+float ggx(vec3 N,vec3 V,vec3 L,float ro){ vec3 H=normalize(V+L); float nh=max(dot(N,H),0.),lh=max(dot(L,H),0.),a=ro*ro,a2=a*a,d=nh*nh*(a2-1.)+1.00001; return min(a2/(4.*d*d*max(.1,lh*lh)*(ro+.5)),40.); }
 void pal(float m){ gT=mix(uTopo,uTopo2,m); gM=mix(uMeio,uMeio2,m); gH=mix(uHoriz,uHoriz2,m); gL=mix(uLuz,uLuz2,m); gS=mix(uSol.x,uSol.y,m); }
 vec3 corCeu(float y){ return y>0. ? mix(gH,mix(gM,gT,smoothstep(.12,.75,y)),smoothstep(0.,.26,y)) : mix(gH,gM*.55,smoothstep(0.,-.5,y)); }
 const vec3 SOL=vec3(.3024,.1229,-.9452);
 vec3 nevoa(vec3 olhar){ float a=max(dot(olhar,SOL),0.); return gH+gL*vec3(1.,.74,.42)*(pow(a,5.)*.22+pow(a,40.)*.25)*gS; }
-vec3 tom(vec3 c){ c=clamp(c,0.,1.3); vec3 q=min(c,1.); c=mix(c,q*q*(3.-2.*q),.30); float l=dot(c,vec3(.3,.59,.11)); return max(mix(vec3(l),c,1.04),0.); }
+vec3 tom(vec3 c){ return max(c,0.); } // o filme é feito no fim, em pos.js
 `;

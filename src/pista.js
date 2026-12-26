@@ -85,12 +85,13 @@ export function criarPista(U) {
       int t=uA; float fo=uImp.z<0.?-999.:frente(u,s)+(n0-.5)*(2.+uImp.z*.05); float ilha=-9.; if(uFimSeg==0&&uPre>.001){ float q=smoothstep(-170.,-6.,b)*.66; ilha=ruido(vec2(u*.9,s*.55)*.16)*.62+ruido(vec2(u,s)*.42)*.38-(1.-q*.80); if(q<.001) ilha=-9.; } bool nov=fo>0.||ilha>0.; pal(fo>0.?1.:ilha>0.?.8:uPre*.38); if(nov) t=uB;
       if(t==0&&au>13.+7.*ruido(vec2(u*2.,s*.3))) discard;
       float mo,br; vec3 c=pow(pele(t,u,s,mo,br),vec3(1.55))*(t==35?.80:1.12);
-      vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N; float gl0=.12; vec3 cm=camada(t,u); if(cm.x>=0.){ vec4 x=texture(uMat,vec3(vec2(u,s)*cm.y,cm.x)); float r=x.r*1.5; c*=mix(1.,max(mix(1.,r*1.06,1.45),.1),min(cm.z,1.)); vec3 Tx=normalize(cross(vec3(0.,.02,-1.),N)); N=normalize(N+(Tx*(x.g-.5)-cross(N,Tx)*(x.b-.5))*2.2*cm.z*smoothstep(80.,8.,d)); gl0=x.a; }
-      float lz=.24+.56*max(dot(N,normalize(vec3(-.42,.78,.46))),0.)+.42*gS*max(dot(N,normalize(vec3(SOL.x,.42,SOL.z))),0.)+.14*N.y; c*=mix(vec3(.8),gL,.55)*lz*1.16;
+      vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N; float gl0=.12; vec3 cm=camada(t,u); if(cm.x>=0.){ vec4 x=texture(uMat,vec3(vec2(u,s)*cm.y,cm.x)); float r=x.r*1.5; c*=mix(1.,max(mix(1.,r*1.06,1.45),.1),min(cm.z,1.)); vec3 Tx=normalize(cross(vec3(0.,.02,-1.),N)); N=normalize(N+(Tx*(x.g-.5)-cross(N,Tx)*(x.b-.5))*2.9*cm.z*smoothstep(80.,8.,d)); gl0=x.a; }
+      float lz=.24+.56*max(dot(N,normalize(vec3(-.42,.78,.46))),0.)+.42*gS*max(dot(N,normalize(vec3(SOL.x,.42,SOL.z))),0.)+.14*N.y; c*=amb_(N,5.)*.62+gL*(.08+.80*max(dot(N,normalize(vec3(-.42,.78,.46))),0.))+gL*vec3(1.,.82,.55)*.55*gS*max(dot(N,normalize(vec3(SOL.x,.42,SOL.z))),0.);
+      { float y=dot(c,vec3(.3,.59,.11)); c=mix(c,c*c/max(y,.02)*.98,.10); c*=mix(.86,1.10,smoothstep(.05,.62,y)); }
       // água: reflexo falso do céu com ondulação
       float on=(ruido(vec2(u*1.3,s*.55+uTempo*.6))-.5)*.16; vec3 R=reflect(-V,normalize(N+vec3(on,0.,on*.6))); float fr=pow(1.-max(dot(N,V),0.),3.);
       float pista=1.-smoothstep(uLarg,uLarg+3.,au); float mol=mo*mix(.35,1.,pista);
-      c=mix(c,corCeu(max(R.y,.02)),clamp(.10+fr*.9,0.,1.)*mol); c+=gL*br; if(gS>.01){ float gl=pow(max(dot(R,SOL),0.),mix(10.,60.,gl0)); c+=gL*vec3(1.,.80,.52)*gl*(.06+gl0*.35+mol*.9)*gS; }
+      R.y=max(R.y,.02); float ro=clamp(1.-gl0*.75,.18,.95); vec3 dM=c; c=mix(c,amb_(R,1.1+on*4.),clamp(.10+fr*.9,0.,1.)*mol); { vec2 vo=volta(ro,max(dot(N,V),.001)); c+=amb_(R,ro*5.)*(.04*vo.x+vo.y)*(1.-mol)*.42; } c+=gL*br; if(gS>.01){ float gl=pow(max(dot(R,SOL),0.),mix(10.,60.,gl0)); c+=gL*vec3(1.,.80,.52)*gl*(.10+gl0*.7+mol*2.6)*gS; }
       // rastro em V
       if(d<1.2&&uNoChao>0.){ float at=max(-d,0.); float k=min(at/1.2,18.99); int i=int(k); float x0=uRastro[i],x1=uRastro[min(i+1,19)]; float x=u-mix(x0,x1,fract(k));
         float ab=.82+at*.42; float cr=smoothstep(.34,.0,abs(abs(x)-ab)); float dentro=smoothstep(ab,ab*.3,abs(x)); float esp=ruido(vec2(x*5.,s*2.2)); float f=exp(-at*.10)*uNoChao*smoothstep(1.2,0.,d);
@@ -103,7 +104,7 @@ export function criarPista(U) {
       if(uK<.03){ float fr2=smoothstep(uLarg+.5,uLarg+1.3,au); float y=dot(c,vec3(.3,.59,.11)); c=mix(c*.84,mix(mix(vec3(y),c,.78),nevoa(-V),.06+.20*smoothstep(10.,90.,d)),fr2); }
       float fog=1.-exp(-pow(max(d,0.)*.0098,1.8)); c=mix(c,nevoa(-V),fog*.97);
       c=tom(c);
-      gl_FragColor=vec4(c,1.);
+      gl_FragColor=vec4(c,1.+max(mol,smoothstep(.16,.46,gl0)*.62*pista)*(1.-fog)); // acima de 1: molhado, para o reflexo na tela
       #include <colorspace_fragment>
     }` };
   // um programa por par de lugares: só entram os dois chãos que podem aparecer

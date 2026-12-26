@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 (2026-12-26)
+
+New renderer. Every place now lights itself with its own sky: a small HDR environment cube is filmed from it and used for ambient light and reflections. Physically based shading (GGX, normal and roughness maps) on track, objects and characters. Ambient occlusion and contact shadows, screen-space reflections on wet and polished ground, sun shafts, height fog, bloom in five sizes, automatic exposure, filmic tone mapping, temporal antialiasing and a light velocity blur. Devices that cannot keep up drop to a lighter version by themselves; `?visual=1` to `3` forces one.
+
 ## 0.10.0 (2026-12-26)
 
 Ramps, flips, roofs and breaking glass. The orange strip and the fatal gap are gone: every place now ends in a ramp that throws you, and the next place only appears when you touch something, be it the ground, a window, a pyramid wall or the bottom of a hole. Stages are grouped in six journeys, each ending leads to the next, and what you had opened stays open. Every place has its own music. Whales, comets, a jaguar, a child's giant hand and some forty other things pass by in the distance. Characters and sleds are shown side by side, by group. Diamonds, a profile with nickname, and the world ranking.
