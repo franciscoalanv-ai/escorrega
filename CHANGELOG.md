@@ -12,6 +12,8 @@ Sound reviewed place by place: seven new songs (a siren in the sea, jungle drums
 
 The shop is open, with Stripe. Progress can be copied to another device. The site installs as an app and works offline.
 
+Starting a stage or browsing stages no longer freezes the first time on slow graphics cards.
+
 Fixed: on phones in low-power mode the picture lost sharpness for nothing. Fixed: a new song could be muted by the previous one ending.
 
 ## 0.8.1 (2026-12-26)
