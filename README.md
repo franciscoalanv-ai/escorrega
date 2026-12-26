@@ -22,7 +22,7 @@ Grandma's aluminium basin gets loose on the seafront. Every time it hits the gro
 - **Universe**: the Sun, the Moon, Mars, Saturn's ring and a black hole.
 - **The End of the World**: pieces of every other stage, all the tricks at once. Almost impossible without help.
 
-You don't choose the speed: it goes up with every place and every stage. Each stage is harder than the one before. Each place ends in a gap with arrows on the ground: whoever doesn't jump loses a life. In the air you sometimes ride something: a macaw, a ray, a dragonfly, a comet. In the last five stages, very rarely, there is a heart. Coins buy 30 characters and their matching sleds; a few change the game (one slows the world down, one lights up the dark). Three coin packs, five sleds and the season pass are sold for real money through Stripe payment pages, on the website only. Everything the game needs to be finished is free, and there are no ads.
+You don't choose the speed: it goes up with every place and every stage. Each stage is harder than the one before. Each place ends in a ramp that throws you; in the air you can flip, and landing mid-flip makes you wobble. The world only changes when you touch something: the ground, a window you smash, a wall you go through, or the bottom of a hole. There are roofs to ride and panes to break on the way. In the air you sometimes ride something: a macaw, a ray, a dragonfly, a comet. In the last five stages, very rarely, there is a heart. Coins buy 30 characters and their matching sleds; a few change the game (one slows the world down, one lights up the dark). Three coin packs, five sleds and the season pass are sold for real money through Stripe payment pages, on the website only. Everything the game needs to be finished is free, and there are no ads.
 
 **Seasons.** The opening screen is split between the two sides of the season, and your finger drags the border. The season stage is open to everyone, and it runs up or down depending on the side you pick. Collecting feathers or embers in any stage unlocks both characters and their sleds. Season 1, Angels and Demons, runs until January 20, 2027. A season is one file: `src/temporada.js`.
 
@@ -36,7 +36,7 @@ Besides the stages there are other modes: **Pick a Stage**, any stage against th
 
 **Play:** https://franciscoalanv-ai.github.io/escorrega/
 
-Arrow keys or A/D to steer, Space to jump. P pauses. On a phone, the basin follows your finger; swipe up, tap, or touch with a second finger to jump. The game speaks Portuguese or English, following the browser. Progress is saved in the browser only.
+Arrow keys or A/D to steer, Space to jump. P pauses. On a phone, the basin follows your finger; swipe up, tap, or touch with a second finger to jump. The game speaks Portuguese or English, following the browser. Progress is saved in the browser; a code (and, when enabled, a Google account) carries it to another device.
 
 ## What may be useful to you
 
@@ -69,7 +69,7 @@ Purchases: `src/ranking.js` points to one Stripe payment page per item. The page
 
 ## Status
 
-Version 0.9.2. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.10.0. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 (2026-12-26)
+
+Ramps, flips, roofs and breaking glass. The orange strip and the fatal gap are gone: every place now ends in a ramp that throws you, and the next place only appears when you touch something, be it the ground, a window, a pyramid wall or the bottom of a hole. Stages are grouped in six journeys, each ending leads to the next, and what you had opened stays open. Every place has its own music. Whales, comets, a jaguar, a child's giant hand and some forty other things pass by in the distance. Characters and sleds are shown side by side, by group. Diamonds, a profile with nickname, and the world ranking.
+
 ## 0.9.2 (2026-12-26)
 
 The very first slide teaches one gesture at a time and cannot hurt you until you have learned both; the first change of place now comes in about 15 seconds. The sea stage was a wall and is not any more. The first "go on from here" of each run is free, and after three losses in a stage Grandma sends an extra basin. Links sent from a stage open that stage, with your time to beat. Dark stretches are less dark.

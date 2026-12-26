@@ -220,7 +220,7 @@ h1{margin:0;font-size:0;line-height:0;width:clamp(180px,58vw,330px)}
 #grade,#carta{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(var(--topo) + 18px) 14px calc(var(--pe) + 16px);text-align:center;background:#1a1836}
 #grade h2{font-family:var(--tit);font-size:30px;line-height:1.05;color:var(--am)}#gsub{font-size:16px;max-width:26em;text-wrap:balance}
 #glista{flex:1;min-height:0;width:min(760px,100%);overflow:auto;display:grid;gap:10px;grid-auto-rows:max-content;padding:4px 2px 12px;overscroll-behavior:contain;scrollbar-width:thin}
-#glista.fs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#glista.cs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px}
+#glista.fs{display:flex;flex-wrap:wrap;align-content:flex-start}#glista.fs .fc{flex:1 1 150px}#glista.fs .gv{flex:0 0 100%}#glista.cs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px}
 .fc{height:158px;border:3px solid #0e0c22;border-radius:20px;background-size:cover;background-position:center 60%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:10px 12px;color:#fff;overflow:hidden}
 #glista .gv{grid-column:1/-1;font-family:var(--tit);font-weight:400;font-size:21px;margin:14px 2px 0;color:inherit}#glista .gv:first-child{margin-top:0}#viag{font-size:14px;font-weight:600;letter-spacing:.01em;opacity:.86;margin-bottom:1px}
 .fc b{font-family:var(--tit);font-weight:400;font-size:19px;line-height:1.05;text-wrap:balance;text-shadow:0 2px 0 #1a1836}.fc span{font-size:14px;opacity:.92;font-variant-numeric:lining-nums tabular-nums;margin-top:3px}.fc:active{transform:scale(.97)}

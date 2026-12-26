@@ -3,7 +3,7 @@
 // entra: 'chao' | 'vidro' | 'parede' | 'buraco'. par: qual moldura e tampa (só vidro e parede).
 // cores: cacos da passagem, ou do vidro da pista quando não há passagem. coresV: sempre as do vidro da pista.
 import { MUNDOS } from './mundos.js';
-const CORES = { vitrine: ['#8ff0e4', '#d8fffa', '#5cd8d4', '#ffffff'], piramide: ['#d8b070', '#c89c5c', '#e4c084', '#14507c'], catedral: ['#ff3a4c', '#2c7cff', '#ffc02c', '#2cc47c', '#8a4aff'], tijolo: ['#c86a48', '#a84c30', '#e08c60', '#f0e4d0'], gelo: ['#e8faff', '#a8dcf6', '#6cbce8', '#ffffff'], madeira: ['#b06238', '#9c5530', '#c0723f', '#f4e4c4'], nave: ['#8c98bc', '#6c769c', '#dfe6f4', '#ffc81c'], pele: ['#ff9cac', '#c8385c', '#ffc4b4', '#e8647c'], papel: ['#ff6c84', '#fff4e0', '#2c9cd0', '#ffc93c', '#3cb8b0'], basalto: ['#46363e', '#33262e', '#584450', '#ff5a10'], cristal: ['#d8a0ff', '#b884ff', '#f8e8ff'] };
+const CORES = { janela: ['#a8e4f0', '#f4ffff', '#f4ead6', '#7cc8dc'], aquario: ['#5ac8f0', '#c8f6ff', '#1f8fc4', '#ffffff'], vitrine: ['#8ff0e4', '#d8fffa', '#5cd8d4', '#ffffff'], piramide: ['#d8b070', '#c89c5c', '#e4c084', '#14507c'], catedral: ['#ff3a4c', '#2c7cff', '#ffc02c', '#2cc47c', '#8a4aff'], tijolo: ['#c86a48', '#a84c30', '#e08c60', '#f0e4d0'], gelo: ['#e8faff', '#a8dcf6', '#6cbce8', '#ffffff'], madeira: ['#b06238', '#9c5530', '#c0723f', '#f4e4c4'], nave: ['#8c98bc', '#6c769c', '#dfe6f4', '#ffc81c'], pele: ['#ff9cac', '#c8385c', '#ffc4b4', '#e8647c'], papel: ['#ff6c84', '#fff4e0', '#2c9cd0', '#ffc93c', '#3cb8b0'], basalto: ['#46363e', '#33262e', '#584450', '#ff5a10'], cristal: ['#d8a0ff', '#b884ff', '#f8e8ff'] };
 const E = (rampa, plat, vidro, entra, par = '') => { const coresV = CORES[{ gelo: 'gelo', cristal: 'cristal' }[vidro] || 'vitrine']; return { rampa, plat, vidro, entra, par, cores: CORES[par] || coresV, coresV }; };
 export const ESTILO = {
   // fortaleza
@@ -30,7 +30,7 @@ export const ESTILO = {
   russa: E('neon', 'metal', '', 'chao'),
   trem_fantasma: E('neon', 'telhado', '', 'parede', 'madeira'),
   bolinhas: E('brinquedo', 'toldo', 'pista', 'buraco'),
-  roda: E('neon', 'toldo', 'pista', 'vidro', 'vitrine'),
+  roda: E('neon', 'toldo', 'pista', 'vidro', 'janela'),
   // terra
   floresta: E('madeira', 'tronco', '', 'chao'),
   caverna: E('pedra', 'pedra', 'cristal', 'buraco'),
@@ -40,7 +40,7 @@ export const ESTILO = {
   estrada: E('rua', 'conteiner', '', 'chao'),
   // mar
   praia: E('madeira', 'toldo', '', 'chao'),
-  mar: E('pedra', 'coral', 'pista', 'vidro', 'vitrine'),
+  mar: E('pedra', 'coral', 'pista', 'vidro', 'aquario'),
   voo_raia: E('madeira', 'coral', '', 'chao'),
   naufragio: E('madeira', 'coral', '', 'parede', 'madeira'),
   abismo: E('viva', 'coral', 'cristal', 'buraco'),
@@ -48,19 +48,19 @@ export const ESTILO = {
   // jardim
   gramado: E('viva', 'tronco', '', 'parede', 'madeira'),
   voo_jardim: E('viva', 'tronco', '', 'chao'),
-  flor: E('viva', 'tronco', 'pista', 'vidro', 'vitrine'),
+  flor: E('viva', 'tronco', 'pista', 'vidro', 'janela'),
   formigueiro: E('pedra', 'tronco', '', 'buraco'),
   teia: E('madeira', 'tronco', 'cristal', 'chao'),
   maca: E('viva', 'tronco', '', 'buraco'),
   // quarto
-  mesa_desenho: E('brinquedo', 'livro', 'pista', 'vidro', 'vitrine'),
+  mesa_desenho: E('brinquedo', 'livro', 'pista', 'vidro', 'janela'),
   chao_quarto: E('brinquedo', 'livro', '', 'buraco'),
   debaixo_cama: E('brinquedo', 'livro', '', 'parede', 'papel'),
   cabana_lencol: E('brinquedo', 'livro', '', 'chao'),
   cama_noite: E('brinquedo', 'livro', '', 'chao'),
   // banda
   piano: E('neon', 'palco', 'pista', 'chao'),
-  violao: E('madeira', 'palco', 'pista', 'vidro', 'vitrine'),
+  violao: E('madeira', 'palco', 'pista', 'vidro', 'janela'),
   bateria: E('neon', 'palco', '', 'parede', 'madeira'),
   vinil: E('neon', 'palco', '', 'chao'),
   caixasom: E('neon', 'palco', '', 'buraco'),
@@ -122,7 +122,7 @@ export const ESTILO = {
   buraco: E('neon', 'metal', '', 'buraco'),
   // fim
   fim_cidade: E('rua', 'onibus', 'pista', 'chao'),
-  fim_mar: E('rua', 'conteiner', 'pista', 'vidro', 'vitrine'),
+  fim_mar: E('rua', 'conteiner', 'pista', 'vidro', 'aquario'),
   fim_ceu: E('rua', 'pedra', '', 'chao'),
   fim_quarto: E('brinquedo', 'livro', '', 'parede', 'tijolo'),
   fim_avesso: E('rua', 'telhado', 'pista', 'chao'),
