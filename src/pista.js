@@ -97,7 +97,6 @@ export function criarPista(U) {
         float ri=pow(ruido(vec2(x*7.,s*.5)),2.); c=mix(c,mix(gL,vec3(1.,.80,.52),.45)*1.15,(cr*(.35+.65*esp)*.95+dentro*.55*ri)*f*uVel); }
       if((t>=37&&t<=40)||t==30) c*=1.-.30*smoothstep(uLarg-.4,uLarg+1.9,au);
       if(uFimSeg==1){ float l=s-(uFr-34.); if(l>0.&&l<5.){ vec2 q=floor(vec2(u/1.25,l/1.25)); c=mix(vec3(.05,.05,.12),vec3(1.),mod(q.x+q.y,2.)); } }
-      if(uFimSeg==0&&uVao.y>0.&&uImp.z<0.){ float q=uVao.x-b; if(q>0.&&q<uZona&&au<uLarg+1.){ float se=fract((q+abs(u)*.55)*.30+uTempo*1.4); float f=smoothstep(.0,.08,se)*smoothstep(.62,.5,se); c=mix(c,vec3(1.,.36,.12),smoothstep(uZona,uZona-2.5,q)*.88); c=mix(c,vec3(1.,.97,.88),f*smoothstep(uZona,uZona-2.5,q)); } }
       if(fo<=0.&&ilha>-8.){ float w=.012; c=mix(c,mix(gL,vec3(1.),.55),smoothstep(w*2.2,0.,abs(ilha-w))*.65); c*=1.-.22*smoothstep(w*.7,w*.25,abs(ilha)); }
       // a onda: anéis do lugar novo, linha escura na beira e clarão na frente
       if(uImp.z>0.){ float an=smoothstep(30.,0.,fo)*step(0.,fo); float cla=smoothstep(.62,.92,dot(c,vec3(.33))); c=mix(c,mix(mix(gL,vec3(1.),.55),gM*.40,cla),an*pow(.5+.5*sin(fo*1.7),5.)*.62*(1.-uCalmo*.6)); float gr=1.+uImp.z*.022; c=mix(c,mix(gL,vec3(1.),.7),smoothstep(3.4*gr,0.,abs(fo-1.2*gr))*.75); c*=1.-.92*smoothstep(.34*gr,.16*gr,abs(fo)); c=mix(c,uLuz2,smoothstep(-9.*gr,0.,fo)*step(fo,0.)*.55); }

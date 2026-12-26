@@ -27,7 +27,7 @@ export const PERSONAGENS = [
   { id: 'atena', pt: 'Atena', en: 'Athena', preco: 6000, dpt: 'A coruja vê os obstáculos antes.', den: 'The owl sees trouble first.' },
   { id: 'zeusinho', pt: 'Zeusinho', en: 'Little Zeus', preco: 6500, dpt: 'A barba é de mentira. O raio não.', den: 'The beard is fake. The bolt is not.' },
   { id: 'sucateira', pt: 'Sucateira', en: 'Scrapper', preco: 5500, dpt: 'Conserta o mundo com o que sobrou dele.', den: 'She mends the world with what is left of it.' },
-  { id: 'anjinho', pt: 'Anjinho', en: 'Little angel', real: 'Temporada', temp: 1, plana: .62, asa: 1, dpt: 'Plana no ar. Uma vez por fase, as asas salvam você da queda.', den: 'Glides. Once per stage, his wings save you from a fall.' },
+  { id: 'anjinho', pt: 'Anjinho', en: 'Little angel', real: 'Temporada', temp: 1, plana: .62, asa: 1, dpt: 'Plana no ar. Uma vez por fase, as asas seguram a batida que ia te parar.', den: 'Glides. Once per stage, his wings take the hit that would stop you.' },
   { id: 'diabinho', pt: 'Diabinho', en: 'Little devil', real: 'Temporada', temp: 1, brasa: 25, dpt: 'A cada 25 moedas ele pega fogo e atravessa tudo.', den: 'Every 25 coins he catches fire and goes through anything.' },
   { id: 'lourdinha', pt: 'Lourdinha', en: 'Little Lourdes', real: 'Passe', passe: 1, dpt: 'A vó aos oito anos. Foi ela que desceu primeiro. Vem no passe.', den: 'Grandma at eight. She was the first to slide. Comes with the pass.' },
 ];
@@ -70,7 +70,7 @@ export const ESCORREGADORES = [
 // Passe da temporada: as missões já valem moedas para todo mundo. Quem tiver o passe ganha também a segunda coluna (bloqueado até existir pagamento).
 export const PASSE = { preco: 'R$ 19,90', moedas: 2500, itens: ['lourdinha', 'jangada', 'anjinho', 'harpa', 'diabinho', 'tacho'], missoes: [
   { id: 'moedas1', de: 'moedas', n: 100, da: 50, pt: 'Pegar 100 moedas', en: 'Take 100 coins' },
-  { id: 'vaos', de: 'vaos', n: 10, da: 80, pt: 'Atravessar 10 vãos', en: 'Clear 10 gaps' },
+  { id: 'vaos', de: 'vaos', n: 10, da: 80, pt: 'Saltar 10 rampas', en: 'Take 10 ramps' },
   { id: 'imas', de: 'imas', n: 5, da: 80, pt: 'Pegar 5 ímãs', en: 'Pick up 5 magnets' },
   { id: 'raspao', de: 'raspoes', n: 50, da: 150, pt: 'Passar raspando 50 vezes', en: 'Shave past 50 times' },
   { id: 'fases', de: 'fases', n: 3, da: 150, pt: 'Terminar 3 fases diferentes', en: 'Finish 3 different stages', p: 'vaqueiro' },
