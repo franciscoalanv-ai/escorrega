@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import { UTIL, CEU_COR } from './glsl.js';
 export function criarCeu(U) {
   const m = new THREE.ShaderMaterial({
-    uniforms: U, side: THREE.BackSide, depthWrite: false, depthTest: false,
-    vertexShader: `varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); }`,
+    uniforms: U, side: THREE.BackSide, depthWrite: false,
+    vertexShader: `varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); gl_Position.z=gl_Position.w*.99999; }`,
     fragmentShader: UTIL + CEU_COR + /* glsl */`
     uniform float uP[13],uP2[13]; uniform float uCort,uPre; varying vec3 vD; float P[13];
     float fb(vec2 p){ return ruido(p)*.55+ruido(p*2.1+3.7)*.29+ruido(p*4.3+9.1)*.16; }
@@ -37,5 +37,5 @@ export function criarCeu(U) {
       c=tom(c); c+=(h21(gl_FragCoord.xy)-.5)/200.; gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
     }` });
-  const s = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), m); s.frustumCulled = false; s.renderOrder = -10; return s;
+  const s = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), m); s.frustumCulled = false; s.renderOrder = 900; /* por último: só pinta onde nada cobriu */ return s;
 }

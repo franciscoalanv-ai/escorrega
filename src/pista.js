@@ -104,5 +104,5 @@ export function criarPista(U) {
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
     }` });
-  const p = new THREE.Mesh(g, m); p.frustumCulled = false; return p;
+  const p = new THREE.Mesh(g, m); p.frustumCulled = false; p.renderOrder = 800; return p;
 }
