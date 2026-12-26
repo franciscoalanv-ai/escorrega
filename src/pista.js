@@ -90,7 +90,7 @@ export function criarPista(U) {
       float pista=1.-smoothstep(uLarg,uLarg+3.,au); float mol=mo*mix(.35,1.,pista);
       c=mix(c,corCeu(max(R.y,.02)),clamp(.10+fr*.9,0.,1.)*mol); c+=gL*br; if(gS>.01){ float gl=pow(max(dot(R,SOL),0.),mix(10.,60.,gl0)); c+=gL*vec3(1.,.80,.52)*gl*(.06+gl0*.35+mol*.9)*gS; }
       // rastro em V
-      if(d<1.2&&uNoChao>0.){ float at=max(-d,0.); float k=min(at/1.2,18.99); int i=int(k); float x0=0.,x1=0.; for(int j=0;j<20;j++){ if(j==i)x0=uRastro[j]; if(j==i+1)x1=uRastro[j]; } float x=u-mix(x0,x1,fract(k));
+      if(d<1.2&&uNoChao>0.){ float at=max(-d,0.); float k=min(at/1.2,18.99); int i=int(k); float x0=uRastro[i],x1=uRastro[min(i+1,19)]; float x=u-mix(x0,x1,fract(k));
         float ab=.82+at*.42; float cr=smoothstep(.34,.0,abs(abs(x)-ab)); float dentro=smoothstep(ab,ab*.3,abs(x)); float esp=ruido(vec2(x*5.,s*2.2)); float f=exp(-at*.10)*uNoChao*smoothstep(1.2,0.,d);
         float ri=pow(ruido(vec2(x*7.,s*.5)),2.); c=mix(c,mix(gL,vec3(1.,.80,.52),.45)*1.15,(cr*(.35+.65*esp)*.95+dentro*.55*ri)*f*uVel); }
       if((t>=37&&t<=40)||t==30) c*=1.-.30*smoothstep(uLarg-.4,uLarg+1.9,au);
