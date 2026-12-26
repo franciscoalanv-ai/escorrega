@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1 (2026-12-26)
+
+Sound: 22 songs, 88 ambiences and 57 effects, recorded.
+
+Phones: the picture is now drawn at up to 1.9 times the page pixels (it was close to 1). The next place is built a little per frame and sent to the graphics card piece by piece, so changing place no longer freezes. Resolution only changes after two slow seconds, never because of a single hiccup.
+
+Shop: overlapping text fixed, one short line per character and sled, four missions at a time.
+
 ## 0.8.0 (2026-12-26)
 
 Seasons. Season 1, Angels and Demons, until January 20. A new interactive opening screen, made for phones first: heaven and hell share the screen and your finger drags the border between them.

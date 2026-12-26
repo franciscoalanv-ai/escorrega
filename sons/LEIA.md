@@ -2,7 +2,7 @@
 
 `manifesto.json` lista os sons gerados no ElevenLabs (flow `cTTRKIEEzU9rx9KG0kjh`): 152 ambientes, climas e efeitos, e 22 músicas.
 
-Para colocar no jogo:
+Já estão no jogo, em `docs/sons/` (volume igualado e laço costurado fora do jogo; `lacos.json` guarda o tamanho de cada laço). Para trocar ou somar:
 
 1. Pedir os links novos com `creative_get_flow_run_status`, até 20 `session_id` por vez. Eles vencem em cerca de um dia.
 2. Baixar cada um como `docs/sons/<chave>.mp3` e reduzir para 96 kbps (`ffmpeg -b:a 96k`), porque celular baixa pela rede.

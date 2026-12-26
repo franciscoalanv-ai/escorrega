@@ -13,6 +13,6 @@ export function criarAcabamento(R, aa = 4) {
       #include <colorspace_fragment>
     }`);
   const passa = (m, a) => { q.material = m; R.setRenderTarget(a); R.render(cena, cam); };
-  return { brilho: 1, tamanho(w, h, e) { const W = Math.max(4, Math.round(w * e)), H = Math.max(4, Math.round(h * e)); A.setSize(W, H); B.setSize(Math.max(2, W >> 2), Math.max(2, H >> 2)); C.setSize(Math.max(2, W >> 2), Math.max(2, H >> 2)); luz.uniforms.p.value.set(1 / W, 1 / H); fim.uniforms.p.value.set(1 / W, 1 / H); fim.uniforms.n.value = e < 1 ? .34 : .14; },
+  return { brilho: 1, tamanho(w, h, e) { const W = Math.max(4, Math.round(w * e)), H = Math.max(4, Math.round(h * e)); A.setSize(W, H); B.setSize(Math.max(2, W >> 2), Math.max(2, H >> 2)); C.setSize(Math.max(2, W >> 2), Math.max(2, H >> 2)); luz.uniforms.p.value.set(1 / W, 1 / H); fim.uniforms.p.value.set(1 / W, 1 / H); fim.uniforms.n.value = e < 1 ? .34 : .16; },
     desenha(c, k) { const l = R.info.autoReset; R.info.autoReset = false; R.info.reset(); R.setRenderTarget(A); R.render(c, k); passa(luz, B); borra.uniforms.t.value = B.texture; borra.uniforms.p.value.set(1 / B.width, 0); passa(borra, C); borra.uniforms.t.value = C.texture; borra.uniforms.p.value.set(0, 1 / B.height); passa(borra, B); passa(fim, null); R.info.autoReset = l; } };
 }

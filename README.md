@@ -57,7 +57,7 @@ npm test           # an autopilot slides each stage several times to check that 
 
 ## Status
 
-Version 0.8. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.8.1. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 
