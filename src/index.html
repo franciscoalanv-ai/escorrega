@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:title" content="Escorrega"><meta property="og:description" content="De que lado você desce?"><meta property="og:image" content="https://franciscoalanv-ai.github.io/escorrega/icones/cartaz.jpg">
+<meta property="og:title" content="Escorrega"><meta property="og:description" content="A bacia da vó escapou. A cada pulo, o mundo vira outro."><meta property="og:image" content="https://franciscoalanv-ai.github.io/escorrega/icones/cartaz.jpg">
 <style>
 /*FONTES*/
 :root{--t:#fbf7ee;--az:#1a1836;--am:#ffb51f;--ve:#e0352f;--areia:#efe6d2;--tit:'Titan One','Arial Rounded MT Bold','Arial Black',sans-serif;--tex:'Signika','Trebuchet MS',Verdana,sans-serif;--topo:env(safe-area-inset-top,0px);--pe:env(safe-area-inset-bottom,0px)}
@@ -201,6 +201,22 @@ h1{margin:0;font-size:0;line-height:0;width:clamp(180px,58vw,330px)}
 #pausa{flex-direction:row;padding-bottom:50px}#pausa h2{margin:0 12px 0 0;font-size:34px}#pausa button{min-width:0}
 #rank{gap:7px;padding:10px}#rank h2{font-size:26px;--o:3px}#rlista{height:auto;flex:1;min-height:0}
 #foto{flex-direction:row}#foto img{max-height:86vh}#foto div{flex-direction:column}}
+#vitrine{position:fixed;inset:0;z-index:4;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-align:center}
+#vitrine::before{content:'';position:absolute;inset:0 0 auto;height:210px;background:linear-gradient(rgba(38,16,62,.86),rgba(38,16,62,.5) 55%,transparent)}
+#vtopo{position:relative;padding:calc(var(--topo) + 16px) 16px 0}#vtit{font-family:var(--tit);font-size:clamp(28px,8.4vw,44px);line-height:1;background:linear-gradient(100deg,#fff 6%,#ffe9a8 40%,#ffb03a 62%,#ff6a2c 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(30,10,34,.8))}
+#vsub{font-size:18px;margin-top:3px;text-shadow:0 1px 4px #1a0c22}#vdata{display:inline-block;margin-top:6px;font-size:14px;background:#ff5a26;border-radius:99px;padding:3px 12px}
+#vbaixo{position:relative;pointer-events:auto;align-self:center;width:min(460px,100%);max-height:58%;display:flex;flex-direction:column;align-items:center;background:linear-gradient(#3a1d5c,#1b1236 70%);border-radius:28px 28px 0 0;border-top:3px solid #ffc94a;padding:0 14px calc(var(--pe) + 8px);box-shadow:0 -14px 50px rgba(20,8,40,.55)}
+#vquem{position:absolute;bottom:100%;left:0;right:0;padding:26px 18px 10px;background:linear-gradient(transparent,rgba(30,14,54,.72));pointer-events:none}#vnome{font-family:var(--tit);font-weight:400;font-size:29px;line-height:1;text-shadow:0 3px 0 #1a1836}#vpoder{font-size:16px;line-height:1.25;margin-top:4px;text-wrap:balance;text-shadow:0 1px 3px #1a0c22}
+#vrola{flex:0 1 auto;min-height:0;overflow:auto;width:100%;padding-top:13px;scrollbar-width:none}
+#vlista{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.vi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;border:2.5px solid #5b3c8a;border-radius:16px;background:radial-gradient(circle at 50% 34%,#6a4aa6,#35205c 72%);padding:4px 3px 7px;color:#fff;line-height:1.1}
+.vi img{width:min(74px,17vw);height:auto;aspect-ratio:1;margin-top:2px}.vi b{font-weight:600;font-size:14px;text-wrap:balance}.vi span{font-size:12px;opacity:.85}.vi.on{border-color:#ffc94a;background:radial-gradient(circle at 50% 34%,#c98a2a,#5a2c5c 78%)}
+.vi:first-child{grid-column:span 2;background:radial-gradient(circle at 50% 38%,#ffd257,#c26a10 90%);border-color:#ffe39a;color:#2a1536}.vi:first-child b{font-family:var(--tit);font-weight:400;font-size:20px}.vi:first-child span{font-size:14px;opacity:1}
+.vmo{width:52px;height:52px;margin:9px 0 6px;border-radius:50%;background:radial-gradient(circle,#ffd98a 0 26%,#ffb51f 28% 52%,#e88f00 54%);border:4px solid var(--az);box-shadow:-20px 7px 0 -8px #ffb51f,20px 7px 0 -8px #ffb51f}
+#vmis{font-size:14px;line-height:1.3;margin:9px 4px 0;color:#ffe3a6;text-wrap:balance}#vcompra{width:100%;min-height:62px;margin-top:11px;font-size:25px;flex:none}#vcompra:enabled{animation:brilha 2.6s ease-in-out infinite}@keyframes brilha{0%,70%,100%{filter:none}82%{filter:brightness(1.16) saturate(1.1)}}
+#vitrine .lig{flex:none}#vleg{font-size:12.5px;line-height:1.3;color:#c9bde6;text-wrap:balance;flex:none}#vleg:empty{display:none}
+@media(max-height:720px) and (max-aspect-ratio:11/10){#vbaixo{max-height:62%}.vi img{width:54px}#vcompra{min-height:52px;font-size:21px}#vitrine .lig{min-height:38px}}
+@media(min-aspect-ratio:11/10){#vbaixo{position:absolute;right:16px;bottom:0;max-height:calc(100% - 20px);width:clamp(320px,44vw,460px)}#vtopo{align-self:flex-start;text-align:left;max-width:50vw}#vquem{position:fixed;left:0;right:auto;bottom:0;width:calc(100vw - clamp(320px,44vw,460px) - 30px)}}
+@media(max-height:520px) and (min-aspect-ratio:11/10){.vi img{width:42px}.vmo{width:34px;height:34px}#vcompra{min-height:46px;font-size:19px}#vleg{font-size:11.5px}#vtit{font-size:26px}}
 #grade,#carta{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(var(--topo) + 18px) 14px calc(var(--pe) + 16px);text-align:center;background:#1a1836}
 #grade h2{font-family:var(--tit);font-size:30px;line-height:1.05;color:var(--am)}#gsub{font-size:16px;max-width:26em;text-wrap:balance}
 #glista{flex:1;min-height:0;width:min(760px,100%);overflow:auto;display:grid;gap:10px;grid-auto-rows:max-content;padding:4px 2px 12px;overscroll-behavior:contain;scrollbar-width:thin}
@@ -239,6 +255,8 @@ h1{margin:0;font-size:0;line-height:0;width:clamp(180px,58vw,330px)}
 <div id="fim" role="dialog" aria-labelledby="ftit" inert><h2 id="ftit"></h2><p class="s"></p><div class="metas"></div><small></small><div class="l"></div></div>
 <div id="rank" role="dialog" aria-labelledby="rtit" hidden><h2 id="rtit"></h2><div class="ab"><button id="rhoje"></button><button id="rgeral"></button></div><div id="rlista"></div><div id="rmeu"><input id="rnome" maxlength="14" autocomplete="nickname"><button class="go" id="renv"></button></div><button class="se" id="rfecha"></button></div>
 <div id="foto" role="dialog" hidden><img alt=""><div><button class="go" id="fbaixa"></button><button class="se" id="ffecha"></button></div></div>
+<div id="vitrine" role="dialog" aria-labelledby="vtit" hidden><div id="vtopo"><h2 id="vtit"></h2><p id="vsub"></p><p id="vdata"></p></div>
+<div id="vbaixo"><div id="vquem"><b id="vnome"></b><p id="vpoder"></p></div><div id="vrola"><div id="vlista"></div><p id="vmis"></p></div><button class="go" id="vcompra"></button><button class="lig" id="vnao"></button><p id="vleg"></p></div></div>
 <div id="grade" role="dialog" aria-labelledby="gtit" hidden><h2 id="gtit"></h2><p id="gsub"></p><div id="glista"></div><button class="se" id="gfecha"></button></div>
 <div id="carta" role="dialog" aria-labelledby="cde" hidden><div class="papel"><p id="cde"></p><p id="ctxt"></p><p id="cass"></p></div><button class="go" id="cfecha"></button></div>
 <div id="bt"><button id="btemp"></button><button id="bsom"></button><button id="bcal"></button></div>

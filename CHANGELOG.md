@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 (2026-12-26)
+
+The season pass has its own showcase, with everything it includes turning in 3D, before any payment. A new picture for shared links. Healing, records and the end of the countdown can be heard again over recorded songs.
+
 ## 0.9.0 (2026-12-26)
 
 Four new stages: Norse Mythology, In the Beginning, Gregorian Chant and Ancient Egypt. 20 stages and 111 places.
