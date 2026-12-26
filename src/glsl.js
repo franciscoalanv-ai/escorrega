@@ -22,6 +22,10 @@ vec3 dobra(vec3 p){
   return vec3(q+caminho(p.z),-p.z);
 }
 `;
+export const RELEVO = /* glsl */`
+uniform float uRel,uLarg;
+float relevo(float u,float s){ float o=max(abs(u)-uLarg-1.5,0.); return uRel*smoothstep(0.,16.,o)*(.35+.65*(.5+.5*sin(u*.19+sin(s*.043)*2.)*cos(s*.061+u*.07)))+o*o*.002*uRel*.4; }
+`;
 export const CEU_COR = /* glsl */`
 uniform vec3 uTopo,uMeio,uHoriz,uLuz;
 vec3 corCeu(float y){ return y>0. ? mix(uHoriz,mix(uMeio,uTopo,smoothstep(.12,.75,y)),smoothstep(0.,.26,y)) : mix(uHoriz,uMeio*.55,smoothstep(0.,-.5,y)); }
