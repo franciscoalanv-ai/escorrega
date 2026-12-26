@@ -1,38 +1,57 @@
 import * as THREE from 'three';
-import { UTIL, DOBRA, RELEVO } from './glsl.js';
-import { malhaPar } from './moldes.js';
+import { UTIL, DOBRA, RELEVO, ONDA, CEU_COR } from './glsl.js';
+import { malhaPar, molde } from './moldes.js';
 import { malhaArco } from './formas.js';
-const COMUM = `uniform vec3 uHoriz,uMeio,uLuz; uniform float uNoite;`;
+const COMUM = CEU_COR + `uniform float uNoite;`;
 const PINTA = /* glsl */`
-vec3 pinta(vec3 c,vec3 N,vec3 V,float brilho,float alt,float d){ if(dot(N,V)<0.)N=-N; float l=.5+.5*dot(N,normalize(vec3(-.45,.75,.45))); float rim=pow(1.-max(dot(N,V),0.),3.);
-  vec3 q=c*mix(mix(uMeio,vec3(.6),.35)*.75,uLuz*1.12,smoothstep(.1,.95,l))*mix(1.15,.95,uNoite); q+=mix(uHoriz,uLuz,.5)*rim*.30; q*=mix(.70,1.,smoothstep(-.1,.9,alt)); q=mix(q,c*1.25+.06,brilho*mix(.65,1.,uNoite));
-  float f=1.-exp(-pow(max(d,0.)*.0075,2.)); return mix(q,uHoriz,f*.96*(1.-brilho*uNoite*.45)); }`;
-export function lote(U, a, b, itens, { ouro = 0, giro = 0, boia = 0, corre = 0, fixo = 0, chao = 0 } = {}) {
-  const g = malhaPar(a, b), n = itens.length, P = new Float32Array(n * 4), E = new Float32Array(n * 4);
+vec3 pinta(vec3 c,vec3 N,vec3 V,float brilho,float alt,float d){ if(dot(N,V)<0.)N=-N; float l=.5+.5*dot(N,normalize(vec3(-.45,.75,.45))); float so=max(dot(N,normalize(vec3(SOL.x*1.6,.55,SOL.z*.7))),0.); float rim=pow(1.-max(dot(N,V),0.),3.);
+  vec3 q=c*mix(mix(gM,vec3(.6),.35)*.72,gL*1.08,smoothstep(.1,.95,l))*mix(1.12,.95,uNoite); q+=c*gL*vec3(1.,.78,.48)*so*.42*gS; q+=mix(gH,gL,.5)*rim*(.26+.30*gS); q*=mix(.55,1.,smoothstep(-.1,1.1,alt)); q=mix(q,c*1.25+.06,brilho*mix(.65,1.,uNoite));
+  float f=1.-exp(-pow(max(d,0.)*.0075,2.)); return mix(q,nevoa(-V),f*.96*(1.-brilho*uNoite*.45)); }`;
+// Quem voa ou nada: [batida de asa, balanço do rabo, raio da volta, velocidade, olha para x]
+const VOO = { gaivota: [7, 0, 11, 6], pombo: [13, 0, 7, 7], passaro: [12, 0, 9, 8], urubu: [2.2, 0, 17, 5], arara: [8, 0, 10, 6], borboleta: [15, 0, 3, 2.4], morcego: [16, 0, 6, 7], mosquito: [40, 0, 3, 5], peixe_voador: [18, 1, 9, 9, 1], peixe: [0, 1, 7, 3.4, 1], peixe_listrado: [0, 1, 6, 3, 1], camarao: [0, .7, 5, 3, -1], peixe_abissal: [0, .3, 8, 2], agua_viva: [0, 0, 3, .8], hemacia: [0, 0, 3, 5] };
+// Quem balança com o vento, com a água ou com a passagem da bacia
+const VENTO = { coqueiro: .8, arvore_rua: .5, arvore_alta: .22, samambaia: 2.6, alga: 3.4, coral_leque: 1, guarda_sol: .5, pinheiro_neve: .4, fio_cabelo: 1.1, pelo: 3, vilo: 3, flagelo: 3, cipo: .35, varal_luz: .5, placa_oferta: 1.5, pipa: 1.2, bandeira_lua: .5, labareda: 1.6, microfone: .2, jangada: .3 };
+export function lote(U, a, b, itens, { ouro = 0, giro = 0, boia = 0, fixo = 0, chao = 0, som = 1 } = {}) {
+  const vo = boia && VOO[b], g = malhaPar(a, b), n = itens.length, P = new Float32Array(n * 4), E = new Float32Array(n * 4);
   itens.forEach((o, i) => { P.set([o.u, o.h || 0, o.s, o.r ?? Math.random() * 6.28], i * 4); E.set([o.e || 1, o.ey || o.e || 1, o.c ?? Math.random(), o.on ?? 1], i * 4); });
   const ai = new THREE.InstancedBufferAttribute(P, 4), ae = new THREE.InstancedBufferAttribute(E, 4); g.setAttribute('iP', ai); g.setAttribute('iE', ae); g.instanceCount = n;
-  const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...U, uM: { value: 1 }, uOuro: { value: ouro }, uGiro: { value: giro }, uBoia: { value: boia }, uCorre: { value: corre }, uChao: { value: chao } },
-    vertexShader: UTIL + DOBRA + RELEVO + /* glsl */`
-    attribute vec3 pos2,nor2; attribute vec4 iP,iE,cA,cB; attribute vec2 aF; uniform float uM,uGiro,uBoia,uCorre,uFrente,uChao; varying vec3 vN,vW; varying vec4 vC; varying float vA,vD,vF,vK;
+  const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...U, uM: { value: 1 }, uOuro: { value: ouro }, uGiro: { value: giro }, uBoia: { value: boia }, uVoo: { value: new THREE.Vector4(...(vo || [0, 0, 0, 0])) }, uOlhaX: { value: vo?.[4] || 0 }, uVento: { value: VENTO[b] || 0 }, uPasso: { value: +(b === 'pessoa_andando') }, uChao: { value: chao } },
+    vertexShader: UTIL + DOBRA + RELEVO + ONDA + /* glsl */`
+    attribute vec3 pos2,nor2; attribute vec4 iP,iE,cA,cB; attribute vec2 aF; uniform float uM,uGiro,uBoia,uChao,uVento,uVel,uPulso,uOlhaX,uPasso; uniform vec4 uVoo; varying vec3 vN,vW; varying vec4 vC; varying float vA,vD,vF,vK,vO; varying vec3 vL;
     vec3 tinta(vec4 c){ if(c.a>-.5) return c.rgb; vec3 t=.5+.42*cos(6.28318*(iE.z*1.7+vec3(0.,.35,.62))); return mix(c.rgb,pow(t,vec3(1.6)),.5); }
-    void main(){ float m=uM<0.?smoothstep(uFrente-8.-iE.z*16.,uFrente+22.-iE.z*16.,iP.z-uS):uM; float k=sin(m*3.14159); vec3 p=mix(position,pos2,m), n=normalize(mix(normal,nor2,m)+1e-5); vC=vec4(mix(tinta(cA),tinta(cB),m),max(mix(cA.a,cB.a,m),0.)); vF=mix(aF.x,aF.y,m); vK=k;
-      p.x*=1.+.22*k*sin(p.y*3.+uTempo*4.); p*=vec3(iE.x,iE.y,iE.x)*(1.+.18*k)*iE.w; float a=iP.w+uGiro*uTempo+k*1.2; float c=cos(a),s=sin(a); p.xz=mat2(c,s,-s,c)*p.xz; n.xz=mat2(c,s,-s,c)*n.xz; vA=p.y;
-      float h=iP.y+uBoia*sin(uTempo*1.3+iE.z*6.3)+uChao*relevo(iP.x,iP.z); if(uK>.0004) h=min(h,1.55/uK);
-      float d=iP.z-uS-p.z+uCorre*(sin(uTempo*.22+iE.z*6.3)*16.); float u=iP.x+p.x; vD=d; float g=angulo(iP.x);
+    void main(){ float fr=uImp.z<0.?-999.:frente(iP.x,iP.z); float m=uM<0.?smoothstep(0.,16.+iE.z*8.,fr):uM; float k=sin(m*3.14159); vec3 p=mix(position,pos2,m), n=normalize(mix(normal,nor2,m)+1e-5); vC=vec4(mix(tinta(cA),tinta(cB),m),max(mix(cA.a,cB.a,m),0.)); vF=mix(aF.x,aF.y,m); vK=k;
+      vL=p; float cru=iE.z*20.; if(uVoo.x>0.){ float x=uOlhaX>.5?abs(p.z)*1.6:abs(p.x); p.y+=sin(uTempo*uVoo.x+cru)*x*x*.42*(.55+.45*sin(uTempo*.7+cru)); p.y+=x*x*.06; } if(uVoo.y>0.) p.z+=sin(uTempo*8.+p.x*2.4+cru)*.20*uVoo.y*max(.9-p.x,0.);
+      if(uPasso>.5&&p.y<1.15) p.z+=sign(p.x)*(sin(uTempo*7.5+cru)+1.)*.36*(1.15-p.y); float al=min(abs(p.y),9.); float d0=iP.z-uS; if(uVento>0.){ float v=sin(uTempo*1.6+iP.z*.12+cru)*.65+.35*sin(uTempo*3.3+cru*1.7); p.x+=v*uVento*al*al*.011; p.z+=sin(uTempo*1.2+cru)*uVento*al*al*.004; }
+      p.x*=1.+.22*k*sin(p.y*3.+uTempo*4.); p*=vec3(iE.x,iE.y,iE.x)*(1.+.30*k)*iE.w; p.y*=1.+uPulso*(uVoo.z>0.?0.:1.); p.xz*=1.-uPulso*.4; float a=iP.w+uGiro*uTempo+k*1.2; vec2 off=vec2(0.);
+      if(uVoo.z>0.){ float sd=iE.z>.5?1.:-1.; float w=sd*uTempo*uVoo.w/uVoo.z+cru; off=vec2(cos(w),sin(w)*1.7)*uVoo.z*(.7+.6*iE.z); vec2 tg=sd*vec2(-sin(w),cos(w)*1.7); a=(abs(uOlhaX)>.5?atan(-tg.y,tg.x)+(uOlhaX<0.?3.14159:0.):atan(-tg.x,-tg.y)); p.y+=(abs(uOlhaX)>.5?0.:-p.x*sd*.35); }
+      float c=cos(a),s=sin(a); p.xz=mat2(c,s,-s,c)*p.xz; n.xz=mat2(c,s,-s,c)*n.xz; vA=p.y; if(uVento>0.) p.x+=sign(iP.x)*exp(-(d0-2.)*(d0-2.)*.02)*uVel*uVento*al*al*.02;
+      float h=iP.y+uBoia*sin(uTempo*1.3+cru)+uChao*relevo(iP.x,iP.z)+ergue(iP.x,iP.z); if(uK>.0004) h=min(h,1.55/uK);
+      float d=d0-p.z+off.y; float u=iP.x+p.x+off.x; vD=d; vO=smoothstep(-2.,2.,fr); float g=angulo(iP.x);
       vN=vec3(n.x*cos(g)-n.y*sin(g),n.x*sin(g)+n.y*cos(g),n.z); vec3 w=dobra(vec3(u,h+p.y,d)); vW=w; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`,
-    fragmentShader: UTIL + COMUM + PINTA + /* glsl */`uniform float uOuro; varying vec3 vN,vW; varying vec4 vC; varying float vA,vD,vF,vK;
-    void main(){ vec3 V=normalize(cameraPosition-vW),N=vF>.5?normalize(cross(dFdx(vW),dFdy(vW))):normalize(vN); if(dot(N,V)<0.)N=-N; vec3 c;
-      if(uOuro>.5){ float l=.5+.5*dot(N,normalize(vec3(-.45,.75,.35))); float s=pow(max(dot(reflect(-V,N),normalize(vec3(-.3,.7,.6))),0.),10.); c=vC.rgb*(.62+.65*l)+vec3(1.,.9,.6)*s*.9; float f=1.-exp(-pow(max(vD,0.)*.0075,2.)); c=mix(c,uHoriz,f*.5); }
-      else c=pinta(vC.rgb,N,V,vC.a,vA,vD); c=mix(c,mix(uLuz,vec3(1.),.4),vK*.38); gl_FragColor=vec4(c,1.);
+    fragmentShader: UTIL + COMUM + PINTA + /* glsl */`uniform float uOuro; varying vec3 vN,vW; varying vec4 vC; varying float vA,vD,vF,vK,vO; varying vec3 vL;
+    void main(){ pal(vO); vec3 V=normalize(cameraPosition-vW),N=vF>.5?normalize(cross(dFdx(vW),dFdy(vW))):normalize(vN); if(dot(N,V)<0.)N=-N; vec3 c;
+      if(uOuro>.5){ float l=.5+.5*dot(N,normalize(vec3(-.45,.75,.35))); float s=pow(max(dot(reflect(-V,N),normalize(vec3(-.3,.7,.6))),0.),10.); c=vC.rgb*(.62+.65*l)+vec3(1.,.9,.6)*s*.9; float f=1.-exp(-pow(max(vD,0.)*.0075,2.)); c=mix(c,gH,f*.5); }
+      else { float te=vD<60.?ruido(vL.xz*3.1+vL.y*4.1)*.6+ruido(vL.xy*9.+vL.z*7.)*.4:.5; c=pinta(vC.rgb*mix(.88+.24*te,1.,vC.a),N,V,vC.a,vA,vD); } c=mix(c,mix(gL,vec3(1.),.5),vK*.30); gl_FragColor=vec4(tom(c),1.);
       #include <colorspace_fragment>
     }` });
-  const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.userData = { P: ai, E: ae, m: m.uniforms.uM, fixo }; return o;
+  const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.userData = { P: ai, E: ae, m: m.uniforms.uM, fixo }; if (som && !boia && !ouro) o.add(sombras(U, ai, ae, b, m.uniforms.uM, chao)); return o;
+}
+// Sombra comprida, do sol que está na frente. Sem sol, vira uma mancha no pé do objeto.
+const med = {}; function tamanho(n) { if (med[n]) return med[n]; let w = 0, h = 0, d = 0; for (const q of molde(n)) for (let i = 0; i < q.p.length; i += 3) { if (q.p[i + 1] < 4) { w = Math.max(w, Math.abs(q.p[i])); d = Math.max(d, Math.abs(q.p[i + 2])); } h = Math.max(h, q.p[i + 1]); } return med[n] = [w, h, d]; }
+let quad; function sombras(U, P, E, nome, uM, chao) {
+  if (!quad) { quad = new THREE.BufferGeometry(); const v = [], id = []; for (let j = 0; j <= 4; j++) for (let i = 0; i <= 2; i++) v.push(i - 1, 0, j / 4); for (let j = 0; j < 4; j++) for (let i = 0; i < 2; i++) { const a = j * 3 + i; id.push(a, a + 1, a + 3, a + 3, a + 1, a + 4); } quad.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3)); quad.setIndex(id); }
+  const g = new THREE.InstancedBufferGeometry(); g.index = quad.index; g.setAttribute('position', quad.attributes.position); g.setAttribute('iP', P); g.setAttribute('iE', E); g.instanceCount = P.count; const [w, h, d] = tamanho(nome);
+  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { ...U, uM, uT3: { value: new THREE.Vector3(w, h, d) }, uChao: { value: chao } },
+    vertexShader: UTIL + DOBRA + RELEVO + ONDA + CEU_COR + /* glsl */`attribute vec4 iP,iE; uniform float uM,uChao; uniform vec3 uT3; varying vec2 v; varying float a; void main(){ float fr=uImp.z<0.?-999.:frente(iP.x,iP.z); float m=uM<0.?smoothstep(8.,24.,fr):uM; pal(fr>0.?1.:0.); float c=abs(cos(iP.w)),s=abs(sin(iP.w)); float w=(uT3.x*c+uT3.z*s)*1.12+.2,z=(uT3.z*c+uT3.x*s)*1.12+.2; float l=min(uT3.y*1.9,15.)*gS; v=vec2(position.x,position.z*2.-1.);
+      float y=position.z; float u=iP.x+position.x*w*iE.x-y*l*.32, q=iP.z+z-y*(z*2.+l*iE.x); a=m*iE.w*mix(.46,.52,gS)*smoothstep(170.,90.,iP.z-uS)*step(iP.y,1.3); gl_Position=projectionMatrix*viewMatrix*vec4(dobra(vec3(u,uChao*relevo(u,q)+ergue(u,q)+.05,q-uS)),1.); }`,
+    fragmentShader: `varying vec2 v; varying float a; void main(){ float k=smoothstep(1.,.45,abs(v.x))*smoothstep(1.,.35,abs(v.y)); gl_FragColor=vec4(.05,.04,.11,k*a); }` });
+  const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 1; return o;
 }
 export function arcos(U, cor, ss) { // anéis nos tubos
   const g = malhaArco(); g.setAttribute('iS', new THREE.InstancedBufferAttribute(new Float32Array(ss), 1)); g.instanceCount = ss.length;
   const m = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...U, uCor: { value: new THREE.Color(cor) }, uM: { value: 1 } },
     vertexShader: UTIL + DOBRA + /* glsl */`attribute float iS; varying vec3 vN,vW; varying float vD; void main(){ float ab=smoothstep(.05,.095,uK); float u=(position.x*2.-1.)*3.14159/max(uK,.05); float f=6.28318*position.y; float r=.32*ab; vec3 p=vec3(u,.12+cos(f)*r-(1.-ab)*3.,iS-uS+sin(f)*r); vD=p.z; float g=angulo(u); vec3 q=vec3(0.,cos(f),sin(f)); vN=vec3(-q.y*sin(g),q.y*cos(g),-q.z); vec3 w=dobra(p); vW=w; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`,
-    fragmentShader: UTIL + COMUM + PINTA + `uniform vec3 uCor; varying vec3 vN,vW; varying float vD; void main(){ vec3 V=normalize(cameraPosition-vW); gl_FragColor=vec4(pinta(uCor,normalize(vN),V,0.,1.,vD),1.);
+    fragmentShader: UTIL + COMUM + PINTA + `uniform float uM; uniform vec3 uCor; varying vec3 vN,vW; varying float vD; void main(){ vec3 V=normalize(cameraPosition-vW); pal(uM>.5?0.:1.); gl_FragColor=vec4(tom(pinta(uCor,normalize(vN),V,0.,1.,vD)),1.);
     #include <colorspace_fragment>
     }` }); const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.userData = { m: m.uniforms.uM, fixo: 1 }; return o;
 }

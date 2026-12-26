@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 (2026-12-25)
+
+The change of place is now an impact: you jump on the arrows, dive, hit the ground, and the new place spreads from there in a circle until its sky closes over you. Low sun with long shadows, haze, clouds with volume and textured ground. Birds fly and flap, fish swim, plants sway, obstacles move in their own way. The magnet is the only power on the track. Upside down is only in the seventh stage. Each stage is hard in its own way, and obstacles grow with the stages. Coins no longer play over the music. New sled list, premium skins and a season pass with missions (everything paid is still locked).
+
 ## 0.3.0 (2026-12-25)
 
 Rebuilt from player feedback. Eight stages with real places. Places now flow into each other instead of cutting. Speed grows by itself, obstacles move, and gaps must be jumped. Objects are made of many parts, so they look like what they are. New: upside-down scenes, powers, 14 characters, 12 sleds, a song per stage, pause, and steering that follows the finger on phones. Fixed: coins lost when leaving mid-run, a second finger cancelling the steering, early jumps ignored, buying without confirmation, and buttons overlapping on landscape phones.

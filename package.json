@@ -1,2 +1,2 @@
-{ "name": "escorrega", "version": "0.3.0", "description": "Slide through 42 places that keep turning into each other. One HTML file, no assets.", "license": "MIT", "type": "module", "private": true,
+{ "name": "escorrega", "version": "0.4.0", "description": "Slide through 42 places that keep turning into each other. One HTML file, no assets.", "license": "MIT", "type": "module", "private": true,
   "scripts": { "build": "node build.mjs", "test": "node test/descida.mjs" }, "dependencies": { "three": "0.160.0" }, "devDependencies": { "esbuild": "^0.21.5", "playwright": "^1.45.0" } }

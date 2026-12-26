@@ -13,6 +13,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .c{position:fixed;left:0;right:0;text-align:center;pointer-events:none;text-shadow:0 2px 22px rgba(8,8,24,.95),0 0 8px rgba(8,8,24,.75),0 1px 2px rgba(8,8,24,.6);opacity:0;transition:opacity .7s}
 .v{opacity:1!important}
 #nome{top:21%;font-size:clamp(25px,6vw,42px);font-style:italic;padding:0 20px;text-wrap:balance}
+body.inv #nome{top:auto;bottom:29%}
 #dica{bottom:18%;font-size:20px;padding:0 24px}
 #hud::before{content:'';position:absolute;inset:0 0 auto;height:90px;background:linear-gradient(rgba(12,10,34,.42),transparent);z-index:-1}
 #hud{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px 0;opacity:0;pointer-events:none;transition:opacity .5s;text-shadow:0 1px 10px rgba(8,8,24,.8)}
@@ -32,6 +33,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 #menu::before{content:'';position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(transparent,rgba(12,10,34,.62) 55%,rgba(12,10,34,.8));pointer-events:none}
 #menu>*{pointer-events:auto;position:relative}
 #topo{width:100%;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none!important}
+#menu::after{content:'';position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(rgba(12,10,34,.42),transparent);z-index:-1;pointer-events:none}
 h1{font-weight:400;font-size:clamp(40px,10.5vw,76px);line-height:.95;letter-spacing:-.035em;margin:0;text-shadow:0 2px 30px rgba(6,6,24,.55)}
 #topo .din{padding-top:10px;text-shadow:0 1px 10px rgba(8,8,24,.8)}
 #painel{width:min(500px,100%);text-align:center;text-shadow:0 1px 14px rgba(8,8,24,.9),0 0 4px rgba(8,8,24,.6)}
@@ -62,10 +64,20 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .metas div{display:flex;align-items:center;gap:13px;opacity:.72}.metas div::before{content:'';width:13px;height:13px;transform:rotate(45deg);border-radius:2px;box-shadow:inset 0 0 0 2px currentColor;flex:none}
 .metas .sim{opacity:1}.metas .sim::before{background:currentColor}
 #fim .l{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;max-width:560px}
-#fim small{font-size:19px;display:flex;align-items:center;gap:8px}#fim small::before{content:'';width:15px;height:15px;border-radius:50%;background:#ffb51f;box-shadow:inset 0 0 0 2px #ffd98a}
+#fim small{font-size:19px;display:flex;align-items:center;gap:8px}#fim small::before{content:'';flex:none;width:15px;height:15px;border-radius:50%;background:#ffb51f;box-shadow:inset 0 0 0 2px #ffd98a}
 #bt{position:fixed;right:8px;left:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 4px);display:flex;gap:2px;justify-content:center;z-index:3}
 #bt button{background:none;border:0;font-size:15px;padding:12px 10px;text-shadow:0 1px 8px rgba(8,8,24,1),0 0 5px rgba(8,8,24,1),0 0 2px rgba(8,8,24,1)}
 @media(max-height:520px){#oq{font-size:26px}#desc{font-size:15px;margin:2px 0 0}#est{margin-top:5px}#pts{margin:6px 0}.go{padding:9px 30px;font-size:18px}#abas{margin-top:7px}#abas button{padding:6px 8px}h1{font-size:40px}#menu{padding-bottom:42px}#menu #painel{align-self:flex-end}#fim{gap:6px;padding-bottom:50px}#fim .l{flex-wrap:nowrap}#fim .l button{padding:9px 16px;font-size:16px;min-width:0;white-space:nowrap}#pausa{gap:8px;flex-direction:row}#pausa h2{margin:0 14px 0 0}.metas{font-size:15px;gap:3px}}
+#mis{display:grid;gap:3px;text-align:left;margin:12px 0;max-height:43vh;overflow:auto;background:rgba(10,10,30,.5);border-radius:18px;padding:10px 14px;font-size:17px;text-shadow:none}
+#mis div{display:grid;grid-template-columns:15px 1fr auto;gap:0 12px;align-items:center;padding:5px 0}
+#mis div::before{content:'';width:12px;height:12px;transform:rotate(45deg);border-radius:2px;box-shadow:inset 0 0 0 2px currentColor}
+#mis .sim::before{background:currentColor}#mis b{font-weight:400;font-variant-numeric:lining-nums tabular-nums;color:#ffd98a}
+#menu.passe #painel{background:rgba(10,10,30,.55);border-radius:24px;padding:14px 12px 12px}#menu.passe #mis{background:none;padding:4px 6px}
+#mis small{grid-column:2/4;font-size:15px;opacity:.85;font-style:italic}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 46%,transparent 62%,rgba(8,6,26,.34));z-index:0}
+#hud,#nome,#dica,#menu{z-index:1}
+@media(max-width:340px){#oq{font-size:25px}#desc{font-size:16px}h1{font-size:34px}}
+@media(max-height:520px){#mis{max-height:30vh;font-size:15px;margin:5px 0;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent);padding-bottom:26px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -78,7 +90,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 <div class="c" id="nome" aria-live="polite"></div>
 <div class="c" id="dica"></div>
 <div id="menu"><div id="topo"><h1>Escorrega</h1><div class="din" id="cart">0</div></div>
-<div id="painel"><div id="linha"><button class="seta" id="ant"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><div><div id="oq" aria-live="polite"></div><div id="desc"></div><div id="est" role="img"></div></div><button class="seta" id="seg"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button></div><div id="pts"></div><button class="go" id="go"></button><div id="abas" role="tablist"><button role="tab" data-a="fases"></button><button role="tab" data-a="pers"></button><button role="tab" data-a="esc"></button></div></div></div>
+<div id="painel"><div id="linha"><button class="seta" id="ant"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><div><div id="oq" aria-live="polite"></div><div id="desc"></div><div id="est" role="img"></div></div><button class="seta" id="seg"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button></div><div id="mis" hidden></div><div id="pts"></div><button class="go" id="go"></button><div id="abas" role="tablist"><button role="tab" data-a="fases"></button><button role="tab" data-a="pers"></button><button role="tab" data-a="esc"></button><button role="tab" data-a="passe"></button></div></div></div>
 <div id="fim" role="dialog" aria-labelledby="ftit" inert><h2 id="ftit"></h2><p class="s"></p><div class="metas"></div><small></small><div class="l"></div></div>
 <div id="bt"><button id="bsom"></button><button id="bcal"></button></div>
 <script>/*JOGO*/</script>

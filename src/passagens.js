@@ -3,7 +3,7 @@ import * as THREE from 'three';
 const { sin, cos, PI, max, min } = Math, sua = t => (t = min(1, max(0, t))) * t * (3 - 2 * t), arco = (H, x) => 3 * (1 - x) + 4 * H * x * (1 - x);
 // h: altura; ritmo: velocidade relativa; rolo: giro da câmera; du: desvio lateral; giro: a pessoa roda; esc: tamanho; fov: abertura
 export const TIPOS = {
-  salto: { h: x => arco(8.6, x), ritmo: .8 },
+  salto: { h: x => 3 * (1 - x) + 8.6 * (x < .58 ? sua(x / .58) : 1 - ((x - .58) / .42) ** 2), ritmo: .8 },
   passaro: { h: x => 3 * (1 - x) + 13 * sua(x / .5) * (1 - sua((x - .76) / .24)), ritmo: .56, du: x => sin(x * PI * 3) * 1.6 * sin(PI * x), carga: 'passaro', solto: .78 },
   medusa: { h: x => 3 * (1 - x) + 13 * sua(x / .6) * (1 - sua((x - .76) / .24)), ritmo: .56, du: x => sin(x * PI * 2) * 1.2 * sin(PI * x), carga: 'medusa', solto: .78 },
   cometa: { h: x => 3 * (1 - x) + 12 * sin(PI * sua(x)), ritmo: 1.15, fov: 14, du: x => sin(x * PI * 2) * 2.4, rolo: x => sin(x * PI * 2) * .45, carga: 'cometa', solto: .84, jato: 1 },

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { UTIL, DOBRA, CEU_COR, RELEVO } from './glsl.js';
+import { UTIL, DOBRA, CEU_COR, RELEVO, ONDA } from './glsl.js';
 const PASSO = 1.8, LIN = 136, COL = 64;
 export function criarPista(U) {
   const pos = new Float32Array((LIN + 1) * (COL + 1) * 3), idx = []; let n = 0;
@@ -8,16 +8,16 @@ export function criarPista(U) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(idx);
   const m = new THREE.ShaderMaterial({
     uniforms: U, side: THREE.DoubleSide,
-    vertexShader: UTIL + DOBRA + RELEVO + /* glsl */`
+    vertexShader: UTIL + DOBRA + RELEVO + ONDA + /* glsl */`
     uniform float uFr; uniform int uFimSeg; varying vec3 vP; varying vec3 vW; varying float vH;
     void main(){
       float lim=uK>.0004?min(72.,3.14159/uK):(uK<-.0004?min(72.,2.6/-uK):72.);
       float d=position.z-mod(uS,1.8), u=position.x*lim, s=uS+d;
       
-      float h=relevo(u,s); vP=vec3(u,d,s); vH=h; vec3 w=dobra(vec3(u,h,d)); vW=w; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
+      float h=relevo(u,s)+ergue(u,s); vP=vec3(u,d,s); vH=h; vec3 w=dobra(vec3(u,h,d)); vW=w; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
     }`,
-    fragmentShader: UTIL + CEU_COR + /* glsl */`
-    uniform float uFr,uLarg,uVel,uFrente,uIri,uBatida; uniform vec2 uVao; uniform int uA,uB,uFimSeg; uniform float uRastro[20]; uniform float uNoChao; varying vec3 vP; varying vec3 vW; varying float vH;
+    fragmentShader: UTIL + ONDA + CEU_COR + /* glsl */`
+    uniform float uFr,uLarg,uVel,uBatida,uZona; uniform vec2 uVao; uniform int uA,uB,uFimSeg; uniform float uRastro[20]; uniform float uNoChao; varying vec3 vP; varying vec3 vW; varying float vH;
     float celula(vec2 p,out float borda){ vec2 i=floor(p),f=fract(p); float a=9.,b=9.; for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y); vec2 o=vec2(h21(i+g),h21(i+g+31.)); o=.5+.38*sin(uTempo*.5+6.28*o); float r=length(g+o-f); if(r<a){b=a;a=r;}else if(r<b)b=r; } borda=b-a; return a; }
     vec3 pele(int t,float u,float s,out float molhado,out float brilho){ molhado=.55; brilho=0.; float n=ruido(vec2(u,s)*.45), au=abs(u);
       if(t==0){ float b=ruido(vec2(u*1.7,3.)),b2=ruido(vec2(u*5.5,9.)); vec3 c=mix(vec3(.10,.11,.24),vec3(.55,.50,.78),b*b); c=mix(c,vec3(.95,.82,.80),smoothstep(.62,.95,b2)*.45); vec2 gp=vec2(u*2.6,s*1.6),gi=floor(gp),gf=fract(gp)-.5; float g=h21(gi); brilho=step(.965,g)*smoothstep(.30,.0,length(gf*vec2(1.,.55)))*1.1; molhado=.6; return c*(.75+.4*n); }
@@ -73,24 +73,26 @@ export function criarPista(U) {
       float u=vP.x,d=vP.y,s=vP.z,au=abs(u);
       float b=s-uFr; float n0=ruido(vec2(u,s)*.16)*.65+ruido(vec2(u,s)*.7)*.35;
       if(uFimSeg==0&&uVao.y>0.){ float serra=(ruido(vec2(u*1.3,2.))-.5)*1.6; if(b>uVao.x+serra&&b<uVao.y+serra) discard; }
-      int t=uA; float iri=0.;
-      if(uFimSeg==0){ float e=min(b+(n0-.5)*22.,d-uFrente+(n0-.5)*34.); if(e>0.) t=uB; iri=smoothstep(3.2,0.,abs(e))*uIri; }
+      int t=uA; float fo=uImp.z<0.?-999.:frente(u,s)+(n0-.5)*(2.+uImp.z*.05); pal(step(0.,fo)); if(fo>0.) t=uB;
       if(t==0&&au>13.+7.*ruido(vec2(u*2.,s*.3))) discard;
       float mo,br; vec3 c=pow(pele(t,u,s,mo,br),vec3(1.55))*1.12;
-      vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N;
-      float lz=.62+.38*N.y; c*=mix(vec3(.8),uLuz,.55)*lz*1.12;
+      float pt=smoothstep(52.,5.,d); vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N; if(pt>.01){ float g0=ruido(vec2(u,s)*6.1),g1=ruido(vec2(u+.09,s)*6.1),g2=ruido(vec2(u,s-.09)*6.1); N=normalize(N+vec3(g0-g1,0.,g0-g2)*.34*pt*(1.-mo*.6)); c*=1.+(g0-.5)*.12*pt; }
+      float lz=.60+.34*N.y+.34*gS*max(dot(N,normalize(vec3(SOL.x,.42,SOL.z))),0.); c*=mix(vec3(.8),gL,.55)*lz*1.10;
       // água: reflexo falso do céu com ondulação
       float on=(ruido(vec2(u*1.3,s*.55+uTempo*.6))-.5)*.16; vec3 R=reflect(-V,normalize(N+vec3(on,0.,on*.6))); float fr=pow(1.-max(dot(N,V),0.),3.);
       float pista=1.-smoothstep(uLarg,uLarg+3.,au); float mol=mo*mix(.35,1.,pista);
-      c=mix(c,corCeu(max(R.y,.02)),clamp(.10+fr*.9,0.,1.)*mol); c+=uLuz*br;
+      c=mix(c,corCeu(max(R.y,.02)),clamp(.10+fr*.9,0.,1.)*mol); c+=gL*br; if(gS>.01){ float gl=pow(max(dot(R,SOL),0.),24.); c+=gL*vec3(1.,.80,.52)*gl*(.10+mol*.9)*gS; }
       // rastro em V
       if(d<1.2&&uNoChao>0.){ float at=max(-d,0.); float k=min(at/1.2,18.99); int i=int(k); float x0=0.,x1=0.; for(int j=0;j<20;j++){ if(j==i)x0=uRastro[j]; if(j==i+1)x1=uRastro[j]; } float x=u-mix(x0,x1,fract(k));
         float ab=.82+at*.42; float cr=smoothstep(.34,.0,abs(abs(x)-ab)); float dentro=smoothstep(ab,ab*.3,abs(x)); float esp=ruido(vec2(x*5.,s*2.2)); float f=exp(-at*.10)*uNoChao*smoothstep(1.2,0.,d);
-        c=mix(c,mix(uHoriz,vec3(1.),.65),(cr*(.45+.55*esp)*.85+dentro*.16*esp)*f*uVel); }
+        c=mix(c,mix(gH,vec3(1.),.65),(cr*(.45+.55*esp)*.85+dentro*.16*esp)*f*uVel); }
+      if((t>=37&&t<=40)||t==30) c*=1.-.30*smoothstep(uLarg-.4,uLarg+1.9,au);
       if(uFimSeg==1){ float l=s-(uFr-34.); if(l>0.&&l<5.){ vec2 q=floor(vec2(u/1.25,l/1.25)); c=mix(vec3(.05,.05,.12),vec3(1.),mod(q.x+q.y,2.)); } }
-      if(uFimSeg==0&&uVao.y>0.){ float q=uVao.x-b; if(q>0.&&q<9.&&au<uLarg+1.){ float f=step(.5,fract((q+abs(fract(u*.4)-.5)*3.)*.45)); c=mix(c,mix((uA==27?vec3(.90,.22,.10):mix(uHoriz,vec3(.08),.62)),mix(uLuz,vec3(1.),.4)*1.05,f),smoothstep(9.,7.,q)*.85); } }
-      c=mix(c,mix(uHoriz,vec3(1.),.5)*(.7+.3*cos(vec3(0.,2.1,4.2)+s*.2+u*.3+uTempo)),iri*.75);
-      float fog=1.-exp(-pow(max(d,0.)*.0078,2.)); c=mix(c,uHoriz,fog*.97);
+      if(uFimSeg==0&&uVao.y>0.&&uImp.z<0.){ float q=uVao.x-b; if(q>0.&&q<uZona&&au<uLarg+1.){ float se=fract((q+abs(u)*.55)*.30+uTempo*1.4); float f=smoothstep(.0,.08,se)*smoothstep(.62,.5,se); c=mix(c,vec3(1.,.36,.12),smoothstep(uZona,uZona-2.5,q)*.88); c=mix(c,vec3(1.,.97,.88),f*smoothstep(uZona,uZona-2.5,q)); } }
+      // a onda: anéis do lugar novo, linha escura na beira e clarão na frente
+      if(uImp.z>0.){ float an=smoothstep(30.,0.,fo)*step(0.,fo); float cla=smoothstep(.62,.92,dot(c,vec3(.33))); c=mix(c,mix(mix(gL,vec3(1.),.55),gM*.40,cla),an*pow(.5+.5*sin(fo*1.7),5.)*.62*(1.-uCalmo*.6)); float gr=1.+uImp.z*.022; c=mix(c,mix(gL,vec3(1.),.7),smoothstep(3.4*gr,0.,abs(fo-1.2*gr))*.75); c*=1.-.92*smoothstep(.34*gr,.16*gr,abs(fo)); c=mix(c,uLuz2,smoothstep(-9.*gr,0.,fo)*step(fo,0.)*.55); }
+      float fog=1.-exp(-pow(max(d,0.)*.0078,2.)); c=mix(c,nevoa(-V),fog*.97);
+      c=tom(c);
       gl_FragColor=vec4(c,1.);
       #include <colorspace_fragment>
     }` });
