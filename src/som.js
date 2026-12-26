@@ -2,9 +2,12 @@
 // Um som só. A música começa simples e ganha uma camada a cada lugar novo. A moeda não toca por cima: ela acende uma nota do próprio acorde, no tempo da música.
 // Todo efeito com nota usa o acorde que está tocando.
 import { MUSICAS } from './musicas.js';
+import * as FD from './fases_d.js';
+import * as FE from './fases_e.js';
+Object.assign(MUSICAS, FD.MUSICAS_D, FE.MUSICAS_E);
 const { sin, exp, PI, random, floor, max, min, abs } = Math, cl = (v, a = 0, b = 1) => min(b, max(a, v)), hz = m => 440 * 2 ** ((m - 69) / 12);
 // quais notas da melodia tocam em cada nível (x = sempre, o = só quando a música está quase completa)
-const RITMO = { fortaleza: ['x..x.ox.', 'x.x..ox.', 'x..x.ox.', 'x...x..o'], terra: ['x...x.x.', 'x..o....', 'x...x.x.', 'x.o.x...'], mercado: ['x.xo.x..', 'x.x.x..o', 'x.xo.x..', 'x...x...'], corpo: ['x.....x.', 'x.o.x...', 'x.....x.', 'x...o...'], mar: ['x....x..', 'x...o...', 'x....x..', 'x.....o.'], universo: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], banda: ['xx.x..x.', 'x.xo.x..', 'xx.x..x.', 'x..x.oo.'], avesso: ['.x..x..x', 'x.x...xo', '.x..x..x', 'x...x.o.'] };
+const RITMO = { ...FD.RITMO_D, ...FE.RITMO_E, fortaleza: ['x..x.ox.', 'x.x..ox.', 'x..x.ox.', 'x...x..o'], terra: ['x...x.x.', 'x..o....', 'x...x.x.', 'x.o.x...'], mercado: ['x.xo.x..', 'x.x.x..o', 'x.xo.x..', 'x...x...'], corpo: ['x.....x.', 'x.o.x...', 'x.....x.', 'x...o...'], mar: ['x....x..', 'x...o...', 'x....x..', 'x.....o.'], universo: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], banda: ['xx.x..x.', 'x.xo.x..', 'xx.x..x.', 'x..x.oo.'], avesso: ['.x..x..x', 'x.x...xo', '.x..x..x', 'x...x.o.'] };
 export function criarSom() {
   let c = null, ligado = true, geral, bus = {}, inst = {}, ruidoB, relogio = null, prox = 0, passo = 0, M = MUSICAS.fortaleza, id = 'fortaleza', animo = .3, andamento = 1, calado = false, parado = false, ultMoeda = 0, filtroCorte, duck, volta, amb = null, ambId = '', atr, ar, vel = 0, cur = 0, voa = false, inv = false, filtroInv;
   const alvo = (p, v, t = .08) => { try { p.setTargetAtTime(v, c.currentTime, t); } catch { p.value = v; } };
@@ -76,6 +79,8 @@ export function criarSom() {
     decola(d, v) { sopro(300, 3600, .55, .34); sopro(180, 900, .5, .2, 'lowpass'); corda3([0, 1, 2], .26, .05); if (c) { alvo(filtroCorte.frequency, 700, .22); clearTimeout(volta); volta = setTimeout(() => alvo(filtroCorte.frequency, 18000, .05), 3500); } },
     impacto(a) { if (!c) return; clearTimeout(volta); alvo(filtroCorte.frequency, 18000, .03); { const t = c.currentTime, g = duck.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.32, t + .02); g.setTargetAtTime(1, t + .22, .28); } golpe(120, 30, .9, 1.7); golpe(64, 36, 1.4, .95); sopro(5200, 260, 1.5, .42); corda3([0, 1, 2, 3, 4, 5], .34, .045); if (a) cena(a, 1.6); },
     poder() { corda3([0, 1, 2, 3], .34, .06); }, compra() { corda3([0, 2, 4], .4, .08); }, batida() { golpe(150, 42, .32, .9); sopro(900, 160, .28, .6, 'lowpass'); }, quebra() { sopro(4200, 900, .4, .5); corda3([4, 2, 0], .3, .04); },
+    compasso() { const bps = M.bpm * andamento / 60; if (!c || parado || c.state !== 'running') return { b: null, bps }; const b = 1 / bps; return { b: passo / 2 - (prox - c.currentTime) / b, bps }; }, fecha() { golpe(210, 70, .12, .4); sopro(1500, 420, .12, .2); }, apaga() { golpe(320, 40, .18, .5); sopro(3000, 200, .5, .16); },
+    raspao(n) { sopro(900 + n * 260, 4200, .16, .26); corda3([n - 1], .2, 0); }, baque() { golpe(140, 40, .22, .5); sopro(900, 180, .2, .22, 'lowpass'); }, arranque() { sopro(260, 3000, .8, .26); corda3([0, 1, 2, 4], .2, .07); }, perto(v) { golpe(52, 30, .5, .5 * v); },
     salto() { sopro(420, 2400, .3, .22); }, pouso(f) { golpe(110, 46, .2, .25 + f * .45); sopro(1100, 260, .2, .12 + f * .3, 'lowpass'); }, queda() { golpe(620, 60, 1.2, .35); sopro(1800, 200, 1.1, .4); }, passaro() { for (let i = 0; i < 4; i++) c && pio(2100, 3300, .11, .3, 'sine', i * .16); },
     fim() { calado = true; clearTimeout(volta); if (c) { alvo(filtroCorte.frequency, 18000, .05); passo = 56; camada(); bip([M.acordes[7][0] + 12, M.acordes[7][0] + 7, M.acordes[7][0]], M.timbre, .5, 1.1, .26); } }, chegada() { calado = true; if (c) { passo = 0; camada(); const a = M.acordes[0]; bip([a[0] + 12, a[1] + 12, a[2] + 12, a[0] + 24, a[1] + 24, a[2] + 24, a[0] + 36], M.timbre, .55, 1.2, .1); } },
     get estado() { return { c, geral, id, animo, passo }; },

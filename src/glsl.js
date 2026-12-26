@@ -8,6 +8,7 @@ float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
 `;
 // A mesma conta existe em JS (jogo.js), para a pessoa e a câmera.
 export const DOBRA = /* glsl */`
+uniform float uAlt;
 vec2 caminho(float d){
   float a=sin(.021*d+uFase.x)-sin(uFase.x)-.021*d*cos(uFase.x);
   float b=sin(.033*d+uFase.y)-sin(uFase.y)-.033*d*cos(uFase.y);
@@ -16,7 +17,7 @@ vec2 caminho(float d){
 }
 float angulo(float u){ return clamp(u*uK,-3.14159,3.14159); }
 vec3 dobra(vec3 p){
-  float a=angulo(p.x); vec2 q;
+  p.y-=uAlt; float a=angulo(p.x); vec2 q;
   if(abs(uK)<.0004) q=vec2(p.x,p.y);
   else q=vec2(sin(a)/uK-sin(a)*p.y,(1.-cos(a))/uK+cos(a)*p.y);
   return vec3(q+caminho(p.z),-p.z);

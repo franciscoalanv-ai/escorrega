@@ -5,7 +5,7 @@ export function criarCeu(U) {
     uniforms: U, side: THREE.BackSide, depthWrite: false, depthTest: false,
     vertexShader: `varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.); }`,
     fragmentShader: UTIL + CEU_COR + /* glsl */`
-    uniform float uP[13],uP2[13]; uniform float uCort; varying vec3 vD; float P[13];
+    uniform float uP[13],uP2[13]; uniform float uCort,uPre; varying vec3 vD; float P[13];
     float fb(vec2 p){ return ruido(p)*.55+ruido(p*2.1+3.7)*.29+ruido(p*4.3+9.1)*.16; }
     float estrelas(vec3 d){ vec2 p=vec2(atan(d.x,-d.z)*26.,asin(clamp(d.y,-1.,1.))*26.); vec2 i=floor(p),f=fract(p)-.5; float h=h21(i);
       vec2 o=(vec2(h21(i+7.),h21(i+13.))-.5)*.6; float r=length(f-o); return step(.72,h)*smoothstep(.09*h,.0,r)*(.65+.35*sin(uTempo*.8+h*40.)); }
@@ -13,7 +13,7 @@ export function criarCeu(U) {
       float r=length(q); if(r>1.) return vec4(c2*exp(-(r-1.)*9.)*.35,0.); vec3 n=vec3(q,sqrt(1.-r*r)); float l=clamp(dot(n,normalize(vec3(-.7,.5,.35))),0.,1.);
       float f=ruido(vec2(q.x*2.+n.z,(q.y+q.x*.25)*9.)); vec3 k=pow(mix(c1,c2,f),vec3(1.7)); return vec4(k*(.05+l*1.15)+c2*pow(1.-n.z,3.)*.5*l,smoothstep(1.,.985,r)); }
     void main(){
-      vec3 d=normalize(vD); float yb=mix(1.12,-.10,uCort)+(uCort>0.?(ruido(vec2(atan(d.x,-d.z)*5.,uTempo*.6))-.5)*.10:0.); float novo=uCort>0.?step(yb,d.y):0.; for(int i=0;i<13;i++) P[i]=mix(uP[i],uP2[i],novo); pal(novo); vec3 c=corCeu(d.y);
+      vec3 d=normalize(vD); float yb=mix(1.12,-.10,uCort)+(uCort>0.?(ruido(vec2(atan(d.x,-d.z)*5.,uTempo*.6))-.5)*.10:0.); float novo=uCort>0.?step(yb,d.y):0.; for(int i=0;i<13;i++) P[i]=mix(uP[i],uP2[i],novo); pal(max(novo,uPre*.38)); vec3 c=corCeu(d.y);
       float fora=P[0]+P[7]*.8, noite=fora+P[4]*.9+P[8]+P[9]+P[10]+P[12];
       if(noite>.01) c+=vec3(.9,.95,1.)*estrelas(d)*noite*smoothstep(-.1,.3,d.y);
       if(fora>.01){ vec3 C=normalize(vec3(.42,.40,-.82)); vec4 p=planeta(d,C,.30,vec3(.55,.27,.35),vec3(1.,.72,.52));

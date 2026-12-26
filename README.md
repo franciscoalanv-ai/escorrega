@@ -3,15 +3,21 @@
 Grandma's aluminium basin gets loose on the seafront. Every time it hits the ground, the ground becomes somewhere else: the new place spreads from the point of impact like a wave, and then its sky closes over you.
 
 - **Fortaleza**: the seafront of a Brazilian city, the sea with its sail rafts, a night street in the rain, a mall and an avenue at dawn.
-- **Planet Earth**: forest, cave, desert, road and, carried by a bird, snow. Lots of jumping.
-- **Bottom of the Sea**: beach, reef, shipwreck, abyss and the inside of a whale. Everything swims across your way.
-- **Grocery Run**: car park, supermarket, fruit section, freezers and the checkout belt. Tight aisles.
-- **Human Body**: hair, skin, throat, stomach, a bacterium and an artery.
-- **The Band**: piano, guitar, drums, a vinyl record and a loudspeaker. Everything bounces to the beat.
+- **Planet Earth**: forest, cave, desert, road, the clouds on the back of a macaw, and snow. What falls aims at you.
+- **Bottom of the Sea**: beach, reef, shipwreck, abyss and the inside of a whale. A current drags you sideways.
+- **Grocery Run**: car park, supermarket, fruit section, freezers and the checkout belt. Wet floor.
+- **Human Body**: hair, skin, throat, stomach, a bacterium and an artery. Every heartbeat is a jolt.
+- **The Band**: piano, guitar, drums, a vinyl record and a loudspeaker. Everything swaps places on the beat.
+- **Amusement Park**: gates, roller coaster, ghost train, ball pit and the big wheel. The power keeps failing.
+- **Garden**: ant-sized, through grass, an anthill, a flower, a web and an apple. The bugs come after you.
+- **Bedroom**: toy-sized, over a desk, a train track, under the bed and through a sheet tent. The way shuts as you get close.
+- **São João**: a June festival in the backlands of Ceará.
 - **Inside Out**: places you already know, all of them on the ceiling, with left and right swapped.
 - **Universe**: the Sun, the Moon, Mars, Saturn's ring and the black hole that takes you home.
 
-You don't choose the speed: it goes up with every place and every stage, and so does the size of what is in your way. Each place ends in a gap with arrows on the ground: whoever doesn't jump falls. The only power on the track is the magnet. Coins buy characters and three sleds that help a little. Other sleds, some skins and a season pass show a price in reais, but they are locked: the game has no payments and no ads.
+You don't choose the speed: it goes up with every place and every stage, and so does the size of what is in your way. Each place ends in a gap with arrows on the ground: whoever doesn't jump falls. The only power on the track is the magnet. Coins buy characters, sleds and places for your own track. Five sleds, coin packs and a season pass show a price in reais, but they are locked: the game has no payments and no ads.
+
+Besides the stages there are three modes: **Endless**, the same track for everybody each day; **Outrun the Wave**; and **Build Your Track**, which you can send to someone as a link.
 
 ![Places from the game](img/worlds.jpg)
 
@@ -29,7 +35,7 @@ The game is one HTML file with no images, models or audio files. Three parts are
 - **Textures without images** (`src/texturas.js`). Eighteen materials, with relief and gloss, are calculated on load and shared by the ground and every object.
 - **Music that grows** (`src/som.js`, `src/musicas.js`). Each stage has a song that gains a layer with every new place. A coin never plays over it: it lights a note of the chord that is sounding, on the beat.
 
-A place is one entry in `src/mundos.js`: its ground, sky, sounds, obstacles and scenery. The objects are in `src/props_a.js`, `props_b.js` and `props_c.js`, ground patterns in `src/pista.js`, and stages are lists in `src/fases.js`.
+A place is one entry in `src/mundos.js`: its ground, sky, sounds, obstacles and scenery. The objects are in `src/props_a.js`, `props_b.js` and `props_c.js`, the four newest stages are in `src/fases_d.js` and `src/fases_e.js`, ground patterns in `src/pista.js`, and stages are lists in `src/fases.js`.
 
 ## Run it
 
@@ -44,14 +50,14 @@ npm test           # an autopilot slides each stage several times to check that 
 
 ## Status
 
-Version 0.5. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.6. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 
-Idea and direction by [franciscoalanv-ai](https://github.com/franciscoalanv-ai). The code was written with AI: Claude did the visuals, the game and the sound engine; ChatGPT did the first prototype, composed the eight songs and reviewed the stages and the economy.
+Idea and direction by [franciscoalanv-ai](https://github.com/franciscoalanv-ai). The code was written with AI: Claude did the visuals, the game and the sound engine; ChatGPT did the first prototype, composed the first eight songs and reviewed the stages and the economy.
 
 ## Leia em português
 
-Você desce numa bacia de alumínio por oito fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
+Você desce numa bacia de alumínio por doze fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
 
-MIT license. Uses [three.js](https://threejs.org) (MIT).
+MIT license. Uses [three.js](https://threejs.org) (MIT) and the fonts Titan One, Signika and Bagel Fat One (SIL OFL, texts in `src/fontes`).
