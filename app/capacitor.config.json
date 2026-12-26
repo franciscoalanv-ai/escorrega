@@ -1,0 +1,1 @@
+{ "appId": "br.com.escorrega.jogo", "appName": "Escorrega", "webDir": "www", "backgroundColor": "#1a1836", "android": { "allowMixedContent": false }, "ios": { "contentInset": "never", "scrollEnabled": false } }

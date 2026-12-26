@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c1c">
 <title>Escorrega</title>
+<meta name="description" content="Um jogo de escorregar de bacia em que cada lugar vira outro no meio do caminho.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/192.png"><link rel="apple-touch-icon" href="icones/apple.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Escorrega"><meta property="og:description" content="De que lado você desce?"><meta property="og:image" content="https://franciscoalanv-ai.github.io/escorrega/icones/cartaz.jpg">
 <style>
 /*FONTES*/
 :root{--t:#fbf7ee;--az:#1a1836;--am:#ffb51f;--ve:#e0352f;--areia:#efe6d2;--tit:'Titan One','Arial Rounded MT Bold','Arial Black',sans-serif;--tex:'Signika','Trebuchet MS',Verdana,sans-serif;--topo:env(safe-area-inset-top,0px);--pe:env(safe-area-inset-bottom,0px)}
@@ -196,6 +201,16 @@ h1{margin:0;font-size:0;line-height:0;width:clamp(180px,58vw,330px)}
 #pausa{flex-direction:row;padding-bottom:50px}#pausa h2{margin:0 12px 0 0;font-size:34px}#pausa button{min-width:0}
 #rank{gap:7px;padding:10px}#rank h2{font-size:26px;--o:3px}#rlista{height:auto;flex:1;min-height:0}
 #foto{flex-direction:row}#foto img{max-height:86vh}#foto div{flex-direction:column}}
+#grade,#carta{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(var(--topo) + 18px) 14px calc(var(--pe) + 16px);text-align:center;background:#1a1836}
+#grade h2{font-family:var(--tit);font-size:30px;line-height:1.05;color:var(--am)}#gsub{font-size:16px;max-width:26em;text-wrap:balance}
+#glista{flex:1;min-height:0;width:min(760px,100%);overflow:auto;display:grid;gap:10px;grid-auto-rows:max-content;padding:4px 2px 12px;overscroll-behavior:contain;scrollbar-width:thin}
+#glista.fs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}#glista.cs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px}
+.fc{height:158px;border:3px solid #0e0c22;border-radius:20px;background-size:cover;background-position:center 60%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:10px 12px;color:#fff;overflow:hidden}
+.fc b{font-family:var(--tit);font-weight:400;font-size:19px;line-height:1.05;text-wrap:balance;text-shadow:0 2px 0 #1a1836}.fc span{font-size:14px;opacity:.92;font-variant-numeric:lining-nums tabular-nums;margin-top:3px}.fc:active{transform:scale(.97)}
+.cc{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;border:0;border-radius:14px;background:#fff3d6;color:#4a2f1a;padding:6px 14px;text-align:left}.cc b{font-weight:600}.cc span{font-size:14px;white-space:nowrap}.cc.nao{background:#2b2850;color:#b9b4dc;cursor:default}
+#carta{z-index:7;justify-content:center;gap:20px;background:radial-gradient(circle at 50% 40%,#4a3560,#15122c)}
+.papel{width:min(420px,100%);background:linear-gradient(160deg,#fff8e4,#f3dfb6);color:#3d2715;border-radius:6px;padding:30px 26px 24px;text-align:left;transform:rotate(-1.4deg);box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 0 60px rgba(190,140,70,.22);max-height:72vh;overflow:auto}
+#cde{font-size:15px;color:#8a6234;margin-bottom:12px}#ctxt{font-size:21px;line-height:1.5;text-wrap:pretty}#cass{font-family:var(--tit);font-size:22px;margin-top:20px;text-align:right;color:#a33a22;transform:rotate(-3deg)}
 #escuro{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 40vmin 30vmin at 50% 60%,transparent 40%,rgba(4,3,14,.72) 78%,#04030e 118%)}
 #ras{white-space:nowrap}
 #escuro.luz{background:radial-gradient(ellipse 74vmin 56vmin at 50% 56%,rgba(255,170,70,.10),transparent 46%,rgba(4,3,14,.66) 84%,#04030e 125%)}#mis button.pre{background:var(--am);width:100%;color:#1a1836;font-size:16px;min-height:44px}#mis button.pre *{color:#1a1836}
@@ -221,6 +236,8 @@ h1{margin:0;font-size:0;line-height:0;width:clamp(180px,58vw,330px)}
 <div id="fim" role="dialog" aria-labelledby="ftit" inert><h2 id="ftit"></h2><p class="s"></p><div class="metas"></div><small></small><div class="l"></div></div>
 <div id="rank" role="dialog" aria-labelledby="rtit" hidden><h2 id="rtit"></h2><div class="ab"><button id="rhoje"></button><button id="rgeral"></button></div><div id="rlista"></div><div id="rmeu"><input id="rnome" maxlength="14" autocomplete="nickname"><button class="go" id="renv"></button></div><button class="se" id="rfecha"></button></div>
 <div id="foto" role="dialog" hidden><img alt=""><div><button class="go" id="fbaixa"></button><button class="se" id="ffecha"></button></div></div>
+<div id="grade" role="dialog" aria-labelledby="gtit" hidden><h2 id="gtit"></h2><p id="gsub"></p><div id="glista"></div><button class="se" id="gfecha"></button></div>
+<div id="carta" role="dialog" aria-labelledby="cde" hidden><div class="papel"><p id="cde"></p><p id="ctxt"></p><p id="cass"></p></div><button class="go" id="cfecha"></button></div>
 <div id="bt"><button id="btemp"></button><button id="bsom"></button><button id="bcal"></button></div>
 <script>/*JOGO*/</script>
 </body>

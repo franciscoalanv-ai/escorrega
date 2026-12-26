@@ -1,4 +1,4 @@
-// Personagens mudam só a aparência. Escorregadores têm poder. `real` = vendido por dinheiro no futuro; fica bloqueado até existir pagamento.
+// Personagens mudam só a aparência. Escorregadores têm poder. `real` = vendido por dinheiro  (páginas do Stripe em ranking.js).
 export const PERSONAGENS = [
   { id: 'crianca', pt: 'Teco', en: 'Teco', preco: 0, dpt: 'Só queria lavar a bacia.', den: 'He only meant to wash the basin.' },
   { id: 'vo', pt: 'Vó Lourdes', en: 'Grandma Lourdes', preco: 500 },
@@ -27,8 +27,8 @@ export const PERSONAGENS = [
   { id: 'atena', pt: 'Atena', en: 'Athena', preco: 6000, dpt: 'A coruja vê os obstáculos antes.', den: 'The owl sees trouble first.' },
   { id: 'zeusinho', pt: 'Zeusinho', en: 'Little Zeus', preco: 6500, dpt: 'A barba é de mentira. O raio não.', den: 'The beard is fake. The bolt is not.' },
   { id: 'sucateira', pt: 'Sucateira', en: 'Scrapper', preco: 5500, dpt: 'Conserta o mundo com o que sobrou dele.', den: 'She mends the world with what is left of it.' },
-  { id: 'anjinho', pt: 'Anjinho', en: 'Little angel', real: 'Temporada', temp: 1, dpt: 'Junte 80 almas da temporada para ficar com ele.', den: 'Gather 80 season souls to keep him.' },
-  { id: 'diabinho', pt: 'Diabinho', en: 'Little devil', real: 'Temporada', temp: 1, dpt: 'Junte 80 almas da temporada para ficar com ele.', den: 'Gather 80 season souls to keep him.' },
+  { id: 'anjinho', pt: 'Anjinho', en: 'Little angel', real: 'Temporada', temp: 1, plana: .62, asa: 1, dpt: 'Plana no ar. Uma vez por fase, as asas salvam você da queda.', den: 'Glides. Once per stage, his wings save you from a fall.' },
+  { id: 'diabinho', pt: 'Diabinho', en: 'Little devil', real: 'Temporada', temp: 1, brasa: 25, dpt: 'A cada 25 moedas ele pega fogo e atravessa tudo.', den: 'Every 25 coins he catches fire and goes through anything.' },
   { id: 'lourdinha', pt: 'Lourdinha', en: 'Little Lourdes', real: 'Passe', passe: 1, dpt: 'A vó aos oito anos. Foi ela que desceu primeiro. Vem no passe.', den: 'Grandma at eight. She was the first to slide. Comes with the pass.' },
 ];
 // 3 por moedas (ajuda pequena), 5 por dinheiro (quanto mais caro, melhor) e 4 só visual, por moedas.
@@ -76,7 +76,7 @@ export const PASSE = { preco: 'R$ 19,90', moedas: 2500, itens: ['lourdinha', 'ja
   { id: 'fases', de: 'fases', n: 3, da: 150, pt: 'Terminar 3 fases diferentes', en: 'Finish 3 different stages', p: 'vaqueiro' },
   { id: 'limpa', de: 'limpas', n: 1, da: 150, pt: 'Terminar uma fase sem bater', en: 'Finish a stage without a crash', p: 'tapete' },
   { id: 'moedas2', de: 'moedas', n: 1000, da: 250, pt: 'Pegar 1.000 moedas', en: 'Take 1,000 coins', p: 'dourada' },
-  { id: 'todas', de: 'fases', n: 15, da: 1500, pt: 'Terminar as 15 fases', en: 'Finish all 15 stages', p: 'dragao' },
+  { id: 'todas', de: 'fases', n: 19, da: 1500, pt: 'Terminar as 19 fases', en: 'Finish all 19 stages', p: 'dragao' },
 ] };
 // Na pista só existe o ímã. Turbo e escudo são de alguns escorregadores.
 export const PODERES = { ima: { pt: 'Ímã', en: 'Magnet', t: 9, cor: '#ff6a6a' }, turbo: { pt: 'Turbo', en: 'Boost', t: 4, cor: '#6ff0ff' }, escudo: { pt: 'Escudo', en: 'Shield', t: 25, cor: '#7dffc8' }, dobro: { pt: 'Moeda em dobro', en: 'Double coins', t: 11, cor: '#d9b8ff' }, calma: { pt: 'Tempo lento', en: 'Slow time', t: 6, cor: '#c8b4ff' }, vida: { pt: 'Mais uma vida', en: 'Extra life', t: 0, cor: '#ff7a8a' } };

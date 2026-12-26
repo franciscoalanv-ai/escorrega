@@ -1,7 +1,9 @@
 import { build } from 'esbuild'; import fs from 'fs';
 // só entram na lista os sons que existem de verdade em docs/sons
 const SONS = fs.existsSync('docs/sons') ? fs.readdirSync('docs/sons').filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)) : [];
-const r = await build({ entryPoints: ['src/jogo.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'inline', define: { SONS_NO_AR: JSON.stringify(SONS), LACOS: JSON.stringify(fs.existsSync('sons/lacos.json') ? JSON.parse(fs.readFileSync('sons/lacos.json')) : {}) } });
+// o three supõe que o material ainda existe quando a compilação termina; aqui ele pode já ter sido trocado
+const conserto = { name: 'conserto', setup(b) { b.onLoad({ filter: /three\.module\.js$/ }, async a => ({ contents: fs.readFileSync(a.path, 'utf8').replace('if ( program.isReady() )', 'if ( ! program || program.isReady() )'), loader: 'js' })); } };
+const r = await build({ plugins: [conserto], entryPoints: ['src/jogo.js'], bundle: true, minify: true, format: 'iife', write: false, target: 'es2020', legalComments: 'inline', define: { SONS_NO_AR: JSON.stringify(SONS), LACOS: JSON.stringify(fs.existsSync('sons/lacos.json') ? JSON.parse(fs.readFileSync('sons/lacos.json')) : {}) } });
 // letras embutidas: o arquivo final não busca nada na rede (licenças OFL em src/fontes/)
 const FONTES = [['Titan One', 400, 'titan-one-latin-400-normal'], ['Signika', 600, 'signika-latin-600-normal']];
 const letras = FONTES.map(([n, p, a]) => `@font-face{font-family:'${n}';font-weight:${p};src:url(data:font/woff2;base64,${fs.readFileSync(`src/fontes/${a}.woff2`, 'base64')}) format('woff2')}`).join('\n');

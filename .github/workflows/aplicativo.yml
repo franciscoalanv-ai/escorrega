@@ -1,0 +1,50 @@
+# Monta o aplicativo na nuvem do GitHub: não precisa de Mac nem de Android Studio.
+# Aba Actions > Aplicativo > Run workflow. No fim, baixe o arquivo em Artifacts.
+name: Aplicativo
+on: { workflow_dispatch: {}, push: { tags: ['app-*'] } }
+permissions: { contents: read }
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env: { CHAVE: '${{ secrets.ANDROID_CHAVE_BASE64 }}', SENHA: '${{ secrets.ANDROID_SENHA }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm install && npm run copia && npx cap add android && npx capacitor-assets generate --android --iconBackgroundColor '#1a1836' --splashBackgroundColor '#1a1836' && npx cap sync android
+        working-directory: app
+      - name: Vibrar, tela cheia e número da versão
+        working-directory: app/android
+        run: |
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" app/build.gradle
+          grep -q VIBRATE app/src/main/AndroidManifest.xml
+      - run: ./gradlew assembleDebug bundleRelease --no-daemon
+        working-directory: app/android
+      - name: Assina para a Play Store, se a chave existir
+        if: env.CHAVE != ''
+        working-directory: app/android/app/build/outputs/bundle/release
+        run: echo "$CHAVE" | base64 -d > /tmp/k.jks && jarsigner -keystore /tmp/k.jks -storepass "$SENHA" -keypass "$SENHA" app-release.aab escorrega && rm /tmp/k.jks
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escorrega-android
+          path: |
+            app/android/app/build/outputs/apk/debug/app-debug.apk
+            app/android/app/build/outputs/bundle/release/app-release.aab
+  iphone:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm install && npm run copia && npx cap add ios && npx capacitor-assets generate --ios --iconBackgroundColor '#1a1836' --splashBackgroundColor '#1a1836' && npx cap sync ios
+        working-directory: app
+      # sem conta de desenvolvedor dá para provar que o projeto compila; para enviar à App Store é preciso a assinatura da conta paga
+      - run: xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build | tail -20
+        working-directory: app/ios/App
+      - run: zip -qry escorrega-xcode.zip ios www
+        working-directory: app
+      - uses: actions/upload-artifact@v4
+        with: { name: escorrega-xcode, path: app/escorrega-xcode.zip }
