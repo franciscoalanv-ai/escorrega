@@ -41,5 +41,5 @@ void pal(float m){ gT=mix(uTopo,uTopo2,m); gM=mix(uMeio,uMeio2,m); gH=mix(uHoriz
 vec3 corCeu(float y){ return y>0. ? mix(gH,mix(gM,gT,smoothstep(.12,.75,y)),smoothstep(0.,.26,y)) : mix(gH,gM*.55,smoothstep(0.,-.5,y)); }
 const vec3 SOL=vec3(.3024,.1229,-.9452);
 vec3 nevoa(vec3 olhar){ float a=max(dot(olhar,SOL),0.); return gH+gL*vec3(1.,.74,.42)*(pow(a,5.)*.22+pow(a,40.)*.25)*gS; }
-vec3 tom(vec3 c){ c=clamp(c,0.,1.3); vec3 q=min(c,1.); c=mix(c,q*q*(3.-2.*q),.30); float l=dot(c,vec3(.3,.59,.11)); return max(mix(vec3(l),c,1.10),0.); }
+vec3 tom(vec3 c){ c=clamp(c,0.,1.3); vec3 q=min(c,1.); c=mix(c,q*q*(3.-2.*q),.30); float l=dot(c,vec3(.3,.59,.11)); return max(mix(vec3(l),c,1.04),0.); }
 `;

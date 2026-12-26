@@ -26,6 +26,7 @@ The game is one HTML file with no images, models or audio files. Three parts are
 - **A track that rolls itself up** (`src/glsl.js`). Everything lives in flat coordinates (sideways, height, distance) and one shader function bends it. Changing a single number, the curvature, turns a flat road into a tube or a tiny planet while you are in the air.
 - **Anything can become anything** (`src/moldes.js`). Every object is a list of parts, and all parts share the same mesh, so a palm tree turns into a street lamp vertex by vertex, on the GPU.
 - **A world that spreads from a point** (`ONDA` in `src/glsl.js`). One radius decides, per pixel on the ground and per vertex on the objects, whether something already belongs to the next place. The sky has its own boundary, closing from the top.
+- **Textures without images** (`src/texturas.js`). Eighteen materials, with relief and gloss, are calculated on load and shared by the ground and every object.
 - **Music that grows** (`src/som.js`, `src/musicas.js`). Each stage has a song that gains a layer with every new place. A coin never plays over it: it lights a note of the chord that is sounding, on the beat.
 
 A place is one entry in `src/mundos.js`: its ground, sky, sounds, obstacles and scenery. The objects are in `src/props_a.js`, `props_b.js` and `props_c.js`, ground patterns in `src/pista.js`, and stages are lists in `src/fases.js`.
@@ -43,7 +44,7 @@ npm test           # an autopilot slides each stage several times to check that 
 
 ## Status
 
-Version 0.4. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.5. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (2026-12-26)
+
+New look. Every edge is rounded, and everything has a material: wood, bark, brick, stone, cloth, metal, Portuguese pavement. Trees and palms have cut-out leaves, and there is standing grass. All 18 textures are computed when the game opens (about a quarter of a second), so it is still one file with no images. Three levels of detail by distance.
+
 ## 0.4.0 (2026-12-25)
 
 The change of place is now an impact: you jump on the arrows, dive, hit the ground, and the new place spreads from there in a circle until its sky closes over you. Low sun with long shadows, haze, clouds with volume and textured ground. Birds fly and flap, fish swim, plants sway, obstacles move in their own way. The magnet is the only power on the track. Upside down is only in the seventh stage. Each stage is hard in its own way, and obstacles grow with the stages. Coins no longer play over the music. New sled list, premium skins and a season pass with missions (everything paid is still locked).

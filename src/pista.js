@@ -17,7 +17,10 @@ export function criarPista(U) {
       float h=relevo(u,s)+ergue(u,s); vP=vec3(u,d,s); vH=h; vec3 w=dobra(vec3(u,h,d)); vW=w; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
     }`,
     fragmentShader: UTIL + ONDA + CEU_COR + /* glsl */`
+    uniform highp sampler2DArray uMat;
     uniform float uFr,uLarg,uVel,uBatida,uZona; uniform vec2 uVao; uniform int uA,uB,uFimSeg; uniform float uRastro[20]; uniform float uNoChao; varying vec3 vP; varying vec3 vW; varying float vH;
+    // textura de cada chão: camada, tamanho, força
+    vec3 camada(int t,float u){ float a=abs(u); bool fora=a>uLarg+1.; if(t==27) return u<-uLarg-.9?vec3(11.,.30,.8):u>uLarg+.9?vec3(10.,.55,1.):vec3(14.,.62,1.); if(t==29||t==31||t==36) return fora?vec3(4.,.4,1.):vec3(10.,.55,1.); if(t==34) return a>uLarg+1.6?vec3(9.,.40,1.2):vec3(10.,.55,1.); if(t==32||t==3||t==17) return vec3(9.,a>uLarg?.40:.55,1.2); if(t==1||t==41||t==24) return vec3(11.,.22,1.); if(t==35) return vec3(13.,.22,1.); if(t==30||t==37||t==38||t==25) return vec3(0.,.4,.5); if(t==43||t==44) return vec3(4.,.30,1.3); if(t==33||t==4) return vec3(3.,.16,1.); if(t==42||t==46) return vec3(1.,.30,.8); if(t==47||t==48||t==40||t==26) return vec3(6.,.7,.7); if(t==14||t==2||t==9||t==0||t==22||t==8||t==45) return vec3(-1.); return vec3(12.,.20,.42); }
     float celula(vec2 p,out float borda){ vec2 i=floor(p),f=fract(p); float a=9.,b=9.; for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y); vec2 o=vec2(h21(i+g),h21(i+g+31.)); o=.5+.38*sin(uTempo*.5+6.28*o); float r=length(g+o-f); if(r<a){b=a;a=r;}else if(r<b)b=r; } borda=b-a; return a; }
     vec3 pele(int t,float u,float s,out float molhado,out float brilho){ molhado=.55; brilho=0.; float n=ruido(vec2(u,s)*.45), au=abs(u);
       if(t==0){ float b=ruido(vec2(u*1.7,3.)),b2=ruido(vec2(u*5.5,9.)); vec3 c=mix(vec3(.10,.11,.24),vec3(.55,.50,.78),b*b); c=mix(c,vec3(.95,.82,.80),smoothstep(.62,.95,b2)*.45); vec2 gp=vec2(u*2.6,s*1.6),gi=floor(gp),gf=fract(gp)-.5; float g=h21(gi); brilho=step(.965,g)*smoothstep(.30,.0,length(gf*vec2(1.,.55)))*1.1; molhado=.6; return c*(.75+.4*n); }
@@ -75,13 +78,13 @@ export function criarPista(U) {
       if(uFimSeg==0&&uVao.y>0.){ float serra=(ruido(vec2(u*1.3,2.))-.5)*1.6; if(b>uVao.x+serra&&b<uVao.y+serra) discard; }
       int t=uA; float fo=uImp.z<0.?-999.:frente(u,s)+(n0-.5)*(2.+uImp.z*.05); pal(step(0.,fo)); if(fo>0.) t=uB;
       if(t==0&&au>13.+7.*ruido(vec2(u*2.,s*.3))) discard;
-      float mo,br; vec3 c=pow(pele(t,u,s,mo,br),vec3(1.55))*1.12;
-      float pt=smoothstep(34.,5.,d); vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N; if(pt>.01){ float g0=ruido(vec2(u,s)*6.1),g1=ruido(vec2(u+.09,s)*6.1),g2=ruido(vec2(u,s-.09)*6.1); N=normalize(N+vec3(g0-g1,0.,g0-g2)*.34*pt*(1.-mo*.6)); c*=1.+(g0-.5)*.12*pt; }
-      float lz=.60+.34*N.y+.34*gS*max(dot(N,normalize(vec3(SOL.x,.42,SOL.z))),0.); c*=mix(vec3(.8),gL,.55)*lz*1.10;
+      float mo,br; vec3 c=pow(pele(t,u,s,mo,br),vec3(1.55))*(t==35?.80:1.12);
+      vec3 N=normalize(cross(dFdx(vW),dFdy(vW))); vec3 V=normalize(cameraPosition-vW); if(dot(N,V)<0.) N=-N; float gl0=.12; vec3 cm=camada(t,u); if(cm.x>=0.){ vec4 x=texture(uMat,vec3(vec2(u,s)*cm.y,cm.x)); float r=x.r*1.5; c*=mix(1.,r*1.06,min(cm.z,1.)); vec3 Tx=normalize(cross(vec3(0.,.02,-1.),N)); N=normalize(N+(Tx*(x.g-.5)-cross(N,Tx)*(x.b-.5))*1.5*cm.z*smoothstep(80.,8.,d)); gl0=x.a; }
+      float lz=.36+.50*max(dot(N,normalize(vec3(-.42,.78,.46))),0.)+.42*gS*max(dot(N,normalize(vec3(SOL.x,.42,SOL.z))),0.)+.14*N.y; c*=mix(vec3(.8),gL,.55)*lz*1.16;
       // água: reflexo falso do céu com ondulação
       float on=(ruido(vec2(u*1.3,s*.55+uTempo*.6))-.5)*.16; vec3 R=reflect(-V,normalize(N+vec3(on,0.,on*.6))); float fr=pow(1.-max(dot(N,V),0.),3.);
       float pista=1.-smoothstep(uLarg,uLarg+3.,au); float mol=mo*mix(.35,1.,pista);
-      c=mix(c,corCeu(max(R.y,.02)),clamp(.10+fr*.9,0.,1.)*mol); c+=gL*br; if(gS>.01){ float gl=pow(max(dot(R,SOL),0.),24.); c+=gL*vec3(1.,.80,.52)*gl*(.10+mol*.9)*gS; }
+      c=mix(c,corCeu(max(R.y,.02)),clamp(.10+fr*.9,0.,1.)*mol); c+=gL*br; if(gS>.01){ float gl=pow(max(dot(R,SOL),0.),mix(10.,60.,gl0)); c+=gL*vec3(1.,.80,.52)*gl*(.06+gl0*.35+mol*.9)*gS; }
       // rastro em V
       if(d<1.2&&uNoChao>0.){ float at=max(-d,0.); float k=min(at/1.2,18.99); int i=int(k); float x0=0.,x1=0.; for(int j=0;j<20;j++){ if(j==i)x0=uRastro[j]; if(j==i+1)x1=uRastro[j]; } float x=u-mix(x0,x1,fract(k));
         float ab=.82+at*.42; float cr=smoothstep(.34,.0,abs(abs(x)-ab)); float dentro=smoothstep(ab,ab*.3,abs(x)); float esp=ruido(vec2(x*5.,s*2.2)); float f=exp(-at*.10)*uNoChao*smoothstep(1.2,0.,d);
