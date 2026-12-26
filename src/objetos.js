@@ -7,22 +7,23 @@ const PINTA = /* glsl */`
 // c: cor, bri: 0 fosco a 1 espelhado, met: metal, fo: folha (deixa o sol passar)
 vec3 pinta(vec3 c,vec3 N,vec3 V,float brilho,float alt,float d,float bri,float met,float fo){
   float ndl=dot(N,normalize(vec3(-.42,.78,.46))), l=smoothstep(-.35,1.,ndl); vec3 S=normalize(vec3(SOL.x*1.6,.50,SOL.z*.75)); float so=max(dot(N,S),0.); float nv=max(dot(N,V),0.), fr=pow(1.-nv,4.);
-  vec3 cima=mix(gM,gT,.35)*.55+.24, baixo=gH*.34+.05; vec3 amb=mix(baixo,cima,.5+.5*N.y); float ao=mix(.50,1.,smoothstep(-.1,1.3,alt));
-  vec3 q=c*(amb*1.02+gL*l*.74)*mix(1.10,.95,uNoite); q+=c*gL*vec3(1.,.80,.52)*so*.62*gS; q*=ao;
+  vec3 cima=mix(gM,gT,.35)*.55+.24, baixo=gH*.34+.05; vec3 amb=mix(baixo,cima,.5+.5*N.y); float ao=mix(.30,1.,smoothstep(-.15,1.7,alt));
+  c=mix(c,c*c*1.25,.38); vec3 q=c*(amb*.74+gL*l*l*.98)*mix(1.10,.98,uNoite); q+=c*gL*vec3(1.,.78,.48)*so*1.05*gS; q*=ao;
   vec3 R=reflect(-V,N); float e=mix(12.,150.,bri*bri); vec3 h1=normalize(V+normalize(vec3(-.42,.78,.46))), h2=normalize(V+S); float es=pow(max(dot(N,h1),0.),e)*.55+pow(max(dot(N,h2),0.),e)*gS*1.1; vec3 F=mix(vec3(.04),c,met)+(1.-mix(vec3(.04),c,met))*fr*bri;
-  vec3 amb2=corCeu(R.y*.9+.05); q=mix(q,q*.35,met); q+=amb2*F*(bri*bri)*mix(1.6,1.,met)*ao; q+=gL*es*bri*mix(vec3(.55),c,met)*ao;
+  vec3 amb2=corCeu(R.y*.9+.05); q=mix(q,q*.35,met); q+=amb2*F*(bri*bri)*mix(1.6,1.,met)*ao; q+=gL*es*bri*mix(vec3(.38),c,met)*ao;
   if(fo>0.){ float tr=pow(max(dot(-V,SOL),0.),3.)*gS+.10; q+=c*vec3(1.25,1.12,.45)*gL*tr*fo*.85; }
-  q+=mix(gH,gL,.5)*fr*(.10+.24*gS)*(1.-bri*.5); q=mix(q,c*1.25+.06,brilho*mix(.65,1.,uNoite));
-  float f=1.-exp(-pow(max(d,0.)*.0075,2.)); return mix(q,nevoa(-V),f*.96*(1.-brilho*uNoite*.45)); }
+  q+=mix(gH,gL,.5)*fr*(.12+.38*gS)*(1.-bri*.5)*ao; q=mix(q,c*1.25+.06,brilho*mix(.65,1.,uNoite));
+  float f=1.-exp(-pow(max(d,0.)*.0098,1.8)); return mix(q,nevoa(-V),f*.96*(1.-brilho*uNoite*.45)); }
 vec3 pinta(vec3 c,vec3 N,vec3 V,float brilho,float alt,float d){ return pinta(c,N,V,brilho,alt,d,.55,0.,0.); }`;
 const TEXTURA = /* glsl */`
 uniform highp sampler2DArray uMat; const float ESC[15]=float[15](.5,.42,.40,.34,.22,.30,1.1,.33,.6,.55,.5,.4,.6,.35,.45);
 vec4 materia(float mt,vec3 L,vec3 n){ vec3 a=abs(n); vec2 uv=mt>14.5?L.xy:(a.y>max(a.x,a.z)?L.xz:a.x>a.z?L.zy:L.xy)*ESC[int(mt)]; return texture(uMat,vec3(uv,mt)); }
 vec3 relevoN(vec3 N,vec2 g,float f){ vec3 T=normalize(cross(vec3(.02,1.,.03),N)),B=cross(N,T); return normalize(N+(T*(g.x-.5)+B*(g.y-.5))*f); }`;
 // Quem voa ou nada: [batida de asa, balanço do rabo, raio da volta, velocidade, olha para x]
-const VOO = { abelha: [38, 0, 4, 4], mosca_fruta: [40, 0, 3, 4], gaivota: [7, 0, 11, 6], pombo: [13, 0, 7, 7], passaro: [12, 0, 9, 8], urubu: [2.2, 0, 17, 5], arara: [8, 0, 10, 6], borboleta: [15, 0, 3, 2.4], morcego: [16, 0, 6, 7], mosquito: [40, 0, 3, 5], peixe_voador: [18, 1, 9, 9, 1], peixe: [0, 1, 7, 3.4, 1], peixe_listrado: [0, 1, 6, 3, 1], camarao: [0, .7, 5, 3, -1], peixe_abissal: [0, .3, 8, 2], agua_viva: [0, 0, 3, .8], hemacia: [0, 0, 3, 5] };
+const VOO = { alma_luz: [0, .6, 6, 2.2], abelha: [38, 0, 4, 4], mosca_fruta: [40, 0, 3, 4], gaivota: [7, 0, 11, 6], pombo: [13, 0, 7, 7], passaro: [12, 0, 9, 8], urubu: [2.2, 0, 17, 5], arara: [8, 0, 10, 6], borboleta: [15, 0, 3, 2.4], morcego: [16, 0, 6, 7], mosquito: [40, 0, 3, 5], peixe_voador: [18, 1, 9, 9, 1], peixe: [0, 1, 7, 3.4, 1], peixe_listrado: [0, 1, 6, 3, 1], camarao: [0, .7, 5, 3, -1], peixe_abissal: [0, .3, 8, 2], agua_viva: [0, 0, 3, .8], hemacia: [0, 0, 3, 5] };
 // Quem balança com o vento, com a água ou com a passagem da bacia
-const VENTO = { bandeirinhas: .9, rede_varal: .12, mobile_estrela: .15, cordao_bandeira: 1.2, carnauba: .12, tufo_grama: .12, tufo_sombra: .1, trevo: .5, margarida: .1, estame: .4, fio_teia: .2, varal_festa: .5, dente_leao: 2, baloes_vendedor: .8, baloes_presos: 1.4, aranha_borracha: .25, coqueiro: .8, arvore_rua: .5, arvore_alta: .22, samambaia: 2.6, capim: 9, capim_seco: 9, alga: 3.4, coral_leque: 1, guarda_sol: .5, pinheiro_neve: .4, fio_cabelo: 1.1, pelo: 3, vilo: 3, flagelo: 3, cipo: .35, varal_luz: .5, placa_oferta: 1.5, pipa: 1.2, bandeira_lua: .5, labareda: 1.6, microfone: .2, jangada: .3 };
+const VENTO = { asfodelo: 1.6, fio_cipo: .5, varal_apagado: .5, arvore_ruina: .12, serpente: .25, bandeirinhas: .9, rede_varal: .12, mobile_estrela: .15, cordao_bandeira: 1.2, carnauba: .12, tufo_grama: .12, tufo_sombra: .1, trevo: .5, margarida: .1, estame: .4, fio_teia: .2, varal_festa: .5, dente_leao: 2, baloes_vendedor: .8, baloes_presos: 1.4, aranha_borracha: .25, coqueiro: .8, arvore_rua: .5, arvore_alta: .22, samambaia: 2.6, capim: 9, capim_seco: 9, alga: 3.4, coral_leque: 1, guarda_sol: .5, pinheiro_neve: .4, fio_cabelo: 1.1, pelo: 3, vilo: 3, flagelo: 3, cipo: .35, varal_luz: .5, placa_oferta: 1.5, pipa: 1.2, bandeira_lua: .5, labareda: 1.6, microfone: .2, jangada: .3 };
+const folhuda = g => { const a = g.attributes.aF; if (a.folha !== undefined) return a.folha; const v = a.array, p = a.itemSize; for (let i = 2; i < v.length; i += p) if (v[i] > 14.5) return a.folha = true; return a.folha = false; };
 export function lote(U, a, b, itens, { ouro = 0, giro = 0, boia = 0, fixo = 0, chao = 0, som = 1, perigo = 0 } = {}) {
   const vo = boia && VOO[b], g = malhaPar(a, b), n = itens.length, P = new Float32Array(n * 4), E = new Float32Array(n * 4);
   itens.forEach((o, i) => { P.set([o.u, o.h || 0, o.s, o.r ?? Math.random() * 6.28], i * 4); E.set([o.e || 1, o.ey || o.e || 1, o.c ?? Math.random(), o.on ?? 1], i * 4); });
@@ -34,23 +35,42 @@ export function lote(U, a, b, itens, { ouro = 0, giro = 0, boia = 0, fixo = 0, c
     void main(){ float fr=uImp.z<0.?-999.:frente(iP.x,iP.z); float m=uM<0.?smoothstep(0.,16.+iE.z*8.,fr):uM; float k=sin(m*3.14159); vec3 p=mix(position,pos2,m), n=normalize(mix(normal,nor2,m)+1e-5); vC=vec4(mix(tinta(cA),tinta(cB),m),max(mix(cA.a,cB.a,m),0.)); vF=mix(aF.x,aF.y,m); vK=k;
       vL=aL+vec3(aF.z<14.5?iE.z*7.:0.,0.,0.); vNl=aN.xyz; vM=aF.z; float cru=iE.z*20.; if(uVoo.x>0.){ float x=uOlhaX>.5?abs(p.z)*1.6:abs(p.x); p.y+=sin(uTempo*uVoo.x+cru)*x*x*.42*(.55+.45*sin(uTempo*.7+cru)); p.y+=x*x*.06; } if(uVoo.y>0.) p.z+=sin(uTempo*8.+p.x*2.4+cru)*.20*uVoo.y*max(.9-p.x,0.);
       if(uPasso>.5&&p.y<1.15) p.z+=sign(p.x)*(sin(uTempo*7.5+cru)+1.)*.36*(1.15-p.y); float al=min(abs(p.y),9.); float d0=iP.z-uS; if(uVento>0.){ float v=sin(uTempo*1.6+iP.z*.12+cru)*.65+.35*sin(uTempo*3.3+cru*1.7); p.x+=v*uVento*al*al*.011; p.z+=sin(uTempo*1.2+cru)*uVento*al*al*.004; }
-      p.x*=1.+.22*k*sin(p.y*3.+uTempo*4.); p*=vec3(iE.x,iE.y,iE.x)*(1.+.30*k)*iE.w; p.y*=1.+uPulso*(uVoo.z>0.?0.:1.); p.xz*=1.-uPulso*.4; float a=iP.w+uGiro*uTempo+k*1.2; vec2 off=vec2(0.);
+      p.x*=1.+.22*k*sin(p.y*3.+uTempo*4.); p*=vec3(iE.x,iE.y,iE.x)*(1.+.30*k)*iE.w;
+#ifdef FIO
+      if(aF.z>14.5) p=vec3(0.,-60.,0.); p+=n*(.045+clamp(iP.z-uS,0.,120.)*.0017)*iE.w;
+#endif
+ p.y*=1.+uPulso*(uVoo.z>0.?0.:1.); p.xz*=1.-uPulso*.4; float a=iP.w+uGiro*uTempo+k*1.2; vec2 off=vec2(0.);
       if(uVoo.z>0.){ float sd=iE.z>.5?1.:-1.; float w=sd*uTempo*uVoo.w/uVoo.z+cru; off=vec2(cos(w),sin(w)*1.7)*uVoo.z*(.7+.6*iE.z); vec2 tg=sd*vec2(-sin(w),cos(w)*1.7); a=(abs(uOlhaX)>.5?atan(-tg.y,tg.x)+(uOlhaX<0.?3.14159:0.):atan(-tg.x,-tg.y)); p.y+=(abs(uOlhaX)>.5?0.:-p.x*sd*.35); }
       float c=cos(a),s=sin(a); p.xz=mat2(c,s,-s,c)*p.xz; n.xz=mat2(c,s,-s,c)*n.xz; vA=p.y; if(uVento>0.) p.x+=sign(iP.x)*exp(-(d0-2.)*(d0-2.)*.02)*uVel*uVento*al*al*.02;
       float h=iP.y+uBoia*sin(uTempo*1.3+cru)+uChao*relevo(iP.x,iP.z)+ergue(iP.x,iP.z); if(uK>.0004) h=min(h,1.55/uK);
       float d=d0-p.z+off.y; float u=iP.x+p.x+off.x; vD=d; vO=smoothstep(-2.,2.,fr); float g=angulo(iP.x);
-      vN=vec3(n.x*cos(g)-n.y*sin(g),n.x*sin(g)+n.y*cos(g),n.z); vec3 w=dobra(vec3(u,h+p.y,d)); vW=w; gl_Position=projectionMatrix*viewMatrix*vec4(w,1.); }`,
-    fragmentShader: UTIL + COMUM + PINTA + TEXTURA + /* glsl */`uniform float uOuro,uPer; varying vec3 vN,vW; varying vec4 vC; varying float vA,vD,vF,vK,vO; varying vec3 vL,vNl; varying float vM;
+      vN=vec3(n.x*cos(g)-n.y*sin(g),n.x*sin(g)+n.y*cos(g),n.z); vec3 w=dobra(vec3(u,h+p.y,d)); vW=w; vec4 z=viewMatrix*vec4(w,1.);
+#ifdef FIO
+      z.xyz*=1.+1.7/max(length(z.xyz),1.);
+#endif
+      gl_Position=projectionMatrix*z; }`,
+    fragmentShader: UTIL + COMUM + PINTA + TEXTURA + /* glsl */`uniform float uOuro,uPer,uChao; varying vec3 vN,vW; varying vec4 vC; varying float vA,vD,vF,vK,vO; varying vec3 vL,vNl; varying float vM;
     void main(){ pal(max(vO,uPre*.38)); vec3 V=normalize(cameraPosition-vW),N=vF>.5?normalize(cross(dFdx(vW),dFdy(vW))):normalize(vN); float mt=floor(vM+.5), alfa=1.; vec3 c;
       if(uOuro>.5){ if(dot(N,V)<0.)N=-N; vec3 R=reflect(-V,N); float l=.5+.5*dot(N,normalize(vec3(-.45,.75,.35))); float s=pow(max(dot(R,normalize(vec3(-.3,.7,.6))),0.),18.); c=vC.rgb*(.50+.55*l)+vC.rgb*corCeu(R.y)*.55+vec3(1.,.9,.6)*s*1.1; float f=1.-exp(-pow(max(vD,0.)*.0075,2.)); c=mix(c,gH,f*.5); }
-      else { vec4 x=materia(mt,vL,vNl); bool fol=mt>14.5; if(fol){ alfa=clamp((x.a-.42)/max(fwidth(x.a),.02)+.5,0.,1.); if(alfa<.08) discard; if(mt>15.5&&mt<16.5&&dot(N,V)<0.) N=-N; } else if(dot(N,V)<0.) N=-N;
-        float r=x.r*1.5; vec3 k=vC.rgb*mix(r,1.,vC.a); float bri=fol?.22:x.a, met=mt==8.?.75:0.;
-        if(!fol&&vD<70.) N=relevoN(N,x.gb,1.5*smoothstep(70.,20.,vD)); if(mt==7.){ k=x.a<.5?vec3(.52,.53,.55)*r:vC.rgb*.60*r; if(vC.a>.5) k=vC.rgb*(x.a<.5?.38:.62+.42*r); }
-        c=pinta(k,N,V,vC.a,vA,vD,bri,met,fol?1.:0.); if(uPer>.5){ vec3 G=normalize(vN); float q=pow(1.-abs(dot(G,V)),2.2)*smoothstep(110.,45.,vD); c=c*1.08+vec3(1.,.66,.22)*q*.62; } }
+      else { vec4 x=materia(mt,vL,vNl); 
+#ifdef CHEIO
+        const bool fol=false;
+#else
+        bool fol=mt>14.5; if(fol){ alfa=clamp((x.a-.42)/max(fwidth(x.a),.02)+.5,0.,1.); if(alfa<.08) discard; if(mt>15.5&&mt<16.5&&dot(N,V)<0.) N=-N; } else
+#endif
+        if(dot(N,V)<0.) N=-N;
+        float r=x.r*1.5; r=fol?r:mix(1.,r,1.55); vec3 k=vC.rgb*mix(max(r,.12),1.,vC.a); float bri=fol?.22:x.a, met=mt==8.?.75:0.;
+        if(!fol&&vD<70.) N=relevoN(N,x.gb,2.3*smoothstep(70.,18.,vD)); if(mt==7.){ k=x.a<.5?vec3(.52,.53,.55)*r:vC.rgb*.60*r; if(vC.a>.5) k=vC.rgb*(x.a<.5?.38:.62+.42*r); }
+        c=pinta(k,N,V,vC.a,vA,vD,bri,met,fol?1.:0.); if(uPer>.5){ vec3 G=normalize(vN); float q=pow(1.-abs(dot(G,V)),2.2)*smoothstep(110.,45.,vD); c=c*1.10+vec3(1.,.60,.18)*q*.55; } else if(uChao>.5){ float y=dot(c,vec3(.3,.59,.11)); c=mix(vec3(y),c,.80); c=mix(c,nevoa(-V),.05+.22*smoothstep(12.,110.,vD)); } }
       c=mix(c,mix(gL,vec3(1.),.5),vK*.30); gl_FragColor=vec4(tom(c),alfa);
       #include <colorspace_fragment>
-    }` }); m.alphaToCoverage = true;
-  const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.userData = { P: ai, E: ae, m: m.uniforms.uM, fixo }; if (som && !boia && !ouro && !b.startsWith('capim')) o.add(sombras(U, ai, ae, b, m.uniforms.uM, chao, perigo)); return o;
+    }` }); const fo = folhuda(g); m.alphaToCoverage = fo; if (!fo) m.defines = { ...m.defines, CHEIO: 1 };
+  const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.userData = { P: ai, E: ae, m: m.uniforms.uM, fixo }; if (perigo) o.add(contorno(g, m)); if (som && !boia && !ouro && !b.startsWith('capim')) o.add(sombras(U, ai, ae, b, m.uniforms.uM, chao, perigo)); return o;
+}
+// O mesmo objeto, inchado e atrás dele: sobra só a linha âmbar. Se tem contorno, derruba.
+function contorno(g, m) {
+  const c = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: m.uniforms, defines: { FIO: 1 }, vertexShader: m.vertexShader, fragmentShader: UTIL + COMUM + `varying vec3 vW; varying float vD,vO,vM; void main(){ pal(max(vO,uPre*.38)); float p=.90+.10*sin(uTempo*4.); vec3 c=vec3(1.,.27,.03)*1.6*p; float f=1.-exp(-pow(max(vD,0.)*.0068,2.)); gl_FragColor=vec4(mix(c,gH,f*.55),1.);\n#include <colorspace_fragment>\n}` });
+  const o = new THREE.Mesh(g, c); o.frustumCulled = false; o.onBeforeRender = () => {}; return o;
 }
 // Sombra comprida, do sol que está na frente. Sem sol, vira uma mancha no pé do objeto.
 const med = {}; function tamanho(n) { if (med[n]) return med[n]; let w = 0, h = 0, d = 0; for (const q of molde(n)) for (let i = 0; i < q.p.length; i += 3) { if (q.p[i + 1] < 4) { w = Math.max(w, Math.abs(q.p[i])); d = Math.max(d, Math.abs(q.p[i + 2])); } h = Math.max(h, q.p[i + 1]); } return med[n] = [w, h, d]; }

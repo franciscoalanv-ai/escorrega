@@ -14,6 +14,20 @@ export const PERSONAGENS = [
   { id: 'dino', pt: 'Dinossauro', en: 'Dinosaur', preco: 3500 },
   { id: 'vaqueiro', pt: 'Vaqueiro', en: 'Cowhand', preco: 4000 },
   { id: 'dragao', pt: 'Dragão', en: 'Dragon', preco: 8000 },
+  { id: 'sanfoneiro', pt: 'Sanfoneiro', en: 'Accordion player', preco: 3000, dpt: 'Trio Pé de Serra. Quem junta os três ganha 1 moeda a mais a cada 4.', den: 'Forró trio. Own all three for 1 extra coin in every 4.' },
+  { id: 'zabumbeira', pt: 'Zabumbeira', en: 'Drummer', preco: 3000, dpt: 'Trio Pé de Serra. Quem junta os três ganha 1 moeda a mais a cada 4.', den: 'Forró trio. Own all three for 1 extra coin in every 4.' },
+  { id: 'trianguleiro', pt: 'Trianguleiro', en: 'Triangle player', preco: 3000, dpt: 'Trio Pé de Serra. Quem junta os três ganha 1 moeda a mais a cada 4.', den: 'Forró trio. Own all three for 1 extra coin in every 4.' },
+  { id: 'equilibrista', pt: 'Biu Equilibrista', en: 'Biu the acrobat', preco: 7000, fino: .12, raspa: 2, dpt: 'Raspão vale o dobro e passa mais perto.', den: 'Close shaves pay double, and he slips by closer.' },
+  { id: 'rezadeira', pt: 'Dona Zefa', en: 'Dona Zefa', preco: 9000, vidas: 1, cura: 1, dpt: 'Uma vida a mais, e cada lugar novo cura duas batidas.', den: 'One more life, and each new place heals two crashes.' },
+  { id: 'relojoeiro', pt: 'Seu Tempo', en: 'Mr. Time', preco: 12000, lento: .84, dpt: 'O mundo inteiro passa mais devagar.', den: 'The whole world goes by slower.' },
+  { id: 'medusa', pt: 'Medusa', en: 'Medusa', preco: 4000, dpt: 'As cobrinhas também querem moeda.', den: 'The little snakes want coins too.' },
+  { id: 'minotauro', pt: 'Minotauro', en: 'Minotaur', preco: 4000, dpt: 'Saiu do labirinto de bacia.', den: 'He left the maze in a basin.' },
+  { id: 'icaro', pt: 'Ícaro', en: 'Icarus', preco: 5000, dpt: 'Desta vez ele prometeu voar baixo.', den: 'This time he promised to fly low.' },
+  { id: 'netuno', pt: 'Netuno', en: 'Neptune', preco: 5000, dpt: 'Perdeu a carruagem. Serve a concha.', den: 'He lost the chariot. The shell will do.' },
+  { id: 'atena', pt: 'Atena', en: 'Athena', preco: 6000, dpt: 'A coruja vê os obstáculos antes.', den: 'The owl sees trouble first.' },
+  { id: 'zeusinho', pt: 'Zeusinho', en: 'Little Zeus', preco: 6500, dpt: 'A barba é de mentira. O raio não.', den: 'The beard is fake. The bolt is not.' },
+  { id: 'sucateira', pt: 'Sucateira', en: 'Scrapper', preco: 5500, dpt: 'Conserta o mundo com o que sobrou dele.', den: 'She mends the world with what is left of it.' },
+  { id: 'lourdinha', pt: 'Lourdinha', en: 'Little Lourdes', real: 'Passe', passe: 1, dpt: 'A vó aos oito anos. Foi ela que desceu primeiro. Vem no passe.', den: 'Grandma at eight. She was the first to slide. Comes with the pass.' },
 ];
 // 3 por moedas (ajuda pequena), 5 por dinheiro (quanto mais caro, melhor) e 4 só visual, por moedas.
 export const ESCORREGADORES = [
@@ -21,6 +35,7 @@ export const ESCORREGADORES = [
   { id: 'boia', pt: 'Boia de pneu', en: 'Inner tube', preco: 800, pulo: 1.1, dpt: 'Pula um pouco mais alto.', den: 'Jumps a little higher.' },
   { id: 'papelao', pt: 'Caixa de papelão', en: 'Cardboard box', preco: 1800, vira: 1.14, dpt: 'Vira um pouco mais rápido.', den: 'Turns a little faster.' },
   { id: 'prancha', pt: 'Prancha', en: 'Surfboard', preco: 3500, fino: .14, dpt: 'Passa mais perto sem bater.', den: 'Slips by closer without crashing.' },
+  { id: 'lanterna', pt: 'Bacia lanterna', en: 'Lantern basin', preco: 4500, luz: 1, dpt: 'Quando tudo apaga, ela ilumina em volta.', den: 'When it all goes dark, it lights the way.' },
   { id: 'carrinho', pt: 'Carrinho de mercado', en: 'Shopping cart', real: 'R$ 3,90', dura: 2, dpt: 'O ímã dura o dobro.', den: 'The magnet lasts twice as long.' },
   { id: 'skate', pt: 'Skate', en: 'Skateboard', real: 'R$ 5,90', comeca: 'turbo', dura: 1.4, dpt: 'Começa a fase com um arranque.', den: 'Starts the stage with a boost.' },
   { id: 'pizza', pt: 'Pizza', en: 'Pizza', real: 'R$ 7,90', dobro: .5, dpt: 'Metade das moedas vale por duas.', den: 'Half of the coins count twice.' },
@@ -30,10 +45,26 @@ export const ESCORREGADORES = [
   { id: 'banheira', pt: 'Banheira', en: 'Bathtub', preco: 1500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
   { id: 'tapete', pt: 'Tapete voador', en: 'Flying carpet', preco: 2500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
   { id: 'dourada', pt: 'Bacia de ouro', en: 'Golden basin', preco: 6000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'balaio', pt: 'Balaio de pesca', en: 'Fishing basket', preco: 1200, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'ovo', pt: 'Casca de ovo', en: 'Eggshell', preco: 1400, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'caixinha', pt: 'Caixinha de música', en: 'Music box', preco: 1800, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'chapeu', pt: 'Chapéu de couro', en: 'Leather hat', preco: 1800, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'aspirador', pt: 'Aspirador-robô', en: 'Robot vacuum', preco: 2200, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'caixao', pt: 'Caixão', en: 'Coffin', preco: 2200, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'zabumba', pt: 'Zabumba', en: 'Zabumba drum', preco: 2500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'caldeirao', pt: 'Caldeirão', en: 'Cauldron', preco: 3000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'relogio', pt: 'Relógio de bolso', en: 'Pocket watch', preco: 3500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'escudo', pt: 'Escudo de bronze', en: 'Bronze shield', preco: 2500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'labirinto', pt: 'Labirinto de pedra', en: 'Stone maze', preco: 2500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'ninho_cera', pt: 'Ninho de cera', en: 'Wax nest', preco: 3000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'concha', pt: 'Concha', en: 'Seashell', preco: 3000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'coluna', pt: 'Capitel de mármore', en: 'Marble capital', preco: 3500, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'nuvem', pt: 'Nuvem de raio', en: 'Storm cloud', preco: 4000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
+  { id: 'pneu_trator', pt: 'Pneu de trator', en: 'Tractor tyre', preco: 3000, pele: 1, dpt: 'Só visual.', den: 'Looks only.' },
   { id: 'jangada', pt: 'Jangada da temporada', en: 'Season raft', real: 'Passe', passe: 1, pele: 1, dpt: 'Vem no passe da temporada.', den: 'Comes with the season pass.' },
 ];
 // Passe da temporada: as missões já valem moedas para todo mundo. Quem tiver o passe ganha também a segunda coluna (bloqueado até existir pagamento).
-export const PASSE = { preco: 'R$ 19,90', missoes: [
+export const PASSE = { preco: 'R$ 19,90', moedas: 2500, itens: ['lourdinha', 'jangada'], missoes: [
   { id: 'moedas1', de: 'moedas', n: 100, da: 50, pt: 'Pegar 100 moedas', en: 'Take 100 coins' },
   { id: 'vaos', de: 'vaos', n: 10, da: 80, pt: 'Atravessar 10 vãos', en: 'Clear 10 gaps' },
   { id: 'imas', de: 'imas', n: 5, da: 80, pt: 'Pegar 5 ímãs', en: 'Pick up 5 magnets' },
@@ -41,9 +72,17 @@ export const PASSE = { preco: 'R$ 19,90', missoes: [
   { id: 'fases', de: 'fases', n: 3, da: 150, pt: 'Terminar 3 fases diferentes', en: 'Finish 3 different stages', p: 'vaqueiro' },
   { id: 'limpa', de: 'limpas', n: 1, da: 150, pt: 'Terminar uma fase sem bater', en: 'Finish a stage without a crash', p: 'tapete' },
   { id: 'moedas2', de: 'moedas', n: 1000, da: 250, pt: 'Pegar 1.000 moedas', en: 'Take 1,000 coins', p: 'dourada' },
-  { id: 'todas', de: 'fases', n: 12, da: 1000, pt: 'Terminar as 12 fases', en: 'Finish all 12 stages', p: 'dragao' },
+  { id: 'todas', de: 'fases', n: 15, da: 1500, pt: 'Terminar as 15 fases', en: 'Finish all 15 stages', p: 'dragao' },
 ] };
 // Na pista só existe o ímã. Turbo e escudo são de alguns escorregadores.
 export const PODERES = { ima: { pt: 'Ímã', en: 'Magnet', t: 9, cor: '#ff6a6a' }, turbo: { pt: 'Turbo', en: 'Boost', t: 4, cor: '#6ff0ff' }, escudo: { pt: 'Escudo', en: 'Shield', t: 25, cor: '#7dffc8' }, dobro: { pt: 'Moeda em dobro', en: 'Double coins', t: 11, cor: '#d9b8ff' }, calma: { pt: 'Tempo lento', en: 'Slow time', t: 6, cor: '#c8b4ff' }, vida: { pt: 'Mais uma vida', en: 'Extra life', t: 0, cor: '#ff7a8a' } };
 // Pacotes de moedas: bloqueados até existir pagamento.
-export const PACOTES = [{ n: 500, real: 'R$ 9,90' }, { n: 1500, real: 'R$ 19,90' }, { n: 4000, real: 'R$ 39,90' }];
+export const PACOTES = [{ id: 'moedas500', n: 500, real: 'R$ 9,90' }, { id: 'moedas1500', n: 1500, real: 'R$ 19,90' }, { id: 'moedas4000', n: 4000, real: 'R$ 39,90' }];
+// Conjuntos: usar a bacia que combina com o personagem dá 1 moeda a mais a cada 5.
+export const CONJUNTOS = [
+  ['crianca', 'bacia', 'Quintal', 'Backyard'], ['lourdinha', 'jangada', 'Temporada', 'Season'], ['vo', 'banheira', 'Banho da vó', 'Grandma’s bath'], ['gato', 'papelao', 'Gato na caixa', 'Cat in a box'], ['surfista', 'prancha', 'Maré alta', 'High tide'], ['mergulhador', 'boia', 'Mergulho', 'Dive'], ['pescador', 'balaio', 'Pescaria', 'Fishing trip'],
+  ['esqueleto', 'caixao', 'Meia-noite', 'Midnight'], ['bailarina', 'caixinha', 'Caixinha de música', 'Music box'], ['astronauta', 'foguete', 'Lançamento', 'Lift-off'], ['robo', 'aspirador', 'Faxina', 'Cleaning day'], ['et', 'disco', 'Visita', 'Visitor'], ['dino', 'ovo', 'Ninho', 'Nest'], ['vaqueiro', 'chapeu', 'Vaquejada', 'Rodeo'], ['dragao', 'caldeirao', 'Fogo baixo', 'Low heat'],
+  ['relojoeiro', 'relogio', 'Hora certa', 'Right on time'], ['rezadeira', 'lanterna', 'Luz da noite', 'Night light'], ['equilibrista', 'tapete', 'Circo', 'Circus'], ['sanfoneiro', 'zabumba', 'Forró', 'Forró'], ['zabumbeira', 'zabumba', 'Forró', 'Forró'], ['trianguleiro', 'zabumba', 'Forró', 'Forró'],
+  ['sucateira', 'pneu_trator', 'Ferro-velho', 'Scrapyard'],
+  ['medusa', 'escudo', 'Medusa', 'Medusa'], ['minotauro', 'labirinto', 'Labirinto', 'Labyrinth'], ['icaro', 'ninho_cera', 'Perto do sol', 'Near the sun'], ['netuno', 'concha', 'Sete mares', 'Seven seas'], ['atena', 'coluna', 'Partenon', 'Parthenon'], ['zeusinho', 'nuvem', 'Olimpo', 'Olympus'],
+].map(([p, e, pt, en]) => ({ p, e, pt, en }));

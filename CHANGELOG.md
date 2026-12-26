@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0 (2026-12-26)
+
+Fifteen stages. New ones: Greek Mythology, The World After Us and The End of the World. More flying, each on a different mount: macaw, ray, dragonfly and comet.
+
+A new look: bloom, colour grading, deeper light and shadow, a kerb that shows where the track ends, an amber outline on everything that can hit you, and scenery kept further away and paler. Sharper than 0.6 and lighter to draw.
+
+The stages now form a staircase, and the last one is close to impossible. Missing a jump costs one life. In the last five stages a heart appears, rarely. Ramps, three rings in a row, a daily gift and a stage of the day with double coins.
+
+28 characters, most with a matching sled. Wearing the pair gives extra coins. Some have powers. The lantern basin lights up the dark stretches.
+
+Modes: Endless, Faster and Faster, Only Flying. Outrun the Wave and Build Your Track are gone.
+
+Recorded sound is supported (`src/gravados.js`, files in `docs/sons/`); without the files the synthesised sound plays as before.
+
 ## 0.6.0 (2026-12-26)
 
 Twelve stages and 63 places. New stages: Amusement Park, Garden, Bedroom and São João in the backlands. Places are more than twice as long, the speed climbs further, and only the first stage is plain: every other one has its own problem (falling things that aim at you, a sideways current, a wet floor, heartbeats, obstacles that move on the beat, power cuts, bugs that chase you, a way that shuts). The bird no longer drops you back on the road: you ride it through the clouds.

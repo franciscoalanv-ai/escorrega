@@ -39,3 +39,5 @@ export function criarTexturas(aniso) {
   DESENHO.forEach((f, k) => { g.clearRect(0, 0, T, T); f(g, r); const p = g.getImageData(0, 0, T, T).data, o = (R.length + k) * T * T * 4; for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) { const i = ((T - 1 - y) * T + x) * 4, j = o + (y * T + x) * 4, a = p[i + 3]; d[j] = a ? p[i] * .72 : 92; d[j + 1] = d[j + 2] = 128; d[j + 3] = a; } });
   const t = new THREE.DataArrayTexture(d, T, T, n); t.format = THREE.RGBAFormat; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; return t;
 }
+
+export function criarRuido() { const n = 256, d = new Uint8Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) d[y * n + x] = h2(x, y, 907) * 255; const t = new THREE.DataTexture(d, n, n, THREE.RedFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; return t; }

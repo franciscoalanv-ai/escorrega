@@ -45,7 +45,7 @@ const barraca = (c, saia) => [...lados(s => [H('#7a5236', [s * 3.6, 0, 1.4], [s 
 
 export const FASES_E = [
   { id: 'quarto', pt: 'Quarto de criança', en: 'A child’s bedroom', fpt: 'Do tamanho de um brinquedo, a cama é uma serra.', fen: 'At toy size, the bed is a mountain range.', mundos: ['mesa_desenho', 'chao_quarto', 'debaixo_cama', 'cabana_lencol', 'cama_noite'], pass: ['vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.2, muro: .26, vem: .8, anda: .8 }, ept: 'A criança dormiu no meio da história. A bacia seguiu sozinha, por uma estrada de terra.', een: 'The child fell asleep mid-story. The basin went on alone, down a dirt road.' },
-  { id: 'sertao', pt: 'Noite de São João', en: 'Saint John’s Eve', fpt: 'Hoje tem fogueira acesa em toda porta.', fen: 'Tonight there is a bonfire at every door.', mundos: ['estrada_sertao', 'feira_cidade', 'casa_farinha', 'arraial', 'ceu_baloes'], pass: ['vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.22, muro: .24, vem: .9, anda: .8 }, ept: 'Lá em cima o balão virou. O chão foi parar no teto.', een: 'Way up there the balloon tipped over. The ground ended up on the ceiling.' },
+  { id: 'sertao', pt: 'Noite de São João', en: 'Saint John’s Eve', fpt: 'Hoje tem fogueira acesa em toda porta.', fen: 'Tonight there is a bonfire at every door.', mundos: ['estrada_sertao', 'feira_cidade', 'casa_farinha', 'arraial', 'ceu_baloes'], pass: ['vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.22, muro: .24, vem: .9, anda: .8 }, ept: 'Um balão subiu tanto que a noite acabou. A bacia caiu num porto onde ainda se rezava para o mar.', een: 'One balloon rose so high that the night ran out. The basin landed in a harbour where people still prayed to the sea.' },
 ];
 export const mundosE = W => ({
   // ---- Quarto

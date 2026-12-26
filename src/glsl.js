@@ -3,8 +3,9 @@ precision highp float;
 uniform float uS, uT, uK, uTempo; uniform vec4 uFase; uniform float uCalmo;
 float h11(float p){ p=fract(p*.1031); p*=p+33.33; p*=p+p; return fract(p); }
 float h21(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
-float ruido(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
-  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
+uniform highp sampler2D uRui; // sorteios já prontos numa textura: uma leitura no lugar de quatro contas
+float ruido(vec2 p){ vec2 i=floor(p),f=p-i; f=f*f*(3.-2.*f); return textureLod(uRui,(i+f+.5)/256.,0.).r; }
+float sorte(vec2 i){ return texelFetch(uRui,ivec2(mod(i,256.)),0).r; }
 `;
 // A mesma conta existe em JS (jogo.js), para a pessoa e a câmera.
 export const DOBRA = /* glsl */`
