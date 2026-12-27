@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.0
+
+- First visit asks how you want to play: sign in with Google or play anonymously, then pick a nickname.
+- Nicknames are unique. Case, accents, spaces and punctuation do not make a different name (`servidor/apelidos.sql`).
+- Google sign-in returns straight to the game, so Google shows the game's address instead of the database's.
+- 63 new profile pictures: close-up portraits with their own backgrounds.
+- Loading screen that leaves when the first scene is really ready.
+
 ## 0.15.0 (2026-12-27)
 
 Multiplayer for five: everyone on the same track, three lives each, the last one standing wins. Boxes give a banana, a coconut, ink, ice, a boost or an anvil, better ones for whoever is behind. Powers from the shop do not count here, so everyone starts equal. Rooms with a code for friends, and seats nobody takes can be filled with robots, always labelled as robots.

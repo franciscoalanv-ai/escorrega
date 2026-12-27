@@ -1,6 +1,6 @@
 // Conta: entrar com o Google pelo Supabase, só com fetch, e guardar o progresso na tabela `progresso` (servidor/conta.sql).
 // O aparelho manda sempre: sem rede ou sem conta o jogo segue igual, e o que está na nuvem se junta ao que está aqui, sem apagar nada.
-import { SERVIDOR } from './ranking.js';
+import { SERVIDOR, meu } from './ranking.js';
 const ESPERA = 20000, obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, lst = v => Array.isArray(v) ? v : [], une = (a, b) => [...new Set([...lst(a), ...lst(b)])];
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), abre = c => JSON.parse(decodeURIComponent(escape(atob(c)))), fecha = o => btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 // o banco devolve as chaves em outra ordem: para comparar, põe todas em ordem
@@ -14,7 +14,7 @@ export function criarConta(x) {
   const { guarda } = x, U = SERVIDOR.url.replace(/\/+$/, ''), agora = () => Date.now(), sessao = () => { const s = guarda.le('sessao', null); return s?.rt && s?.uid ? s : null; }, larga = () => { try { localStorage.removeItem('escorrega.sessao'); } catch {} };
   let estado = '', nuvem = null, versao = 0, lida = false, lidaEm = 0, rodando = false, denovo = false, suja = false, ult = 0, tm = 0, renova = null, juntando = false, google = null, porEmail = false;
   const poe = e => { if (estado !== e) { estado = e; x.ao(e); } };
-  const pagina = () => location.protocol.startsWith('http') ? location.origin + location.pathname : '';
+  const pagina = () => location.protocol.startsWith('http') ? location.origin + location.pathname.replace(/index\.html$/, '') : '';
   async function pede(cam, { metodo = 'GET', corpo, cab = {}, at = '', keepalive = false } = {}) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 10000); let r, j = null;
     try { r = await fetch(U + cam, { method: metodo, signal: c.signal, keepalive, cache: 'no-store', headers: { apikey: SERVIDOR.chave, ...(corpo ? { 'Content-Type': 'application/json' } : {}), ...(at ? { Authorization: 'Bearer ' + at } : {}), ...cab }, body: corpo ? JSON.stringify(corpo) : undefined }); const tx = await r.text(); try { j = tx ? JSON.parse(tx) : null; } catch {} } catch { throw new Error('rede'); } finally { clearTimeout(t); }
@@ -49,7 +49,12 @@ export function criarConta(x) {
   const sai = () => { if (suja && lida && sessao()) sinc(true); };
   const prova = async mail => { const v = b64(crypto.getRandomValues(new Uint8Array(48))); guarda.poe('pkce', { v, em: agora(), mail }); return { code_challenge: b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))), code_challenge_method: 's256' }; };
   // volta do Google: ?code=... quando deu certo, ?error=... quando não
+  // o login volta direto para o jogo, com um bilhete assinado pelo Google: assim a tela do Google mostra o endereço do jogo, e não o do banco
+  const direto = () => !!SERVIDOR.google && /(^|\.)github\.io$/.test(location.hostname), hex = u => [...u].map(n => n.toString(16).padStart(2, '0')).join('');
   async function volta() {
+    const g = new URLSearchParams(location.hash.slice(1)), bil = g.get('id_token'), pg = guarda.le('pkce', null);
+    if (bil) { history.replaceState(null, '', location.pathname + location.search); try { localStorage.removeItem('escorrega.pkce'); } catch {} if (!pg?.nonce || pg.st !== g.get('state') || agora() - pg.em > 9e5) { poe('navegador'); return true; } poe('entrando');
+      try { guardaS(await pede('/auth/v1/token?grant_type=id_token', { metodo: 'POST', corpo: { provider: 'google', id_token: bil, nonce: pg.nonce } })); lida = false; await sinc(); } catch (e) { poe('falhou'); } return true; }
     const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), cod = q.get('code'), er = q.get('error') || h.get('error'), p = guarda.le('pkce', null); if (!cod && !er) return false; if (!p && er) return false;
     for (const k of ['code', 'error', 'error_code', 'error_description', 'state']) q.delete(k); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); try { localStorage.removeItem('escorrega.pkce'); } catch {}
     if (er) { poe(er === 'access_denied' ? 'negou' : 'falhou'); return true; } if (!p?.v || agora() - p.em > (p.mail ? 864e5 : 9e5)) { poe('navegador'); return true; } poe('entrando');
@@ -61,12 +66,17 @@ export function criarConta(x) {
     mudou() { if (juntando) return; suja = true; marca(); },
     // devolve true quando a página acabou de voltar do Google
     inicia() {
-      if (!this.ligado) return false; const v = new URLSearchParams(location.search), voltou = v.has('code') || !!guarda.le('pkce', null) && (v.has('error') || /[#&]error=/.test(location.hash)); if (voltou) volta(); else if (sessao()) sinc();
+      if (!this.ligado) return false; const v = new URLSearchParams(location.search), voltou = v.has('code') || /[#&]id_token=/.test(location.hash) || !!guarda.le('pkce', null) && (v.has('error') || /[#&]error=/.test(location.hash)); if (voltou) volta(); else if (sessao()) sinc();
       addEventListener('visibilitychange', () => { if (document.hidden) sai(); else if (sessao() && agora() - lidaEm > 6e5) { lida = false; sinc(); } }); addEventListener('pagehide', sai); addEventListener('online', () => { if (sessao() && estado === 'semrede') sinc(); }); return voltou;
     },
     // o Google está ligado no servidor? null: ainda não se sabe. Só pergunta quando o perfil abre, e quem já entrou não precisa
     get google() { return google; }, async confere() { if (google || !this.ligado || sessao()) return; try { const s = await pede('/auth/v1/settings'); google = s?.external?.google === true; porEmail = s?.external?.email === true && s.disable_signup !== true && (s.mailer_autoconfirm === true || SERVIDOR.email === true); } catch { google = null; } x.ao(estado); },
-    async entra() { const v = b64(crypto.getRandomValues(new Uint8Array(48))), d = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))); guarda.poe('pkce', { v, em: agora() }); poe('entrando'); location.href = `${U}/auth/v1/authorize?${new URLSearchParams({ provider: 'google', redirect_to: pagina(), code_challenge: d, code_challenge_method: 's256' })}`; },
+    async entra() { if (direto()) { const n = b64(crypto.getRandomValues(new Uint8Array(32))), st = b64(crypto.getRandomValues(new Uint8Array(16))), h = hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(n)))); guarda.poe('pkce', { nonce: n, st, em: agora() }); poe('entrando'); location.href = 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: SERVIDOR.google, redirect_uri: pagina(), response_type: 'id_token', scope: 'openid email profile', nonce: h, state: st, prompt: 'select_account' }); return; } const v = b64(crypto.getRandomValues(new Uint8Array(48))), d = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))); guarda.poe('pkce', { v, em: agora() }); poe('entrando'); location.href = `${U}/auth/v1/authorize?${new URLSearchParams({ provider: 'google', redirect_to: pagina(), code_challenge: d, code_challenge_method: 's256' })}`; },
+    // apelido: cada nome é de uma pessoa só (servidor/apelidos.sql). Responde 'ok', 'ocupado', 'ruim' ou 'rede'. Sem rede o nome vale aqui e é conferido depois
+    async livre(n) { try { const o = { metodo: 'POST', corpo: { p_quem: meu(), p_apelido: n, p_guarda: false } }; return await (sessao() ? com : pede)('/rest/v1/rpc/apelido_pegar', o); } catch { return 'rede'; } },
+    async nome(n) { let r; try { const o = { metodo: 'POST', corpo: { p_quem: meu(), p_apelido: n, p_guarda: true } }; r = await (sessao() ? com : pede)('/rest/v1/rpc/apelido_pegar', o); } catch { r = 'rede'; } if (r === 'ok' || r === 'rede') { if (guarda.le('apelido', '') !== n) { guarda.poe('apelido', n); guarda.poe('apelidoEm', agora()); this.mudou(); } } if (r === 'ok') { guarda.poe('nomeMeu', n + '|' + (sessao()?.uid || '')); guarda.poe('nomeEm', agora()); } return r; },
+    // o nome que está aqui já é meu no servidor? Falso: precisa pedir (entrou na conta, ficou sem rede, ou faz mais de uma semana)
+    get nomeCerto() { const n = guarda.le('apelido', ''); return !n || guarda.le('nomeMeu', '') === n + '|' + (sessao()?.uid || '') && agora() - guarda.le('nomeEm', 0) < 6048e5; },
     // e-mail e senha. Quando o servidor pede confirmação, a pessoa volta pelo link do e-mail, no mesmo navegador
     get porEmail() { return porEmail; }, get trocaSenha() { return !!sessao() && !!guarda.le('trocaSenha', 0); },
     async cria(email, senha) { const j = await pede('/auth/v1/signup?redirect_to=' + encodeURIComponent(pagina()), { metodo: 'POST', corpo: { email, password: senha, ...await prova('conta') } }); if (!j?.access_token) return 'confira'; guardaS(j); lida = false; sinc(); return 'ok'; },

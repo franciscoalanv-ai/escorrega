@@ -8,6 +8,7 @@ O projeto é `zwcxrxvnwmzvcxmjuznk`. O endereço e a chave pública já estão e
 No [Supabase](https://supabase.com/dashboard), abra o projeto e vá em **SQL Editor**. Cole e rode, um de cada vez:
 1. `servidor/ranking.sql`, o ranking mundial
 2. `servidor/conta.sql`, o progresso de cada pessoa
+3. `servidor/apelidos.sql`, um dono para cada apelido (depois dos dois de cima)
 
 O endereço preenchido em `src/ranking.js` também liga o ranking. Rode os dois antes de publicar, senão o ranking aparece e dá erro.
 
