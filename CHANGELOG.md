@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.1
+
+- Stronger shadow under the basin, calmer light in the supermarket, brighter rides in the park.
+- Season title readable over the gates, season banner clear of the logo, portraits framed alike.
+
 ## 0.20.0
 
 - New logo, new typeface, new icon and new link picture. The basin is now white enamel with a blue rim, the same one as in the logo.
