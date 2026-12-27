@@ -50,7 +50,7 @@ export function criarConta(x) {
   const prova = async mail => { const v = b64(crypto.getRandomValues(new Uint8Array(48))); guarda.poe('pkce', { v, em: agora(), mail }); return { code_challenge: b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))), code_challenge_method: 's256' }; };
   // volta do Google: ?code=... quando deu certo, ?error=... quando não
   // o login volta direto para o jogo, com um bilhete assinado pelo Google: assim a tela do Google mostra o endereço do jogo, e não o do banco
-  const direto = () => !!SERVIDOR.google && /(^|\.)github\.io$/.test(location.hostname), hex = u => [...u].map(n => n.toString(16).padStart(2, '0')).join('');
+  const direto = () => !!SERVIDOR.google && /(^|\.)github\.io$|^(www\.)?escorrega\.app$/.test(location.hostname), hex = u => [...u].map(n => n.toString(16).padStart(2, '0')).join('');
   async function volta() {
     const g = new URLSearchParams(location.hash.slice(1)), bil = g.get('id_token'), pg = guarda.le('pkce', null);
     if (bil) { history.replaceState(null, '', location.pathname + location.search); try { localStorage.removeItem('escorrega.pkce'); } catch {} if (!pg?.nonce || pg.st !== g.get('state') || agora() - pg.em > 9e5) { poe('navegador'); return true; } poe('entrando');

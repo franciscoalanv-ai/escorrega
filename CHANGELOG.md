@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0
+
+- The game has its own address: escorrega.app. The old link redirects.
+- Stage 2 is now a neighborhood church: square, chapel garden, vestry, candlelit mass, blue chapel and bell tower. Same choir soundtrack.
+- The bell is real now. It hangs on the screen, warns before each toll, and at every toll the way through jumps to the other side. Rows already on top of you stay put.
+
 ## 0.18.1
 
 - If your nickname belongs to your account but this device is signed out, the game now offers to sign in instead of only asking for another name.

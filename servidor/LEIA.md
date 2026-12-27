@@ -14,10 +14,10 @@ O endereço preenchido em `src/ranking.js` também liga o ranking. Rode os dois 
 
 ## 2. Dizer para onde voltar depois do login
 Em **Authentication**, **URL Configuration**:
-- **Site URL:** `https://franciscoalanv-ai.github.io/escorrega/`
+- **Site URL:** `https://escorrega.app/`
 - **Redirect URLs**, adicionar os dois:
-  - `https://franciscoalanv-ai.github.io/escorrega/`
-  - `https://franciscoalanv-ai.github.io/escorrega/previa/`
+  - `https://escorrega.app/`
+  - `https://escorrega.app/previa/`
 
 A barra no final conta.
 

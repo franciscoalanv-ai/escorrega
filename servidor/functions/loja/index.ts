@@ -7,7 +7,7 @@ const ITENS: Record<string, [string, string, number]> = {
   dimas300: ['Escorrega: 300 diamantes', 'Diamantes do jogo', 1990], dimas1000: ['Escorrega: 1.000 diamantes', 'Diamantes do jogo', 5490],
   passe: ['Escorrega: Passe Lendário', 'Conjunto da Lourdinha, conjunto da Sucateira e 5.000 moedas', 1990], passe_heroi: ['Escorrega: Passe Herói', 'Um conjunto de herói à escolha, 10.000 moedas e 150 diamantes', 3990],
 };
-const JOGO = 'https://franciscoalanv-ai.github.io/escorrega/', K = Deno.env.get('STRIPE_SECRET_KEY') ?? '';
+const JOGO = 'https://escorrega.app/', K = Deno.env.get('STRIPE_SECRET_KEY') ?? '';
 const cab = { 'Access-Control-Allow-Origin': new URL(JOGO).origin, 'Access-Control-Allow-Headers': 'content-type, apikey', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const diz = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: cab });
 const stripe = async (cam: string, corpo?: Record<string, string>) => { const r = await fetch('https://api.stripe.com/v1/' + cam, { method: corpo ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + K, ...(corpo ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) }, body: corpo ? new URLSearchParams(corpo) : undefined }); const j = await r.json(); if (!r.ok) { console.error('stripe', r.status, j?.error?.code, String(j?.error?.message ?? '').match(/rak_\w+/g)?.join(' ') ?? ''); throw new Error('stripe'); } return j; };

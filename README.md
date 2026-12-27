@@ -34,7 +34,7 @@ Besides the stages there are two other modes. **Multiplayer**: five on the same 
 
 ![Places from the game](img/worlds.jpg)
 
-**Play:** https://franciscoalanv-ai.github.io/escorrega/
+**Play:** https://escorrega.app/
 
 Arrow keys or A/D to steer, Space to jump. P pauses. On a phone, the basin follows your finger; swipe up, tap, or touch with a second finger to jump. The game speaks Portuguese or English, following the browser. Progress is saved in the browser; a code (and, when enabled, a Google account) carries it to another device.
 
