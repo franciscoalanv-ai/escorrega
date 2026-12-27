@@ -4,7 +4,7 @@ const TIPOS = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/m
 export function criarVideo({ tela, L }) {
   const tipo = typeof MediaRecorder === 'function' && HTMLCanvasElement.prototype.captureStream ? TIPOS.find(t => MediaRecorder.isTypeSupported(t)) : ''; let q = null, c = null, g = null, ped = [], info = null, arq = null, vez = 0, prox = 0;
   const larga = () => { vez++; try { if (g?.state === 'recording') g.stop(); } catch {} g = null; ped = []; info = null; arq = null; };
-  const letra = (tx, x, y, t, cor, al = 'left') => { c.font = `400 ${t}px 'Titan One',sans-serif`; c.textAlign = al; c.lineJoin = 'round'; c.lineWidth = t * .24; c.strokeStyle = '#1a1836'; c.strokeText(tx, x, y); c.fillStyle = cor; c.fillText(tx, x, y); };
+  const letra = (tx, x, y, t, cor, al = 'left') => { c.font = `400 ${t}px 'Paytone One',sans-serif`; c.textAlign = al; c.lineJoin = 'round'; c.lineWidth = t * .24; c.strokeStyle = '#1a1836'; c.strokeText(tx, x, y); c.fillStyle = cor; c.fillText(tx, x, y); };
   return {
     get vale() { return !!g || !!arq; }, get arquivo() { return arq; }, larga,
     comeca(dados) { if (!tipo) return; larga(); try { if (!q) { q = document.createElement('canvas'); q.width = 540; q.height = 960; c = q.getContext('2d', { alpha: false }); } info = dados; prox = 0; const v = vez, st = q.captureStream(30); g = new MediaRecorder(st, { mimeType: tipo, videoBitsPerSecond: 5e6 }); g.ondataavailable = e => { if (v === vez && e.data.size) ped.push(e.data); }; g.start(); } catch { g = null; } },

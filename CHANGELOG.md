@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.20.0
+
+- New logo, new typeface, new icon and new link picture. The basin is now white enamel with a blue rim, the same one as in the logo.
+- Sharper picture: smoother characters and basins, higher resolution on still screens, better upscaling, and no more dirty shadow in the shop.
+- All 63 portraits redrawn at higher resolution.
+- Bell stage: three out of four obstacles now obey the bell, and the ones already in place jump too.
+- Every stage uses its own trick much more often. In wind, current and wet floor stages whole rows slide together and the way through moves with them.
+- Difficulty measured again for 23 stages, with a higher target.
+- The back button on the season opening no longer covers the logo.
+
 ## 0.19.0
 
 - The game has its own address: escorrega.app. The old link redirects.

@@ -79,4 +79,4 @@ Idea and direction by [franciscoalanv-ai](https://github.com/franciscoalanv-ai).
 
 Você desce numa bacia de alumínio por vinte e cinco fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
 
-MIT license. Uses [three.js](https://threejs.org) (MIT) and the fonts Titan One, Signika and Bagel Fat One (SIL OFL, texts in `src/fontes`).
+MIT license. Uses [three.js](https://threejs.org) (MIT) and the fonts Paytone One and Signika (SIL OFL, texts in `src/fontes`).
