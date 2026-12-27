@@ -10,6 +10,8 @@ const setaR = (W, H, D) => N(3, i => { const t = .24 + i * .27, h = H * t ** 1.3
 const rampa = (W, H, D) => [...rampinha(W, H, D), ...setaR(W, H, D), ...lados(s => B(PR, s * (W / 2 + .02), .12, 0, .16, .24, D, 0, LI))];
 export const PROPS_12 = {
   rampa_seta: rampa(5.2, 2.2, 7), poder_rampa: rampa(4.2, 1.5, 4.6), seta_chao: seta(0, 3.0, .06, '!#ffc21e', .5),
+  // faixa azul com setas: aqui se pula. Aparece antes de toda fileira que fecha a pista
+  marca_pulo: [B('!#38d8ff', 0, .03, .9, 12.4, .04, .22, 0, LI), ...[-4.2, 0, 4.2].flatMap(x => [0, 1].flatMap(k => lados(s => B(k ? '!#ffffff' : '!#38d8ff', x + s * .52, .04, -.2 - k * .8, 1.25, .05, .34, [0, s * -.72, 0], LI))))],
   // painel da passagem: luz, com um quadrado dentro do outro. É sempre o mesmo, em todas as fases
   tampa_luz: [B('!#ffe9b0', 0, 6, -.1, 12, 9, .1), B('!#fff4d2', 0, 6, 0, 9.4, 7, .1), B('!#fffaf0', 0, 6, .1, 6.4, 4.8, .1), B('!#ffffff', 0, 6, .2, 3.2, 2.4, .1)],
   plat_corrimao: [['tubo_', 0]].slice(1).concat([C('#ff5a4a', 0, 1.40, -2.4, .30, 17.2, .30, [PI / 2, 0, 0], ME), C('#ffd25a', 0, 1.40, 6.3, .34, .5, .34, [PI / 2, 0, 0], ME), C('#ff5a4a', 0, .72, 8.7, .30, 4.9, .30, [PI / 2 + .29, 0, 0], ME), C('#ffd25a', 0, 1.40, -10.9, .38, .4, .38, [PI / 2, 0, 0], ME), ...N(5, i => [C('#dfe6f0', 0, .7, 5.6 - i * 4, .16, 1.4, .16, 0, ME), C('#8a94a8', 0, .06, 5.6 - i * 4, .7, .12, .7, 0, ME)])]),
