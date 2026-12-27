@@ -8,6 +8,7 @@ import { mundosG } from './fases_g.js';
 import { mundosH } from './fases_h.js';
 import { mundosI } from './fases_i.js';
 import { mundosJ } from './fases_j.js';
+import { mundosK } from './fases_k.js';
 import { mundosV } from './ceus.js';
 export const TAM = 800;
 const W = (pt, en, o) => ({ pt, en, relevo: 0, k: 0, larg: 6.5, g: 24, amb: 'vento', arco: 2, inv: 0, clima: '', ...o });
@@ -58,7 +59,7 @@ export const MUNDOS = {
   caixasom: W('Dentro da caixa de som', 'Inside the speaker', { pele: 48, feat: 5, amb: 'palco', k: .11, larg: 16, ceu: ['#08060e', '#2a1848', '#7ce0e4'], luz: '#d8fbff', po: '#b0f4ff', obst: [['botao_volume'], ['plugue', 'anda'], ['botao_volume'], ['plugue']], deco: [['botao_volume', 1, 7, 12]], voa: ['nota_musical', 'onda_som'], arcoCor: '#7ce0e4' }),
 };
 Object.assign(MUNDOS, mundosD(W), mundosE(W), mundosF(W), mundosG(W), mundosH(W), mundosI(W), mundosJ(W));
-MUNDOS.ceu_baloes.alto = 15; MUNDOS.ceu_baloes.monta = 'arara'; MUNDOS.nuvens.monta = 'arara'; Object.assign(MUNDOS, mundosV(W, MUNDOS));
+MUNDOS.ceu_baloes.alto = 15; MUNDOS.ceu_baloes.monta = 'arara'; MUNDOS.nuvens.monta = 'arara'; Object.assign(MUNDOS, mundosV(W, MUNDOS), mundosK(W, MUNDOS));
 // Avesso: os mesmos lugares, andando pelo teto
 const vira = (id, pt, en, o = {}) => (MUNDOS[id + '_inv'] = { ...MUNDOS[id], pt, en, inv: 1, ...o });
 vira('avenida', 'A avenida, do avesso', 'The avenue, upside down'); vira('floresta', 'A floresta, do avesso', 'The forest, upside down'); vira('supermercado', 'O supermercado, do avesso', 'The supermarket, upside down'); vira('varjota', 'A chuva que sobe', 'The rain that falls up'); vira('caverna', 'No teto da caverna', 'On the cave ceiling'); vira('lua', 'A Lua, do avesso', 'The Moon, upside down');

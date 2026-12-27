@@ -69,7 +69,7 @@ Purchases: the game asks the edge function in `servidor/functions/loja` for a St
 
 ## Status
 
-Version 0.13.1. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.14.0. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 
@@ -77,6 +77,6 @@ Idea and direction by [franciscoalanv-ai](https://github.com/franciscoalanv-ai).
 
 ## Leia em português
 
-Você desce numa bacia de alumínio por vinte e uma fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
+Você desce numa bacia de alumínio por vinte e cinco fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
 
 MIT license. Uses [three.js](https://threejs.org) (MIT) and the fonts Titan One, Signika and Bagel Fat One (SIL OFL, texts in `src/fontes`).

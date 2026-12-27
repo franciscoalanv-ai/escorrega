@@ -21,10 +21,10 @@ export const PERSONAGENS = [
   { id: 'rezadeira', pt: 'Dona Zefa', en: 'Dona Zefa', rar: 'l', dia: 400, vidas: 1, cura: 1, dpt: 'Uma vida a mais, e cada lugar novo cura duas batidas.', den: 'One more life, and each new place heals two crashes.' },
   { id: 'relojoeiro', pt: 'Seu Tempo', en: 'Mr. Time', rar: 'l', dia: 700, lento: .84, dpt: 'O mundo inteiro passa mais devagar.', den: 'The whole world goes by slower.' },
   { id: 'medusa', pt: 'Medusa', en: 'Medusa', rar: 'r', preco: 15000, fino: .10, dpt: 'Os obstáculos ficam de pedra: você passa mais perto sem bater.', den: 'Things turn to stone: you slip by closer without crashing.' },
-  { id: 'minotauro', pt: 'Minotauro', en: 'Minotaur', rar: 'r', preco: 16500, comeca: 'escudo', dpt: 'Começa cada fase com um escudo.', den: 'Starts every stage with a shield.' },
+  { id: 'minotauro', pt: 'Minotauro', en: 'Minotaur', rar: 'r', preco: 16500, comeca: 'turbo', dpt: 'Sai na investida: começa cada fase com um turbo.', den: 'Charges out: starts every stage with a boost.' },
   { id: 'icaro', pt: 'Ícaro', en: 'Icarus', rar: 'r', preco: 20000, plana: .74, dpt: 'Plana um pouco no ar.', den: 'Glides a little.' },
   { id: 'netuno', pt: 'Netuno', en: 'Neptune', rar: 'r', preco: 22000, ima: 3, dpt: 'Puxa as moedas que passam perto.', den: 'Pulls in nearby coins.' },
-  { id: 'atena', pt: 'Atena', en: 'Athena', rar: 'l', dia: 500, fino: .14, comeca: 'escudo', dpt: 'Começa com escudo e passa rente a tudo.', den: 'Starts with a shield and slips by everything.' },
+  { id: 'atena', pt: 'Atena', en: 'Athena', rar: 'l', dia: 500, fino: .16, raspa: 3, dpt: 'Passa rente a tudo, e cada raspão paga o triplo.', den: 'Slips by everything, and close shaves pay triple.' },
   { id: 'zeusinho', pt: 'Zeusinho', en: 'Little Zeus', rar: 'l', dia: 600, comeca: 'turbo', dura: 1.7, dpt: 'Arranca com um raio, e todo poder dura muito mais.', den: 'Starts with a bolt, and every power lasts much longer.' },
   { id: 'sucateira', pt: 'Sucateira', en: 'Scrapper', rar: 'r', preco: 18000, cura: 1, dpt: 'Cada lugar novo conserta duas batidas.', den: 'Each new place mends two crashes.' },
   { id: 'anjinho', pt: 'Anjinho', en: 'Little angel', rar: 'h', dia: 1500, heroi: 1, plana: .62, asa: 1, rasto: 'pena', dpt: 'Voa de asa aberta. Uma vez por fase, as asas seguram a batida que ia te parar.', den: 'Flies with open wings. Once per stage they take the hit that would stop you.' },
@@ -63,9 +63,9 @@ export const ESCORREGADORES = [
   { id: 'coluna', pt: 'Capitel de mármore', en: 'Marble capital', rar: 'i', preco: 9500 },
   { id: 'nuvem', pt: 'Nuvem de raio', en: 'Storm cloud', rar: 'i', preco: 10000 },
   { id: 'pneu_trator', pt: 'Pneu de trator', en: 'Tractor tyre', rar: 'r', preco: 17500, vidas: 1, dpt: 'Aguenta uma batida a mais.', den: 'Survives one more crash.' },
-  { id: 'harpa', pt: 'Harpa', en: 'Harp', rar: 'h', dia: 1500, heroi: 1, ima: 9, comeca: 'escudo', rasto: 'pena', dpt: 'A música puxa as moedas, e ela já sai com escudo.', den: 'Its music pulls in the coins, and it starts with a shield.' },
+  { id: 'harpa', pt: 'Harpa', en: 'Harp', rar: 'h', dia: 1500, heroi: 1, ima: 9, comeca: 'dobro', dura: 1.6, rasto: 'pena', dpt: 'A música puxa as moedas de longe, e ela já sai valendo o dobro.', den: 'Its music pulls in far coins, and it starts with double coins.' },
   { id: 'tacho', pt: 'Tacho', en: 'Copper pot', rar: 'h', dia: 1500, heroi: 1, vidas: 1, comeca: 'turbo', rasto: 'fogo', dpt: 'Sai pegando fogo e aguenta uma batida a mais.', den: 'Starts on fire and survives one more crash.' },
-  { id: 'jangada', pt: 'Jangada da temporada', en: 'Season raft', rar: 'l', passe: 1, ima: 5, comeca: 'escudo', dpt: 'Puxa moeda e já sai com escudo. Vem no Passe Lendário.', den: 'Pulls coins and starts with a shield. Comes with the Legendary Pass.' },
+  { id: 'jangada', pt: 'Jangada da temporada', en: 'Season raft', rar: 'l', passe: 1, ima: 5, comeca: 'dobro', dpt: 'Puxa moeda e já sai valendo o dobro. Vem no Passe Lendário.', den: 'Pulls coins and starts with double coins. Comes with the Legendary Pass.' },
 ];
 // Passe da temporada: as missões já valem moedas para todo mundo. Quem tiver o passe ganha também a segunda coluna (bloqueado até existir pagamento).
 export const PASSE = { missoes: [
@@ -76,7 +76,7 @@ export const PASSE = { missoes: [
   { id: 'fases', de: 'fases', n: 3, da: 500, pt: 'Terminar 3 fases diferentes', en: 'Finish 3 different stages' },
   { id: 'limpa', de: 'limpas', n: 1, da: 500, pt: 'Terminar uma fase sem bater', en: 'Finish a stage without a crash' },
   { id: 'moedas2', de: 'moedas', n: 1000, da: 700, pt: 'Pegar 1.000 moedas', en: 'Take 1,000 coins' },
-  { id: 'todas', de: 'fases', n: 21, da: 6000, pt: 'Terminar todas as fases', en: 'Finish every stage' },
+  { id: 'todas', de: 'fases', n: 24, da: 6000, pt: 'Terminar todas as fases', en: 'Finish every stage' },
 ] };
 // Dois passes por temporada. heroi: a pessoa escolhe qual dos conjuntos quer
 export const PASSES = [
@@ -85,8 +85,8 @@ export const PASSES = [
 ];
 // emblemas: do mais simples ao que só vem no passe ou no baú
 export const RAR = { c: { pt: 'Comum', en: 'Common', cor: '#a9b4c8', n: 0 }, i: { pt: 'Incomum', en: 'Uncommon', cor: '#5fd68a', n: 1 }, r: { pt: 'Raro', en: 'Rare', cor: '#4db4ff', n: 2 }, l: { pt: 'Lendário', en: 'Legendary', cor: '#ffc02e', n: 3 }, h: { pt: 'Herói', en: 'Hero', cor: '#ff4f6d', n: 4 } };
-// Na pista só existe o ímã. Turbo e escudo são de alguns escorregadores.
-export const PODERES = { ima: { pt: 'Ímã', en: 'Magnet', t: 9, cor: '#ff6a6a' }, turbo: { pt: 'Turbo', en: 'Boost', t: 4, cor: '#6ff0ff' }, escudo: { pt: 'Escudo', en: 'Shield', t: 25, cor: '#7dffc8' }, dobro: { pt: 'Moeda em dobro', en: 'Double coins', t: 11, cor: '#d9b8ff' }, calma: { pt: 'Tempo lento', en: 'Slow time', t: 6, cor: '#c8b4ff' }, vida: { pt: 'Mais uma vida', en: 'Extra life', t: 0, cor: '#ff7a8a' } };
+// Na pista só existe o ímã. Turbo e moeda em dobro são de alguns personagens e escorregadores. Escudo não existe mais: era quase uma vida.
+export const PODERES = { ima: { pt: 'Ímã', en: 'Magnet', t: 9, cor: '#ff6a6a' }, turbo: { pt: 'Turbo', en: 'Boost', t: 4, cor: '#6ff0ff' }, dobro: { pt: 'Moeda em dobro', en: 'Double coins', t: 11, cor: '#d9b8ff' }, calma: { pt: 'Tempo lento', en: 'Slow time', t: 6, cor: '#c8b4ff' }, vida: { pt: 'Mais uma vida', en: 'Extra life', t: 0, cor: '#ff7a8a' } };
 // Régua: uma descida rende perto de 450 moedas, e 1.000 moedas valem 10 diamantes. Comum: um dia de jogo. Raro: uma ou duas semanas. Lendário: meses, ou diamante comprado. Herói: diamante comprado, passe ou baú.
 // Pacotes vendidos. so: aparece uma vez na vida, na condição de quando
 export const PACOTES = [

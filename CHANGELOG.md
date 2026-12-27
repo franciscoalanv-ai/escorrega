@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 (2026-12-27)
+
+Three new stages, 25 in all counting the season: Grandma's clock (middle of the game), the hurricane and the inside of a screen (both near the end, each with its own places, objects, ground and ambient sound). No more shields: they were almost an extra life. Close shaves pay coins only, more for each one in a row. Items that used to start with a shield have another power now.
+
+Speed has no ceiling any more: each place is faster than the one before, up to about 400 km/h in the last stage, and the space between obstacles grows with it. The difficulty of every stage was measured with a player that reacts late, like people do, and adjusted so that it rises from the first stage to the last. The first stage is still the gentlest and now shows something new in its first seconds. What you had opened stays open.
+
 ## 0.13.1 (2026-12-27)
 
 The game opens straight on the stages, with the season as an invitation in the corner, a clear way back, and the version on screen. The first visit starts already sliding, with a playable lesson in four steps. Close shaves are now marked on the ground in green, say what they give, and fill a meter with a name: five of them make a shield. The three long ramps are gone, and the small ramp with rings gives speed, not a shield. Collisions follow the shape you see. Each place has its own dust, leaves, bubbles or sparks. Rare items can be tried once a day in a real slide before you get them.

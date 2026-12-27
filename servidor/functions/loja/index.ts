@@ -10,7 +10,7 @@ const ITENS: Record<string, [string, string, number]> = {
 const JOGO = 'https://franciscoalanv-ai.github.io/escorrega/', K = Deno.env.get('STRIPE_SECRET_KEY') ?? '';
 const cab = { 'Access-Control-Allow-Origin': new URL(JOGO).origin, 'Access-Control-Allow-Headers': 'content-type, apikey', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const diz = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: cab });
-const stripe = async (cam: string, corpo?: Record<string, string>) => { const r = await fetch('https://api.stripe.com/v1/' + cam, { method: corpo ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + K, ...(corpo ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) }, body: corpo ? new URLSearchParams(corpo) : undefined }); const j = await r.json(); if (!r.ok) { console.error('stripe', r.status, j?.error?.type, j?.error?.code); throw new Error('stripe'); } return j; };
+const stripe = async (cam: string, corpo?: Record<string, string>) => { const r = await fetch('https://api.stripe.com/v1/' + cam, { method: corpo ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + K, ...(corpo ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}) }, body: corpo ? new URLSearchParams(corpo) : undefined }); const j = await r.json(); if (!r.ok) { console.error('stripe', r.status, j?.error?.code, String(j?.error?.message ?? '').match(/rak_\w+/g)?.join(' ') ?? ''); throw new Error('stripe'); } return j; };
 Deno.serve(async r => {
   if (r.method === 'OPTIONS') return new Response(null, { headers: cab });
   if (r.method === 'GET') return diz({ ligada: /^(sk|rk)_live_/.test(K) });
