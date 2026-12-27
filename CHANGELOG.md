@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.18.0
+
+- Three lives are three lives. The free comeback with two is gone: once they run out, you pay to return with one.
+- The little angel hero now comes back once per run with three lives.
+- Rings on the ground give coins and a short boost. The shield only comes from rings in the sky.
+- The dark lasts longer in the late stages, from 6 to 8.5 seconds instead of 3.
+- The Gregorian chant monastery is now stage 2, with new story links and saved progress kept.
+- Every stage was measured again for difficulty after these changes.
+- Only one song can play at a time. Loose tracks are silenced, and a stopped one comes back.
+- Multiplayer: bigger item feedback, stars over stunned rivals, fewer lines in the feed.
+
 ## 0.17.0
 
 - Multiplayer has a new rule: at every cut, last place is out. Four cuts, about 85 seconds, one winner. Hits slow you down instead of taking lives.

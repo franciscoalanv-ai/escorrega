@@ -5,13 +5,13 @@ const { min, max, abs } = Math;
 const TX = {
   pt: {
     lados: [t => t ? 'Arraste para os lados' : 'Setas para os lados', '', 'lados'], moeda: ['Pegue as moedas', 'Elas compram personagens e bacias'], raspao: ['Passe colado', 'Raspar na faixa verde paga moeda'],
-    pular: [t => t ? 'Deslize para cima' : 'Aperte espaço', 'Faixa azul: só dá para passar pulando', 'pular'], rampa: ['Suba na rampa', 'Os arcos dão velocidade e escudo'], corrimao: ['Suba no corrimão', 'Ele desliza sozinho, cheio de moeda'], cai: ['Fuja da sombra', 'Vai cair alguma coisa bem ali'],
+    pular: [t => t ? 'Deslize para cima' : 'Aperte espaço', 'Faixa azul: só dá para passar pulando', 'pular'], rampa: ['Suba na rampa', 'Os arcos dão moeda e embalo'], corrimao: ['Suba no corrimão', 'Ele desliza sozinho, cheio de moeda'], cai: ['Fuja da sombra', 'Vai cair alguma coisa bem ali'],
     portal: ['Passe pelo arco', 'Do outro lado, o mundo é outro'], vida: ['Cada batida tira uma vida', 'São três. Lugar novo devolve uma'], ima: ['Ímã', 'As moedas vêm até você'], pena: ['Pena da temporada', 'Junte para ganhar prêmios'], brasa: ['Brasa da temporada', 'Junte para ganhar prêmios'],
     diamante: ['Diamante', 'Voa alto: pule para pegar'], carta: ['Carta da vó', 'Dá para ler depois, no Perfil'],
   },
   en: {
     lados: [t => t ? 'Drag side to side' : 'Arrows to steer', '', 'lados'], moeda: ['Take the coins', 'They buy characters and sleds'], raspao: ['Pass close', 'Brushing the green strip pays coins'],
-    pular: [t => t ? 'Swipe up' : 'Press space', 'Blue strip: jumping is the only way', 'pular'], rampa: ['Take the ramp', 'The rings give speed and shield'], corrimao: ['Get on the rail', 'It slides by itself, full of coins'], cai: ['Leave the shadow', 'Something is about to land there'],
+    pular: [t => t ? 'Swipe up' : 'Press space', 'Blue strip: jumping is the only way', 'pular'], rampa: ['Take the ramp', 'The rings give coins and a boost'], corrimao: ['Get on the rail', 'It slides by itself, full of coins'], cai: ['Leave the shadow', 'Something is about to land there'],
     portal: ['Go through the arch', 'It is another world on the other side'], vida: ['Each crash costs a life', 'You have three. A new place gives one back'], ima: ['Magnet', 'Coins come to you'], pena: ['Season feather', 'Collect them to win prizes'], brasa: ['Season ember', 'Collect them to win prizes'],
     diamante: ['Diamond', 'It flies high: jump to take it'], carta: ['Grandma’s letter', 'Read it later, in your Profile'],
   },
