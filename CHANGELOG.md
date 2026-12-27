@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.20.2
+
+- The shop podium stands straight and the spotlight follows the character.
+- All 63 thumbnails redrawn, image links carry the version so old pictures never linger.
+
 ## 0.20.1
 
 - Stronger shadow under the basin, calmer light in the supermarket, brighter rides in the park.

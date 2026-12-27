@@ -58,7 +58,7 @@ const el = (o, c, ...f) => { const e = document.createElement(o); if (c) e.class
 export function criarCatalogo(x) {
   const { B, J, L, T, idx, eu, cam, guarda } = x, t = TC[L], $ = s => document.querySelector(s), fmt = n => n.toLocaleString(L === 'pt' ? 'pt-BR' : 'en'); poeCss(CSS);
   const LI = { pers: PERSONAGENS, esc: ESCORREGADORES }, acha = id => PERSONAGENS.find(o => o.id === id) || ESCORREGADORES.find(o => o.id === id), eCat = () => J.aba === 'pers' || J.aba === 'esc', tem = id => B.tem.has(id), TRIO = ['sanfoneiro', 'zabumbeira', 'trianguleiro'];
-  const retr = id => { const i = mini(id); i.src = `${x.raizF}retratos/${id}.webp`; i.className = 'rt'; i.loading = 'lazy'; return i; }, mini = id => Object.assign(document.createElement('img'), { src: `${x.raizF}mini/${id}.webp`, alt: '', width: 160, height: 160, decoding: 'async', draggable: false }), curto = o => t.curto[o.id] || o[L], pode = o => x.PODER.some(k => o[k]);
+  const retr = id => { const i = mini(id); i.src = `${x.raizF}retratos/${id}.webp?${VERSAO}`; i.className = 'rt'; i.loading = 'lazy'; return i; }, mini = id => Object.assign(document.createElement('img'), { src: `${x.raizF}mini/${id}.webp?${VERSAO}`, alt: '', width: 160, height: 160, decoding: 'async', draggable: false }), curto = o => t.curto[o.id] || o[L], pode = o => x.PODER.some(k => o[k]);
   // a ordem da tela é a dos grupos, e as setas andam por ela
   const custo = o => (o.dia || 0) * 1e3 + (o.preco || 0), grupos = a => ['h', 'l', 'r', 'i', 'c'].map(k => ({ k, n: RAR[k][L], l: LI[a].filter(o => o.rar === k).sort((p, q) => custo(q) - custo(p)) })), G = { pers: grupos('pers'), esc: grupos('esc') }, ordem = a => G[a].flatMap(g => g.l);
   // ---- peças fixas
@@ -90,7 +90,7 @@ export function criarCatalogo(x) {
     f.replaceChildren(el('div', '', ti, ...(o ? [tx('p', t.faltaItem(o.dia - B.dia, o[L]), 'fl')] : []), tx('p', t.comoD), el('ul', '', ...t.como.map((c, i) => { const b = el('b'); b.innerHTML = GEMA; b.append(v[i][0]); return el('li', '', b, c, tx('span', v[i][1])); })), ok)); document.body.append(f); D.mostra(); ok.focus({ preventScroll: true }); }
   // com um diálogo daqui aberto, o teclado é dele
   addEventListener('keydown', e => { const f = $('#comodia') || ($('#perfil')?.hidden === false ? $('#perfil') : null); if (!f) return; e.stopImmediatePropagation(); if (e.code === 'Escape') { e.preventDefault(); (f.querySelector('.sai') || f.querySelector('.go')).click(); return; } if (e.code === 'Tab') { const l = [...f.querySelectorAll('button,input,textarea,a')].filter(b => !b.disabled && b.offsetParent), i = l.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === l.length - 1) { e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0]?.focus(); } } }, true);
-  function saldo() { const s = $('#saldo'), c = s.querySelector('.cara'); const fo = x.foto(); if (c.dataset.id !== fo) { c.dataset.id = fo; { const im = mini(fo); im.src = `${x.raizF}retratos/${fo}.webp`; c.replaceChildren(im); } } s.setAttribute('aria-label', t.saldo(fmt(B.moedas), fmt(B.dia))); }
+  function saldo() { const s = $('#saldo'), c = s.querySelector('.cara'); const fo = x.foto(); if (c.dataset.id !== fo) { c.dataset.id = fo; { const im = mini(fo); im.src = `${x.raizF}retratos/${fo}.webp?${VERSAO}`; c.replaceChildren(im); } } s.setAttribute('aria-label', t.saldo(fmt(B.moedas), fmt(B.dia))); }
   const dica = () => { const d = $('#desc'); if (guarda.le('girou', 0)) delete d.dataset.gire; else d.dataset.gire = t.gire; };
   let des = 0, faixa = null; const alvo = new Vector3();
   function mede() { const q = $('#painel').getBoundingClientRect(), deit = innerWidth > innerHeight * 1.1, a = deit ? 14 : $('#topo').getBoundingClientRect().bottom + 4, b = $('#oq').getBoundingClientRect().top + 16; faixa = { cx: deit ? (innerWidth < 900 ? q.left * .62 : q.left / 2) : innerWidth / 2, cy: (a + b) / 2, h: Math.max(60, b - a) }; }
@@ -111,8 +111,10 @@ export function criarCatalogo(x) {
     acao() { if (!eCat() || !conj) return false; const c = conj.c, f = falta(c); if (f.length) { irPar(f[0]); return true; } B.pers = c.p; B.esc = c.e; x.salva(); x.som().compra(); J.pop = 1.4; x.pinta(); return true; },
     // o boneco fica inteiro na faixa livre entre o alto da tela e o nome
     camera(ret, dt) {
+      cam.userData.sx = cam.userData.sy = 0;
       const p = eCat() ? 1 : 0; des += (p - des) * (1 - Math.exp(-dt * 6)); if (des < .002 || !p && !faixa) return; if (p && !faixa) mede(); const { cx, cy, h } = faixa, t2 = 2 * Math.tan(cam.fov * Math.PI / 360), D = Math.max(6.4, 2.75 * innerHeight / (t2 * h)), u = t2 * D / innerHeight;
-      cam.updateMatrixWorld(); alvo.set(0, 1.2, 0); cam.worldToLocal(alvo); alvo.x -= (cx - innerWidth / 2) * u; alvo.y += (cy - innerHeight / 2) * u; alvo.z += D; cam.translateX(alvo.x * des); cam.translateY(alvo.y * des); cam.translateZ(alvo.z * des); cam.updateMatrixWorld();
+      cam.updateMatrixWorld(); alvo.set(0, 1.2, 0); cam.worldToLocal(alvo); alvo.z += D; cam.userData.sx = (.5 - cx / innerWidth) * des; cam.userData.sy = (.5 - cy / innerHeight) * des; // a lente desloca, a câmera olha de frente: nada entorta
+      cam.translateX(alvo.x * des); cam.translateY(alvo.y * des); cam.translateZ(alvo.z * des); cam.updateMatrixWorld();
     },
   };
 }
