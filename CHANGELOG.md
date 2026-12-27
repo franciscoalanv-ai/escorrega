@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.17.0
+
+- Multiplayer has a new rule: at every cut, last place is out. Four cuts, about 85 seconds, one winner. Hits slow you down instead of taking lives.
+- Seven arenas with two clean places each, compiled while you wait in the lobby, so nothing is built in the middle of a match.
+- Five items, one color each: boost, shield, coconut, banana and anvil. Ink and ice are gone.
+- Big position number, cut timer, last-place alarm, who-hit-who feed, and a colored ring under every rival.
+- The last seconds around each cut can be saved as a vertical video, ready to post.
+- Notices only in the tutorial. Every other stage has one message at the start, with six clear seconds to read it.
+- The shop is now a studio: podium, rarity-colored background, bigger characters and portrait cards.
+
 ## 0.16.0
 
 - First visit asks how you want to play: sign in with Google or play anonymously, then pick a nickname.
