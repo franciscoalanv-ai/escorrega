@@ -22,7 +22,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ve);outline-off
 h2,h3,p{margin:0}h2,h3{font-weight:400}
 
 /* letreiro: letra de título com contorno e espessura. --o é a grossura */
-#nome,#ras,#conta,.din,#hp span,#ondah span,#fim h2,#pausa h2,#rank h2{--p:calc(var(--o)*.71);--a:calc(var(--o)*.38);--b:calc(var(--o)*.92);
+#licao b,#nome,#ras,#conta,.din,#hp span,#ondah span,#fim h2,#pausa h2,#rank h2{--p:calc(var(--o)*.71);--a:calc(var(--o)*.38);--b:calc(var(--o)*.92);
  text-shadow:var(--o) 0 var(--az),calc(var(--o)*-1) 0 var(--az),0 var(--o) var(--az),0 calc(var(--o)*-1) var(--az),var(--p) var(--p) var(--az),calc(var(--p)*-1) var(--p) var(--az),var(--p) calc(var(--p)*-1) var(--az),calc(var(--p)*-1) calc(var(--p)*-1) var(--az),var(--a) var(--b) var(--az),calc(var(--a)*-1) var(--b) var(--az),var(--a) calc(var(--b)*-1) var(--az),calc(var(--a)*-1) calc(var(--b)*-1) var(--az),var(--b) var(--a) var(--az),calc(var(--b)*-1) var(--a) var(--az),var(--b) calc(var(--a)*-1) var(--az),calc(var(--b)*-1) calc(var(--a)*-1) var(--az),0 calc(var(--o)*1.5) var(--az),0 calc(var(--o)*2.1) var(--az)}
 #nome,#ras,#conta,#oq,.go,.se,#fim h2,#pausa h2,#rank h2,#mis:not(.lj) h3{font-family:var(--tit);font-weight:400}
 
@@ -60,6 +60,7 @@ body.inv #nome{top:auto;bottom:29%}
 #hp span,#ondah span{--o:2px;letter-spacing:.04em;font-size:16px;line-height:1.15}
 #hp i{display:block;height:7px;border-radius:9px;background:var(--c);transform-origin:0 50%;margin-top:4px;box-shadow:0 0 0 2.5px var(--az)}
 #carga{position:absolute;left:16px;top:calc(var(--topo) + 60px);width:128px;font:400 15px/1.1 var(--tit);text-shadow:0 2px 0 var(--az),0 0 4px var(--az)}#carga i{display:block;height:9px;border-radius:9px;background:linear-gradient(90deg,#ffb51f,#fff27a);transform-origin:0 50%;margin-top:4px;box-shadow:0 0 0 2.5px var(--az)}body.temcarga #hp{top:calc(var(--topo) + 100px)}
+#pulat{position:fixed;right:14px;top:calc(var(--topo) + 58px);z-index:4;min-height:44px;border:3px solid var(--az);border-radius:99px;background:var(--t);color:var(--az);font-size:16px;padding:4px 16px 7px;box-shadow:0 4px 0 var(--az)}
 #bpausa{position:fixed;left:50%;margin-left:-24px;top:calc(var(--topo) + 17px);z-index:3}
 #bpausa::before{content:'';width:16px;height:17px;border:solid var(--az);border-width:0 5.5px}
 #ondah{position:fixed;left:50%;bottom:calc(var(--pe) + 18px);width:min(300px,60vw);transform:translateX(-50%);text-align:center;pointer-events:none;z-index:1}
@@ -258,6 +259,7 @@ body.reb #tela{filter:saturate(.45) sepia(.25) contrast(1.08)}body.reb #hud::aft
 <div id="hud"><div class="din" id="hm">0</div><div id="hv" role="img"></div><div id="hp"></div><div id="carga" hidden><span></span><i></i></div><div id="vel"></div><div id="prog"><i></i></div></div>
 <div id="ras" aria-hidden="true"></div><div id="ondah" hidden><span></span><b><i></i></b></div>
 <button id="bpausa" hidden></button>
+<button id="pulat" hidden></button>
 <div id="pausa" role="dialog" aria-labelledby="ptit" hidden><h2 id="ptit"></h2><button class="go" id="pcont"></button><button class="se" id="pdn"></button><button class="se" id="pini"></button></div>
 <div id="conta" aria-live="assertive" hidden></div>
 <div class="c" id="nome" aria-live="polite"></div>

@@ -12,13 +12,13 @@ export function completa(n, l) {
 // x: { guarda, leva(), traz(código), ao(estado) }
 export function criarConta(x) {
   const { guarda } = x, U = SERVIDOR.url.replace(/\/+$/, ''), agora = () => Date.now(), sessao = () => { const s = guarda.le('sessao', null); return s?.rt && s?.uid ? s : null; }, larga = () => { try { localStorage.removeItem('escorrega.sessao'); } catch {} };
-  let estado = '', nuvem = null, versao = 0, lida = false, lidaEm = 0, rodando = false, denovo = false, suja = false, ult = 0, tm = 0, renova = null, juntando = false, google = null;
+  let estado = '', nuvem = null, versao = 0, lida = false, lidaEm = 0, rodando = false, denovo = false, suja = false, ult = 0, tm = 0, renova = null, juntando = false, google = null, porEmail = false;
   const poe = e => { if (estado !== e) { estado = e; x.ao(e); } };
   const pagina = () => location.protocol.startsWith('http') ? location.origin + location.pathname : '';
   async function pede(cam, { metodo = 'GET', corpo, cab = {}, at = '', keepalive = false } = {}) {
     const c = new AbortController(), t = setTimeout(() => c.abort(), 10000); let r, j = null;
     try { r = await fetch(U + cam, { method: metodo, signal: c.signal, keepalive, cache: 'no-store', headers: { apikey: SERVIDOR.chave, ...(corpo ? { 'Content-Type': 'application/json' } : {}), ...(at ? { Authorization: 'Bearer ' + at } : {}), ...cab }, body: corpo ? JSON.stringify(corpo) : undefined }); const tx = await r.text(); try { j = tx ? JSON.parse(tx) : null; } catch {} } catch { throw new Error('rede'); } finally { clearTimeout(t); }
-    if (r.ok) return j; if (r.status >= 500 || r.status === 429 || r.status === 408) throw new Error('rede'); throw Object.assign(new Error(r.status === 401 ? '401' : r.status === 409 ? 'conflito' : 'erro'), { status: r.status });
+    if (r.ok) return j; if (r.status >= 500 || r.status === 429 || r.status === 408) throw new Error('rede'); throw Object.assign(new Error(r.status === 401 ? '401' : r.status === 409 ? 'conflito' : 'erro'), { status: r.status, cod: j?.error_code || j?.code || '' });
   }
   const guardaS = j => { if (!j?.access_token || !j.refresh_token || !(j.user?.id || sessao()?.uid)) throw new Error('erro'); const a = sessao(); guarda.poe('sessao', { at: j.access_token, rt: j.refresh_token, exp: Math.floor(agora() / 1000) + (+j.expires_in || 3600), uid: j.user?.id || a.uid, email: j.user?.email || a?.email || '' }); };
   // crachá válido; se venceu, troca por outro. Duas abas podem trocar juntas: vale o mais novo que estiver guardado
@@ -47,12 +47,13 @@ export function criarConta(x) {
   // no máximo uma gravação a cada 20 segundos
   function marca(ms) { if (tm || !sessao()) return; tm = setTimeout(() => { tm = 0; sinc(); }, ms ?? Math.max(0, ult + ESPERA - agora())); }
   const sai = () => { if (suja && lida && sessao()) sinc(true); };
+  const prova = async mail => { const v = b64(crypto.getRandomValues(new Uint8Array(48))); guarda.poe('pkce', { v, em: agora(), mail }); return { code_challenge: b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))), code_challenge_method: 's256' }; };
   // volta do Google: ?code=... quando deu certo, ?error=... quando não
   async function volta() {
     const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1)), cod = q.get('code'), er = q.get('error') || h.get('error'), p = guarda.le('pkce', null); if (!cod && !er) return false; if (!p && er) return false;
     for (const k of ['code', 'error', 'error_code', 'error_description', 'state']) q.delete(k); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : '')); try { localStorage.removeItem('escorrega.pkce'); } catch {}
-    if (er) { poe(er === 'access_denied' ? 'negou' : 'falhou'); return true; } if (!p?.v || agora() - p.em > 9e5) { poe('navegador'); return true; } poe('entrando');
-    try { guardaS(await pede('/auth/v1/token?grant_type=pkce', { metodo: 'POST', corpo: { auth_code: cod, code_verifier: p.v } })); lida = false; await sinc(); } catch (e) { poe(e.message === 'rede' ? 'falhou' : 'navegador'); } return true;
+    if (er) { poe(er === 'access_denied' ? 'negou' : 'falhou'); return true; } if (!p?.v || agora() - p.em > (p.mail ? 864e5 : 9e5)) { poe('navegador'); return true; } poe('entrando');
+    try { guardaS(await pede('/auth/v1/token?grant_type=pkce', { metodo: 'POST', corpo: { auth_code: cod, code_verifier: p.v } })); lida = false; if (p.mail === 'senha') guarda.poe('trocaSenha', 1); await sinc(); } catch (e) { poe(e.message === 'rede' ? 'falhou' : 'navegador'); } return true;
   }
   return {
     get ligado() { return !!(U && SERVIDOR.chave && pagina() && !window.Capacitor && crypto.subtle); }, get noApp() { return !!window.Capacitor; }, get estado() { return estado; }, get dentro() { return !!sessao(); }, get email() { return sessao()?.email || ''; },
@@ -64,8 +65,14 @@ export function criarConta(x) {
       addEventListener('visibilitychange', () => { if (document.hidden) sai(); else if (sessao() && agora() - lidaEm > 6e5) { lida = false; sinc(); } }); addEventListener('pagehide', sai); addEventListener('online', () => { if (sessao() && estado === 'semrede') sinc(); }); return voltou;
     },
     // o Google está ligado no servidor? null: ainda não se sabe. Só pergunta quando o perfil abre, e quem já entrou não precisa
-    get google() { return google; }, async confere() { if (google || !this.ligado || sessao()) return; try { google = (await pede('/auth/v1/settings'))?.external?.google === true; } catch { google = null; } x.ao(estado); },
+    get google() { return google; }, async confere() { if (google || !this.ligado || sessao()) return; try { const s = await pede('/auth/v1/settings'); google = s?.external?.google === true; porEmail = s?.external?.email === true && s.disable_signup !== true && (s.mailer_autoconfirm === true || SERVIDOR.email === true); } catch { google = null; } x.ao(estado); },
     async entra() { const v = b64(crypto.getRandomValues(new Uint8Array(48))), d = b64(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)))); guarda.poe('pkce', { v, em: agora() }); poe('entrando'); location.href = `${U}/auth/v1/authorize?${new URLSearchParams({ provider: 'google', redirect_to: pagina(), code_challenge: d, code_challenge_method: 's256' })}`; },
+    // e-mail e senha. Quando o servidor pede confirmação, a pessoa volta pelo link do e-mail, no mesmo navegador
+    get porEmail() { return porEmail; }, get trocaSenha() { return !!sessao() && !!guarda.le('trocaSenha', 0); },
+    async cria(email, senha) { const j = await pede('/auth/v1/signup?redirect_to=' + encodeURIComponent(pagina()), { metodo: 'POST', corpo: { email, password: senha, ...await prova('conta') } }); if (!j?.access_token) return 'confira'; guardaS(j); lida = false; sinc(); return 'ok'; },
+    async entraS(email, senha) { guardaS(await pede('/auth/v1/token?grant_type=password', { metodo: 'POST', corpo: { email, password: senha } })); lida = false; sinc(); return 'ok'; },
+    async esqueci(email) { await pede('/auth/v1/recover?redirect_to=' + encodeURIComponent(pagina()), { metodo: 'POST', corpo: { email, ...await prova('senha') } }); return 'enviou'; },
+    async novaSenha(senha) { await com('/auth/v1/user', { metodo: 'PUT', corpo: { password: senha } }); try { localStorage.removeItem('escorrega.trocaSenha'); } catch {} return 'ok'; },
     // o aparelho tinha progresso de outra conta e a pessoa quis juntar
     juntar() { const s = sessao(); if (!s) return; guarda.poe('dono', s.uid); lida = false; sinc(); },
     async sair() { const s = sessao(); if (!s) return; if (suja && lida && !rodando) await sinc(); const at = sessao()?.at; larga(); clearTimeout(tm); tm = 0; nuvem = null; lida = false; versao = 0; poe(''); if (at) pede('/auth/v1/logout?scope=local', { metodo: 'POST', at }).catch(() => {}); },
