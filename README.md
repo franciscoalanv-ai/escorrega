@@ -69,7 +69,7 @@ Purchases: the game asks the edge function in `servidor/functions/loja` for a St
 
 ## Status
 
-Version 0.13.0. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.13.1. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 
