@@ -61,7 +61,7 @@ export const TRUQUE = {
   mar: { folga: 1.2, corrente: 2.1, usa: ['portao', 'portao'], pt: 'A correnteza empurra para os lados.', en: 'The current drags you sideways.' },
   mercado: { folga: 1.13, gelo: 1, usa: ['corredor', 'portao'], pt: 'Piso molhado: a bacia demora a virar e a parar.', en: 'Wet floor: slow to turn, slow to stop.' },
   circo: { folga: 1.34, usa: ['tempo', 'ritmo', 'corrimao'], pt: 'O picadeiro troca tudo de lugar no ritmo da banda.', en: 'The ring swaps everything to the beat.' },
-  telhados: { folga: 1.02, gelo: .25, usa: ['telhado', 'corrimao', 'rampa'], pt: 'Telha molhada escorrega. Fique em cima.', en: 'Wet tiles are slippery. Stay up high.' },
+  telhados: { folga: 1.02, gelo: .25, usa: ['corrimao', 'corrimao', 'rampa'], pt: 'Telha molhada escorrega. Vá de corrimão.', en: 'Wet tiles are slippery. Take the rails.' },
   corpo: { folga: 1.25, pulso: .42, usa: ['giro', 'queda'], pt: 'A cada batida do coração, um tranco.', en: 'Every heartbeat gives you a jolt.' },
   banda: { folga: 1.03, usa: ['tempo', 'tempo', 'tempo', 'ritmo'], pt: 'Tudo troca de lugar na batida da música.', en: 'Everything swaps places on the beat.' },
   parque: { folga: 1.40, apagao: 1, usa: ['portao', 'ritmo'], pt: 'A luz do parque vive caindo.', en: 'The park keeps losing power.' },

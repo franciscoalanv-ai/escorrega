@@ -22,7 +22,7 @@ Grandma's aluminium basin gets loose on the seafront. Every time it hits the gro
 - **Universe**: the Sun, the Moon, Mars, Saturn's ring and a black hole.
 - **The End of the World**: pieces of every other stage, all the tricks at once. Almost impossible without help.
 
-You don't choose the speed: it goes up with every place and every stage. Each stage is harder than the one before. Each place ends in a ramp that throws you; in the air you can flip, and landing mid-flip makes you wobble. The world only changes when you touch something: the ground, a window you smash, a wall you go through, or the bottom of a hole. There are roofs to ride and panes to break on the way. In the air you sometimes ride something: a macaw, a ray, a dragonfly, a comet. In the last five stages, very rarely, there is a heart. Coins buy 30 characters and their matching sleds; a few change the game (one slows the world down, one lights up the dark). Three coin packs, five sleds and the season pass are sold for real money through Stripe payment pages, on the website only. Everything the game needs to be finished is free, and there are no ads.
+You don't choose the speed: it goes up with every place and every stage. Each stage is harder than the one before. Each place ends in a ramp that throws you; in the air you can flip, and landing mid-flip makes you wobble. The way out is always the same: arrows, a yellow ramp, a door of light, and the next place is on the other side. In the air you sometimes ride something: a macaw, a ray, a dragonfly, a comet. In the last five stages, very rarely, there is a heart. Coins buy 30 characters and their matching sleds; a few change the game (one slows the world down, one lights up the dark). Three coin packs, five sleds and the season pass are sold for real money through Stripe payment pages, on the website only. Everything the game needs to be finished is free, and there are no ads.
 
 **Seasons.** The opening screen is split between the two sides of the season, and your finger drags the border. The season stage is open to everyone, and it runs up or down depending on the side you pick. Collecting feathers or embers in any stage unlocks both characters and their sleds. Season 1, Angels and Demons, runs until January 20, 2027. A season is one file: `src/temporada.js`.
 
@@ -65,11 +65,11 @@ npm test           # an autopilot slides each stage several times to check that 
 
 The site installs from the browser and works offline. `app/` wraps the same files with Capacitor, and `.github/workflows/aplicativo.yml` builds the Android and iPhone projects in the cloud. Steps for the stores, in Portuguese, are in [app/LEIA.md](app/LEIA.md).
 
-Purchases: `src/ranking.js` points to one Stripe payment page per item. The page returns with a receipt number and the item is unlocked on that device. There is no server checking it, so a determined person can unlock items without paying; `servidor/` has a starting point for a checked version.
+Purchases: the game asks the edge function in `servidor/functions/loja` for a Stripe page. Prices live there, not in the browser. When the player comes back, the same function asks Stripe if it was really paid, and only then the item is unlocked. While the function has no Stripe key, the shop says it is coming soon.
 
 ## Status
 
-Version 0.11.0. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
+Version 0.13.0. Tested in Chromium at desktop and phone sizes. It has not been tested on many real phones yet, and reports about slow devices are welcome in the issues.
 
 ## How it was made
 
@@ -77,6 +77,6 @@ Idea and direction by [franciscoalanv-ai](https://github.com/franciscoalanv-ai).
 
 ## Leia em português
 
-Você desce numa bacia de alumínio por vinte fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
+Você desce numa bacia de alumínio por vinte e uma fases, e cada lugar vira o próximo enquanto você escorrega. A velocidade só aumenta. As moedas compram personagens e escorregadores. Para contribuir, leia o [CONTRIBUTING.md](CONTRIBUTING.md). Pode abrir issue em português.
 
 MIT license. Uses [three.js](https://threejs.org) (MIT) and the fonts Titan One, Signika and Bagel Fat One (SIL OFL, texts in `src/fontes`).

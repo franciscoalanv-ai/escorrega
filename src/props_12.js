@@ -14,5 +14,8 @@ export const PROPS_12 = {
   marca_pulo: [B('!#38d8ff', 0, .03, .9, 12.4, .04, .22, 0, LI), ...[-4.2, 0, 4.2].flatMap(x => [0, 1].flatMap(k => lados(s => B(k ? '!#ffffff' : '!#38d8ff', x + s * .52, .04, -.2 - k * .8, 1.25, .05, .34, [0, s * -.72, 0], LI))))],
   // painel da passagem: luz, com um quadrado dentro do outro. É sempre o mesmo, em todas as fases
   tampa_luz: [B('!#ffe9b0', 0, 6, -.1, 12, 9, .1), B('!#fff4d2', 0, 6, 0, 9.4, 7, .1), B('!#fffaf0', 0, 6, .1, 6.4, 4.8, .1), B('!#ffffff', 0, 6, .2, 3.2, 2.4, .1)],
+  // superfície de água e céu de estrelas: mesma porta, outro lugar do outro lado
+  tampa_agua: [B('!#58c8f0', 0, 6, -.1, 12, 9, .1), ...N(5, i => B(i % 2 ? '!#8fe4ff' : '!#c8f6ff', 0, 2.3 + i * 1.85, .02 + i * .01, 12, .62, .1)), ...N(10, i => ['esf', '!#ffffff', [-5 + (i * 37 % 100) / 10, 2.2 + (i * 53 % 80) / 10, .16], [.4, .4, .1], 0, LI])],
+  tampa_noite: [B('!#6a4ae0', 0, 6, -.1, 12, 9, .1), B('!#8f70ff', 0, 6, 0, 8.6, 6.4, .1), B('!#c8b0ff', 0, 6, .1, 4.6, 3.4, .1), ...N(16, i => ['esf', '!#ffffff', [-5.4 + (i * 41 % 108) / 10, 2 + (i * 59 % 82) / 10, .22], [.26 + i % 3 * .1, .26 + i % 3 * .1, .08], 0, LI])],
   plat_corrimao: [['tubo_', 0]].slice(1).concat([C('#ff5a4a', 0, 1.40, -2.4, .30, 17.2, .30, [PI / 2, 0, 0], ME), C('#ffd25a', 0, 1.40, 6.3, .34, .5, .34, [PI / 2, 0, 0], ME), C('#ff5a4a', 0, .72, 8.7, .30, 4.9, .30, [PI / 2 + .29, 0, 0], ME), C('#ffd25a', 0, 1.40, -10.9, .38, .4, .38, [PI / 2, 0, 0], ME), ...N(5, i => [C('#dfe6f0', 0, .7, 5.6 - i * 4, .16, 1.4, .16, 0, ME), C('#8a94a8', 0, .06, 5.6 - i * 4, .7, .12, .7, 0, ME)])]),
 };

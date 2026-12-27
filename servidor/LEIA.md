@@ -49,4 +49,12 @@ No Supabase, **Authentication**, **Sign In / Providers**, **Google**: ligue, col
 ## Bom saber
 - Moedas e itens são contados no aparelho. Quem entende de código consegue mudar os próprios. Isso não afeta a conta dos outros.
 - No aplicativo das lojas o login não aparece ainda. O código do Perfil funciona lá.
-- `compras.sql` e a pasta `functions` são de outro assunto, a conferência de pagamentos, e não são necessários aqui.
+- `compras.sql` e a pasta `functions` são da loja, explicada abaixo.
+
+## Ligar a loja (um passo só)
+A função `loja` e a tabela `compras` já estão no projeto. Falta a chave do Stripe, que só o dono da conta pode criar.
+
+1. No painel do Stripe, em Desenvolvedores, Chaves de API, crie uma **chave restrita** com permissão de escrita em **Checkout Sessions** e mais nada.
+2. No painel do Supabase, em Edge Functions, Secrets, crie `STRIPE_SECRET_KEY` e cole a chave.
+
+A loja sai do "em breve" sozinha. A chave nunca vai para o código, para o GitHub nem para uma conversa. Para desligar, apague o segredo.

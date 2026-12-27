@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 (2026-12-27)
+
+The game opens straight on the stages, with the season as an invitation in the corner, a clear way back, and the version on screen. The first visit starts already sliding, with a playable lesson in four steps. Close shaves are now marked on the ground in green, say what they give, and fill a meter with a name: five of them make a shield. The three long ramps are gone, and the small ramp with rings gives speed, not a shield. Collisions follow the shape you see. Each place has its own dust, leaves, bubbles or sparks. Rare items can be tried once a day in a real slide before you get them.
+
+Purchases are checked: the price comes from the server and the item only arrives after Stripe confirms the payment. Fixed: pausing during a rewind and leaving kept the screen tinted; the season banner covered the tabs on phones held sideways.
+
 ## 0.12.0 (2026-12-27)
 
 One way out of every place, always the same: arrows on the ground, a small yellow ramp, a door of light, and the next place is already whole on the other side. No more glass on the track, no more animals, cars or hands passing by. Small ramps with three rings in the air (all three give a shield), rails to grind, tracks that really curve and a camera that changes from place to place. Five close shaves give a shield, with a meter on screen. A crash that would end the run now rewinds five seconds, free the first time; after that it costs coins, then diamonds.

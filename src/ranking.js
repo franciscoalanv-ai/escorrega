@@ -8,15 +8,16 @@ export const ranking = {
   envia: (apelido, metros, dia) => chama('registrar_corrida', { p_quem: meu(), p_apelido: apelido, p_metros: metros, p_dia: dia }),
   lista: dia => chama('ver_ranking', { p_quem: meu(), p_dia: dia }),
 };
-// Pagamento: cada item tem uma página do Stripe. Depois de pagar, ela volta para cá com ?compra=item&s=recibo.
+// Pagamento: servidor/functions/loja abre a página do Stripe e depois confere se foi paga. Nada é entregue só pelo endereço.
+// Fica desligado, e a loja mostra "em breve", até a chave do Stripe ser guardada nos segredos do Supabase.
 // Só no site: dentro de aplicativo de loja a venda tem que usar o pagamento da própria loja.
-// Itens à venda: passe, passe_heroi, novato, fase10, moedas500, moedas1500, moedas4000, dimas300, dimas1000 (preços em loja.js).
-// As páginas da 0.11 saíram porque o nome lá não batia mais com o que o jogo entrega. Sem página, o botão mostra "em breve".
-const PAGINA = {
-};
-const noSite = typeof location !== 'undefined' && !window.Capacitor && /(^|\.)github\.io$|^localhost$/.test(location.hostname);
+const noSite = typeof location !== 'undefined' && !window.Capacitor && /(^|\.)github\.io$/.test(location.hostname);
+async function loja(corpo) { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(SERVIDOR.url + '/functions/v1/loja', { method: corpo ? 'POST' : 'GET', signal: c.signal, headers: { apikey: SERVIDOR.chave, ...(corpo ? { 'Content-Type': 'application/json' } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined }), j = await r.json(); if (!r.ok) throw new Error('rede'); return j; } finally { clearTimeout(t); } }
+let ligada = false; const PEND = 'escorrega.pendentes', le = () => { try { const l = JSON.parse(localStorage.getItem(PEND)); return Array.isArray(l) ? l.slice(-10) : []; } catch { return []; } }, poe = l => { try { localStorage.setItem(PEND, JSON.stringify(l.slice(-10))); } catch {} };
 export const caixa = {
-  get ligado() { return noSite && Object.keys(PAGINA).length > 0; },
-  tem: item => noSite && !!PAGINA[item],
-  abre(item) { const u = new URL(PAGINA[item]); if (u.protocol !== 'https:' || u.hostname !== 'buy.stripe.com') throw new Error('rede'); location.href = u.href; },
+  tem: () => noSite && ligada,
+  async acorda() { if (!noSite) return false; try { ligada = (await loja()).ligada === true; } catch {} return ligada; },
+  async abre(item) { const r = await loja({ item, quem: meu() }), u = new URL(r.url); if (u.protocol !== 'https:' || u.hostname !== 'checkout.stripe.com') throw new Error('rede'); poe([...le(), r.sessao]); location.href = u.href; },
+  // o que foi pago e ainda não chegou: serve também para quem fechou a página antes de voltar
+  async confere(entrega) { let n = 0; if (!noSite) return n; for (const s of le()) { try { const r = await loja({ sessao: s, quem: meu() }); if (r.pago && entrega(r.item, s) !== null) { n = r.item; poe(le().filter(x => x !== s)); } else if (r.morta) poe(le().filter(x => x !== s)); } catch {} } return n; },
 };
