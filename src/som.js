@@ -9,7 +9,7 @@ import * as FF from './fases_f.js';
 import * as FG from './fases_g.js';
 import * as FH from './fases_h.js';
 import * as FI from './fases_i.js';
-Object.assign(MUSICAS, FD.MUSICAS_D, FE.MUSICAS_E, FF.MUSICAS_F, FG.MUSICAS_G, FH.MUSICAS_H, FI.MUSICAS_I); MUSICAS.fim = { ...MUSICAS.universo, bpm: MUSICAS.universo.bpm * 1.18 };
+Object.assign(MUSICAS, FD.MUSICAS_D, FE.MUSICAS_E, FF.MUSICAS_F, FG.MUSICAS_G, FH.MUSICAS_H, FI.MUSICAS_I); MUSICAS.circo = { ...MUSICAS.parque, bpm: MUSICAS.parque.bpm * 1.06 }; MUSICAS.telhados = { ...MUSICAS.fortaleza, bpm: MUSICAS.fortaleza.bpm * 1.04 }; MUSICAS.fim = { ...MUSICAS.universo, bpm: MUSICAS.universo.bpm * 1.18 };
 const { sin, exp, PI, random, floor, max, min, abs } = Math, cl = (v, a = 0, b = 1) => min(b, max(a, v)), hz = m => 440 * 2 ** ((m - 69) / 12);
 // quais notas da melodia tocam em cada nível (x = sempre, o = só quando a música está quase completa)
 const RITMO = { fim: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], ...FD.RITMO_D, ...FE.RITMO_E, ...FF.RITMO_F, ...FG.RITMO_G, ...FH.RITMO_H, ...FI.RITMO_I, fortaleza: ['x..x.ox.', 'x.x..ox.', 'x..x.ox.', 'x...x..o'], terra: ['x...x.x.', 'x..o....', 'x...x.x.', 'x.o.x...'], mercado: ['x.xo.x..', 'x.x.x..o', 'x.xo.x..', 'x...x...'], corpo: ['x.....x.', 'x.o.x...', 'x.....x.', 'x...o...'], mar: ['x....x..', 'x...o...', 'x....x..', 'x.....o.'], universo: ['x..x....', 'x...x.o.', 'x..x....', 'x....o..'], banda: ['xx.x..x.', 'x.xo.x..', 'xx.x..x.', 'x..x.oo.'], avesso: ['.x..x..x', 'x.x...xo', '.x..x..x', 'x...x.o.'] };

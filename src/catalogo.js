@@ -2,7 +2,8 @@
 import { Vector3 } from 'three';
 import { TC } from './textos_c.js';
 import { GEMA } from './diamante.js';
-import { PERSONAGENS, ESCORREGADORES, CONJUNTOS } from './loja.js';
+import { PERSONAGENS, ESCORREGADORES, CONJUNTOS, RAR } from './loja.js';
+import { emblema } from './lojinha.js';
 const CSS = `
 .gema-i{width:1.15em;height:1.15em;flex:none;overflow:visible;vertical-align:-.2em}
 #saldo{position:relative;display:flex;align-items:center;gap:9px;background:none;border:0;padding:4px 0 0;pointer-events:auto;text-align:right;color:inherit}
@@ -29,6 +30,7 @@ const CSS = `
 #cpar[disabled]{border-color:transparent;background:none;cursor:default;font-size:14px;padding-left:6px!important}
 #cconj{flex:none;display:flex;align-items:center;gap:7px}#cconj[aria-pressed=true]{background:var(--am);border-color:#ffe39a;color:var(--az)}#cconj svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3}
 #crola{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6a4aa6 transparent;position:relative;margin:0 -5px;padding:0 5px 6px}
+#crola h3.gr{display:flex;align-items:center;gap:7px}
 #crola h3{position:sticky;top:0;z-index:2;font-family:var(--tit);font-size:16px;line-height:1.1;text-align:left;color:#ffd873;margin:0 -5px;padding:5px 8px 6px;background:linear-gradient(#2b1650 84%,rgba(43,22,80,0))}
 .cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:7px}
 .ck{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;border:2.5px solid #5b3c8a;border-radius:16px;background:radial-gradient(circle at 50% 34%,#6a4aa6,#35205c 72%);padding:3px 2px 5px;color:#fff;line-height:1.1;scroll-margin:32px 0 8px}
@@ -58,17 +60,16 @@ export function criarCatalogo(x) {
   const LI = { pers: PERSONAGENS, esc: ESCORREGADORES }, acha = id => PERSONAGENS.find(o => o.id === id) || ESCORREGADORES.find(o => o.id === id), eCat = () => J.aba === 'pers' || J.aba === 'esc', tem = id => B.tem.has(id), TRIO = ['sanfoneiro', 'zabumbeira', 'trianguleiro'];
   const mini = id => Object.assign(document.createElement('img'), { src: `${x.raizF}mini/${id}.webp`, alt: '', width: 160, height: 160, decoding: 'async', draggable: false }), curto = o => t.curto[o.id] || o[L], pode = o => x.PODER.some(k => o[k]);
   // a ordem da tela é a dos grupos, e as setas andam por ela
-  const custo = o => (o.dia ? 1e6 + o.dia : 0) + (o.real ? 1e5 + (parseFloat(o.real.replace(/[^\d,]/g, '').replace(',', '.')) || 0) : 0) + (o.preco || 0);
-  const grupos = a => { const l = LI[a], de = o => o.temp || o.passe ? 2 : pode(o) ? 0 : 1; return [t.poder, t.estilo, a === 'pers' ? t.temp : t.tempE].map((n, g) => ({ n, l: l.filter(o => de(o) === g).sort((p, q) => custo(p) - custo(q)) })); }, G = { pers: grupos('pers'), esc: grupos('esc') }, ordem = a => G[a].flatMap(g => g.l);
+  const custo = o => (o.dia || 0) * 1e3 + (o.preco || 0), grupos = a => ['h', 'l', 'r', 'i', 'c'].map(k => ({ k, n: RAR[k][L], l: LI[a].filter(o => o.rar === k).sort((p, q) => custo(q) - custo(p)) })), G = { pers: grupos('pers'), esc: grupos('esc') }, ordem = a => G[a].flatMap(g => g.l);
   // ---- peças fixas
   const cat = el('div'), topo = el('div'), par = el('button'), bc = el('button'), rola = el('div'); cat.id = 'cat'; topo.id = 'ctopo'; par.id = 'cpar'; bc.id = 'cconj'; rola.id = 'crola'; bc.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/></svg>'; bc.append(t.conj); topo.append(par, bc); cat.append(topo, rola); $('#mis').before(cat); cat.hidden = true;
   { const c = $('#cart'), s = el('button'), cols = el('span', 'cols'), d = el('span', 'din dg'), v = el('span'); s.id = 'saldo'; c.before(s); d.innerHTML = GEMA; v.dataset.dia = ''; d.append(v); cols.append(c, d); s.append(cols, el('span', 'cara')); s.onclick = () => x.perfil(); const a = $('#adin'), as = el('div'), ad = el('div', 'din dg'), av = el('span'); as.id = 'adins'; a.before(as); av.dataset.dia = ''; ad.innerHTML = GEMA; ad.append(av); as.append(a, ad); }
-  let conj = null, tela = '', dentro = false; const cartas = new Map(); // conj: null na grade, ou o conjunto escolhido
-  const etiqueta = o => { const u = B.pers === o.id || B.esc === o.id, e = (c, ...f) => el('span', 'tg ' + c, ...f); if (u) return e('uso', t.uso); if (tem(o.id)) return e('tem', t.tem); if (o.temp) return e('temp', t.tempora); if (o.passe) return e('temp', t.passe); if (o.real) return e('reais', o.real); if (o.dia) { const s = e(''); s.innerHTML = GEMA; s.append(fmt(o.dia)); return s; } return e('', el('i'), fmt(o.preco)); };
+  let salto = 0, conj = null, tela = '', dentro = false; const cartas = new Map(); // conj: null na grade, ou o conjunto escolhido
+  const etiqueta = o => { const u = B.pers === o.id || B.esc === o.id, e = (c, ...f) => el('span', 'tg ' + c, ...f); if (u) return e('uso', t.uso); if (tem(o.id)) return e('tem', t.tem); if (o.passe) return e('temp', t.passe); if (o.dia) { const s = e(''); s.innerHTML = GEMA; s.append(fmt(o.dia)); return s; } return e('', el('i'), fmt(o.preco)); };
   const chaveC = c => c.p + '+' + c.e, falta = c => [c.p, c.e].filter(i => !tem(i));
   function monta() {
     const quer = conj ? 'conj' : J.aba; if (tela === quer) return; tela = quer; cartas.clear();
-    if (!conj) rola.replaceChildren(...G[J.aba].flatMap(g => [tx('h3', g.n), el('div', 'cg', ...g.l.map(o => { const b = el('button', 'ck' + (o.dia ? ' raro' : ''), mini(o.id), tx('b', curto(o)), el('span')); b.onclick = () => vai(o); cartas.set(o.id, b); return b; }))]));
+    if (!conj) rola.replaceChildren(...G[J.aba].flatMap(g => [el('h3', 'gr e' + g.k, emblema(g.k), g.n), el('div', 'cg', ...g.l.map(o => { const b = el('button', 'ck k' + o.rar + ' e' + o.rar, emblema(o.rar), mini(o.id), tx('b', curto(o)), el('span')); b.onclick = () => vai(o); cartas.set(o.id, b); return b; }))]));
     else { const l = [[], [], []]; for (const c of CONJUNTOS) l[falta(c).length].push(c); const k = TRIO.map(acha), tr = el('button', 'ck cx trio', el('span', 'dupla', ...k.map(o => el('span', '', mini(o.id), el('span')))), tx('b', t.trioN), tx('small', t.trioP)); tr.onclick = () => { conj = null; J.aba === 'pers' || x.aba('pers'); vai(k.find(o => !tem(o.id)) || k[0]); }; cartas.set('trio', tr);
       rola.replaceChildren(el('p', 'cp', el('i'), t.premio), ...[t.prontos, t.um, t.dois].flatMap((n, i) => l[i].length ? [tx('h3', `${n} (${l[i].length})`), el('div', 'cg pares', ...l[i].map(c => { const b = el('button', 'ck cx', el('span', 'dupla', el('span', '', mini(c.p), el('span')), tx('em', '+'), el('span', '', mini(c.e), el('span'))), tx('b', c[L])); b.onclick = () => escolhe(c); b.setAttribute('aria-label', `${c[L]}: ${t.conjD(acha(c.p)[L], acha(c.e)[L])}`); cartas.set(chaveC(c), b); return b; }))] : []), el('div', 'cg pares', tr)); conj.ordem = l.flat(); }
     rola.scrollTop = 0;
@@ -82,7 +83,7 @@ export function criarCatalogo(x) {
   function veste() { if (J.aba === 'pers') { idx.esc = ESCORREGADORES.findIndex(o => o.id === B.esc); eu.usar(B.esc); } else { idx.pers = PERSONAGENS.findIndex(o => o.id === B.pers); eu.vestir(B.pers); } }
   function irPar(id) { const p = PERSONAGENS.some(o => o.id === id), eraP = J.aba === 'pers' ? LI.pers[idx.pers].id : null, eraE = J.aba === 'esc' ? LI.esc[idx.esc].id : null; conj = null; x.aba(p ? 'pers' : 'esc'); if (eraP) eu.vestir(eraP); if (eraE) eu.usar(eraE); vai(acha(id)); }
   function pintaPar(o) { const c = CONJUNTOS.find(c => J.aba === 'pers' ? c.p === o.id : c.e === o.id && c.p === B.pers) || CONJUNTOS.find(c => c.e === o.id || c.p === o.id), id = c && (J.aba === 'pers' ? c.e : c.p); par.disabled = !id; if (!id) { par.replaceChildren(t.premio); return; } const im = mini(id); if (!tem(id)) im.className = 'no'; par.replaceChildren(im, el('div', '', tx('span', t.par), tx('b', acha(id)[L]))); par.onclick = () => irPar(id); }
-  const linhaDe = o => TRIO.includes(o.id) ? t.trio : pode(o) ? t.linha[o.id] || o['d' + L] : t.soEstilo;
+  const linhaDe = o => TRIO.includes(o.id) ? t.trio : pode(o) ? o['d' + L] : t.soEstilo;
   // ---- explicação dos diamantes
   function explica(o) { const f = $('#comodia') || el('div', 'folhac'), D = x.dia(), n3 = Object.values(B.est).filter(e => e >= 3).length, NF = x.FASES.length, h = x.hojeM().l.filter(m => m.ok).length, pr = guarda.le('presente', { n: 0 }).n || 0, onde = document.activeElement; f.id = 'comodia'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true'); f.setAttribute('aria-labelledby', 'cdt');
     const ti = tx('h2', t.comoT), v = [[1, t.de(x.FASES.filter(F => B.est[F.id]).length, NF)], [2, t.de(n3, NF)], [1, t.de(B.cartas.length, Object.keys(x.CARTAS).length)], [1, t.de(h, 3)], [2, t.de(pr % 7, 7)], [1, '']]; ti.id = 'cdt'; const ok = tx('button', t.entendi, 'go gema'); ok.onclick = () => { f.remove(); onde?.focus?.({ preventScroll: true }); }; f.onclick = e => { if (e.target === f) ok.onclick(); };
@@ -95,7 +96,7 @@ export function criarCatalogo(x) {
   function mede() { const q = $('#painel').getBoundingClientRect(), deit = innerWidth > innerHeight * 1.1, a = deit ? 14 : $('#topo').getBoundingClientRect().bottom + 4, b = $('#oq').getBoundingClientRect().top + 16; faixa = { cx: deit ? (innerWidth < 900 ? q.left * .62 : q.left / 2) : innerWidth / 2, cy: (a + b) / 2, h: Math.max(60, b - a) }; }
   addEventListener('resize', () => { faixa = null; });
   return {
-    explica, saldo,
+    explica, saldo, vaiItem: id => { salto = 1; vai(acha(id)); },
     // troca de aba: a aba já limpou a outra prova; aqui o boneco volta a vestir o que está em idx
     aba(a) { conj = null; tela = ''; const c = a === 'pers' || a === 'esc'; $('#menu').classList.toggle('cat', c); cat.hidden = !c; if (a === 'pers') eu.vestir(PERSONAGENS[idx.pers].id); if (a === 'esc') eu.usar(ESCORREGADORES[idx.esc].id); saldo(); },
     // quanto a seta anda de verdade em idx. null: já foi resolvido aqui
@@ -104,7 +105,7 @@ export function criarCatalogo(x) {
       x.dia().mostra(); saldo(); if (!eCat()) return; faixa = null; const novo = tela !== (conj ? 'conj' : J.aba); monta(); bc.setAttribute('aria-pressed', !!conj); bc.lastChild.data = conj ? t.todos : t.conj;
       if (conj) { const c = conj.c, f = falta(c), g = $('#go'), usa = B.pers === c.p && B.esc === c.e; $('#oq').textContent = c[L]; dica(); $('#desc').textContent = t.conjD(acha(c.p)[L], acha(c.e)[L]); par.disabled = true; par.replaceChildren(`${t.de(CONJUNTOS.filter(c => !falta(c).length).length, CONJUNTOS.length)} ${t.prontos.toLowerCase()}`); g.className = 'go'; g.disabled = usa; g.textContent = usa ? T.usando : f.length ? t.falta(acha(f[0])[L]) : t.usarC;
         for (const q of CONJUNTOS) { const b = cartas.get(chaveC(q)); b.classList.toggle('on', q === c); b.classList.toggle('cheio', !falta(q).length); b.setAttribute('aria-pressed', q === c); [q.p, q.e].forEach((id, i) => { const s = b.firstChild.children[i * 2]; s.className = tem(id) ? '' : 'no'; s.lastChild.replaceWith(etiqueta(acha(id))); }); } TRIO.forEach((id, i) => { const s = cartas.get('trio').firstChild.children[i]; s.className = tem(id) ? '' : 'no'; s.lastChild.replaceWith(etiqueta(acha(id))); }); if (novo) vista(cartas.get(chaveC(c)), 1); return; }
-      const o = LI[J.aba][idx[J.aba]]; $('#desc').textContent = linhaDe(o); dica(); pintaPar(o); for (const [id, b] of cartas) { const on = id === o.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.lastChild.replaceWith(etiqueta(acha(id))); } vista(cartas.get(o.id), novo);
+      const o = LI[J.aba][idx[J.aba]]; $('#desc').textContent = linhaDe(o); dica(); pintaPar(o); for (const [id, b] of cartas) { const on = id === o.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.lastChild.replaceWith(etiqueta(acha(id))); } if (novo && !dentro && !salto) rola.scrollTop = 0; else vista(cartas.get(o.id), novo); salto = 0;
     },
     // botão grande na vista de conjuntos. true: já resolvido
     acao() { if (!eCat() || !conj) return false; const c = conj.c, f = falta(c); if (f.length) { irPar(f[0]); return true; } B.pers = c.p; B.esc = c.e; x.salva(); x.som().compra(); J.pop = 1.4; x.pinta(); return true; },

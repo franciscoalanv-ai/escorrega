@@ -10,19 +10,13 @@ export const ranking = {
 };
 // Pagamento: cada item tem uma página do Stripe. Depois de pagar, ela volta para cá com ?compra=item&s=recibo.
 // Só no site: dentro de aplicativo de loja a venda tem que usar o pagamento da própria loja.
+// Itens à venda: passe, passe_heroi, novato, fase10, moedas500, moedas1500, moedas4000, dimas300, dimas1000 (preços em loja.js).
+// As páginas da 0.11 saíram porque o nome lá não batia mais com o que o jogo entrega. Sem página, o botão mostra "em breve".
 const PAGINA = {
-  passe: 'https://buy.stripe.com/8x24gAebecT80xz45w2VG00',
-  moedas500: 'https://buy.stripe.com/4gM6oIfficT8801cC22VG01',
-  moedas1500: 'https://buy.stripe.com/3cI28sffif1ga89gSi2VG02',
-  moedas4000: 'https://buy.stripe.com/5kQ28sebe2eu1BDeKa2VG03',
-  carrinho: 'https://buy.stripe.com/00wcN61osdXcbcd1Xo2VG04',
-  skate: 'https://buy.stripe.com/7sY00kd7a7yOdkl59A2VG05',
-  pizza: 'https://buy.stripe.com/4gM00kc366uK1BDeKa2VG06',
-  disco: 'https://buy.stripe.com/4gM8wQc367yO4NP45w2VG07',
-  foguete: 'https://buy.stripe.com/7sYcN6gjmf1gbcd59A2VG08',
 };
 const noSite = typeof location !== 'undefined' && !window.Capacitor && /(^|\.)github\.io$|^localhost$/.test(location.hostname);
 export const caixa = {
   get ligado() { return noSite && Object.keys(PAGINA).length > 0; },
+  tem: item => noSite && !!PAGINA[item],
   abre(item) { const u = new URL(PAGINA[item]); if (u.protocol !== 'https:' || u.hostname !== 'buy.stripe.com') throw new Error('rede'); location.href = u.href; },
 };

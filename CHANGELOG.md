@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0 (2026-12-27)
+
+One way out of every place, always the same: arrows on the ground, a small yellow ramp, a door of light, and the next place is already whole on the other side. No more glass on the track, no more animals, cars or hands passing by. Small ramps with three rings in the air (all three give a shield), rails to grind, tracks that really curve and a camera that changes from place to place. Five close shaves give a shield, with a meter on screen. A crash that would end the run now rewinds five seconds, free the first time; after that it costs coins, then diamonds.
+
+Two new stages, the circus and the rooftops, and a new order for all 21, with a map. Five rarities with badges, new prices, powers from rare up, heroes with their own trail and flip. Chests that show what is inside before you pay, two season passes, diamond packs, a week of gifts, and a shop that finally looks like the rest of the game.
+
 ## 0.11.0 (2026-12-26)
 
 New renderer. Every place now lights itself with its own sky: a small HDR environment cube is filmed from it and used for ambient light and reflections. Physically based shading (GGX, normal and roughness maps) on track, objects and characters. Ambient occlusion and contact shadows, screen-space reflections on wet and polished ground, sun shafts, height fog, bloom in five sizes, automatic exposure, filmic tone mapping, temporal antialiasing and a light velocity blur. Devices that cannot keep up drop to a lighter version by themselves; `?visual=1` to `3` forces one.

@@ -13,6 +13,8 @@ import { PROPS_A } from './props_a.js';
 import { PROPS_B } from './props_b.js';
 import { PROPS_C } from './props_c.js';
 import { PROPS_P, FORMAS_P } from './props_p.js';
+import { PROPS_J } from './fases_j.js';
+import { PROPS_12 } from './props_12.js';
 import { PROPS_D } from './fases_d.js';
 import { PROPS_E } from './fases_e.js';
 const NF = 16, NV = 8, PV = (NF + 1) * (NV + 1), { PI, sin, cos, abs, max, min, sign, hypot } = Math, FAIXAS = 3;
@@ -62,7 +64,7 @@ function cartas(C, o, s, pe, E) { const p = new Float32Array(PV * 3), n = new Fl
   return { p, n, c, l, ln: n, f: 0, mt: pe ? MAT.capim : MAT.folha, tp: 2 }; }
 const feitos = {};
 export function molde(nome) {
-  if (feitos[nome]) return feitos[nome]; let def = PROPS_A[nome] || PROPS_B[nome] || PROPS_C[nome] || PROPS_D[nome] || PROPS_E[nome] || PROPS_F[nome] || PROPS_G[nome] || PROPS_H[nome] || PROPS_I[nome] || PROPS_P[nome]; if (!def && FORMAS[nome]) def = forma(nome, '#8899aa'); if (nome === 'nada') def = [['caixa', '#888888', [0, .3, 0], [.01, .01, .01]]]; if (!def) { console.error('objeto sem molde: ' + nome); def = [['caixa', '#ff00ff', [0, 1, 0], [1.5, 2, 1.5]]]; }
+  if (feitos[nome]) return feitos[nome]; let def = PROPS_12[nome] || PROPS_J[nome] || PROPS_A[nome] || PROPS_B[nome] || PROPS_C[nome] || PROPS_D[nome] || PROPS_E[nome] || PROPS_F[nome] || PROPS_G[nome] || PROPS_H[nome] || PROPS_I[nome] || PROPS_P[nome]; if (!def && FORMAS[nome]) def = forma(nome, '#8899aa'); if (nome === 'nada') def = [['caixa', '#888888', [0, .3, 0], [.01, .01, .01]]]; if (!def) { console.error('objeto sem molde: ' + nome); def = [['caixa', '#ff00ff', [0, 1, 0], [1.5, 2, 1.5]]]; }
   const pedacos = [];
   if (def.forma) { // forma orgânica: fatiada em faixas
     const J = NV * FAIXAS, W = NF + 1, p = new Float32Array(W * (J + 1) * 3), id = []; let k = 0; for (let j = 0; j <= J; j++) for (let i = 0; i <= NF; i++) { const q = FORMAS[def.forma](i / NF * 2 * PI, j / J); p[k++] = q[0]; p[k++] = q[1]; p[k++] = q[2]; } for (let j = 0; j < J; j++) for (let i = 0; i < NF; i++) { const a = j * W + i, b = a + W; id.push(a, b, a + 1, b, b + 1, a + 1); }

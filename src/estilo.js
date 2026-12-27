@@ -25,6 +25,8 @@ export const ESTILO = {
   hortifruti: E('madeira', 'gondola', 'pista', 'chao'),
   congelados: E('gelo', 'gelo', 'gelo', 'parede', 'gelo'),
   esteira: E('neon', 'gondola', 'pista', 'buraco'),
+  circo_rua: E('madeira', 'toldo', '', 'parede', 'papel'), circo_picadeiro: E('madeira', 'toldo', '', 'parede', 'papel'), circo_globo: E('neon', 'metal', '', 'parede', 'nave'), circo_corda: E('madeira', 'palco', '', 'parede', 'catedral'), circo_final: E('madeira', 'toldo', '', 'parede', 'papel'),
+  tel_casario: E('rua', 'telhado', '', 'parede', 'tijolo'), tel_laje: E('rua', 'telhado', '', 'parede', 'janela'), tel_zinco: E('neon', 'conteiner', '', 'parede', 'nave'), tel_manha: E('rua', 'telhado', '', 'parede', 'janela'),
   // parque
   parque_entrada: E('madeira', 'toldo', 'pista', 'parede', 'papel'),
   russa: E('neon', 'metal', '', 'chao'),

@@ -9,12 +9,12 @@ float sorte(vec2 i){ return texelFetch(uRui,ivec2(mod(i,256.)),0).r; }
 `;
 // A mesma conta existe em JS (jogo.js), para a pessoa e a câmera.
 export const DOBRA = /* glsl */`
-uniform float uAlt;
+uniform float uAlt; uniform vec2 uCur;
 vec2 caminho(float d){
   float a=sin(.021*d+uFase.x)-sin(uFase.x)-.021*d*cos(uFase.x);
   float b=sin(.033*d+uFase.y)-sin(uFase.y)-.033*d*cos(uFase.y);
   float c=sin(.027*d+uFase.z)-sin(uFase.z)-.027*d*cos(uFase.z);
-  return vec2(a*9.+b*3., c*6.-.0011*d*d);
+  return vec2((a*9.+b*3.)*uCur.x, c*6.*uCur.y-.0011*d*d);
 }
 float angulo(float u){ return clamp(u*uK,-3.14159,3.14159); }
 vec3 dobra(vec3 p){
