@@ -2,11 +2,17 @@
 // o banco só aceita as duas funções da pasta servidor/, que conferem o que chega.
 export const SERVIDOR = { url: 'https://zwcxrxvnwmzvcxmjuznk.supabase.co', chave: 'sb_publishable_VgMugJLTu6E2c1epqUIXow_-sK-DA4q' };
 const meu = () => { try { let t = localStorage.getItem('escorrega.quem'); if (!t) { t = crypto.randomUUID(); localStorage.setItem('escorrega.quem', t); } return t; } catch { return crypto.randomUUID(); } };
-async function chama(fn, dados) { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { const r = await fetch(`${SERVIDOR.url}/rest/v1/rpc/${fn}`, { method: 'POST', signal: c.signal, headers: { apikey: SERVIDOR.chave, 'Content-Type': 'application/json' }, body: JSON.stringify(dados) }); const j = await r.json().catch(() => null); if (!r.ok) throw new Error(/nome/.test(j?.message || '') ? 'nome' : 'rede'); return j; } finally { clearTimeout(t); } }
+async function chama(fn, dados) { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { const r = await fetch(`${SERVIDOR.url}/rest/v1/rpc/${fn}`, { method: 'POST', signal: c.signal, headers: { apikey: SERVIDOR.chave, 'Content-Type': 'application/json' }, body: JSON.stringify(dados) }); const j = await r.json().catch(() => null); if (!r.ok) throw new Error(/^(nome|sala)$/.exec(j?.message || '')?.[1] || (/nome/.test(j?.message || '') ? 'nome' : 'rede')); return j; } finally { clearTimeout(t); } }
 export const ranking = {
   get ligado() { return !!(SERVIDOR.url && SERVIDOR.chave); },
   envia: (apelido, metros, dia) => chama('registrar_corrida', { p_quem: meu(), p_apelido: apelido, p_metros: metros, p_dia: dia }),
   lista: dia => chama('ver_ranking', { p_quem: meu(), p_dia: dia }),
+};
+// Multiplayer: a sala de espera. Quem entra numa aba é uma pessoa: duas abas do mesmo aparelho não dividem a vaga
+const daqui = crypto.randomUUID(); export const sala = {
+  entra: (apelido, pers, esc, codigo) => chama('sala_entrar', { p_quem: daqui, p_apelido: apelido, p_pers: pers, p_esc: esc, p_codigo: codigo }),
+  ve: (id, pronto) => chama('sala_ver', { p_sala: id, p_quem: daqui, p_pronto: pronto }),
+  sai: id => fetch(`${SERVIDOR.url}/rest/v1/rpc/sala_sair`, { method: 'POST', keepalive: true, headers: { apikey: SERVIDOR.chave, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_sala: id, p_quem: daqui }) }).catch(() => {}),
 };
 // Pagamento: servidor/functions/loja abre a página do Stripe e depois confere se foi paga. Nada é entregue só pelo endereço.
 // Fica desligado, e a loja mostra "em breve", até a chave do Stripe ser guardada nos segredos do Supabase.

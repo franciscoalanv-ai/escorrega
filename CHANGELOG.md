@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.0 (2026-12-27)
+
+Multiplayer for five: everyone on the same track, three lives each, the last one standing wins. Boxes give a banana, a coconut, ink, ice, a boost or an anvil, better ones for whoever is behind. Powers from the shop do not count here, so everyone starts equal. Rooms with a code for friends, and seats nobody takes can be filled with robots, always labelled as robots.
+
+A new home screen: your character facing you, one big button, the stage with its difficulty by name, multiplayer and endless in plain sight, and a bar with shop, crew, home, sleds and profile. The other modes are gone; the letters moved to the profile.
+
+The first stage teaches: each new thing slows time almost to a stop, is circled on screen and explained, and nothing can hit you while you read.
+
+No more jumping between places. The track never stops: an arch on the ground marks the border and the next place spreads from it. The flying stretches are now on the ground. Coming back from pause counts 3, 2, 1 with sound.
+
 ## 0.14.0 (2026-12-27)
 
 Three new stages, 25 in all counting the season: Grandma's clock (middle of the game), the hurricane and the inside of a screen (both near the end, each with its own places, objects, ground and ambient sound). No more shields: they were almost an extra life. Close shaves pay coins only, more for each one in a row. Items that used to start with a shield have another power now.

@@ -28,7 +28,7 @@ You don't choose the speed: it goes up with every place and every stage. Each st
 
 **Grandma's letters.** Every stage hides one envelope, a little off the safe path. Together they tell where the basin came from.
 
-Besides the stages there are other modes: **Pick a Stage**, any stage against the clock and the ghost of your best run; **Endless**, the same track for everybody each day; **Faster and Faster**; and **Only Flying**.
+Besides the stages there are two other modes. **Multiplayer**: five on the same track, three lives each, boxes with a banana, a coconut, ink, ice, a boost or an anvil, and the last one standing wins; empty seats go to robots, always labelled. **Endless**: the same track for everybody each day, with a world ranking. The rooms live in `servidor/salas.sql` (Supabase), and the race itself goes through Supabase Realtime (`src/multi.js`).
 
 ![Opening screen of season 1](img/season.jpg)
 

@@ -20,7 +20,7 @@ const fogo = (c, c2, y) => [...rep(12, (i, a) => H(c, [cos(a) * 2, y + sin(a) * 
 
 export const FASES_D = [
   { id: 'parque', pt: 'Parque de diversões', en: 'Amusement park', fpt: 'Um ingresso só, e a bacia entra em tudo.', fen: 'One ticket, and the basin rides everything.', mundos: ['parque_entrada', 'russa', 'trem_fantasma', 'bolinhas', 'roda'], pass: ['vao', 'vao', 'vao', 'vao'], jeito: { passo: 1.2, muro: .24, vem: .9, anda: .7 }, ept: 'O último rojão levou a bacia junto. Ela voltou do tamanho de uma formiga.', een: 'The last rocket took the basin along. It came back the size of an ant.' },
-  { id: 'jardim', pt: 'Jardim', en: 'Garden', fpt: 'Daqui de baixo, grama é floresta.', fen: 'From down here, grass is a forest.', mundos: ['gramado', 'voo_jardim', 'flor', 'formigueiro', 'teia', 'maca'], jeito: { passo: 1.26, muro: .2, vem: .85, anda: .75 }, ept: 'A maçã rolou porta adentro e parou num quarto. A bacia saiu dela do tamanho de um brinquedo.', een: 'The apple rolled indoors and stopped in a bedroom. The basin came out the size of a toy.' },
+  { id: 'jardim', pt: 'Jardim', en: 'Garden', fpt: 'Daqui de baixo, grama é floresta.', fen: 'From down here, grass is a forest.', mundos: ['gramado', 'flor', 'formigueiro', 'teia', 'maca'], jeito: { passo: 1.26, muro: .2, vem: .85, anda: .75 }, ept: 'A maçã rolou porta adentro e parou num quarto. A bacia saiu dela do tamanho de um brinquedo.', een: 'The apple rolled indoors and stopped in a bedroom. The basin came out the size of a toy.' },
 ];
 export const mundosD = W => ({
   // ---- Parque
