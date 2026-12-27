@@ -6,11 +6,13 @@ Multiplayer for five: everyone on the same track, three lives each, the last one
 
 A new home screen: your character facing you, one big button, the stage with its difficulty by name, multiplayer and endless in plain sight, and a bar with shop, crew, home, sleds and profile. The other modes are gone; the letters moved to the profile.
 
-The first stage teaches: each new thing slows time almost to a stop, is circled on screen and explained, and nothing can hit you while you read.
+A short tutorial of its own, which can be skipped and replayed from the profile: each new thing slows time almost to a stop, is circled on screen and named in a few words, and nothing can hit you while you read.
 
-No more jumping between places. The track never stops: an arch on the ground marks the border and the next place spreads from it. The flying stretches are now on the ground. Coming back from pause counts 3, 2, 1 with sound.
+Three ways into the next place, never the same twice in a row: an arch on the ground from which the new place spreads, a ramp that throws you through a door that shatters, or a dive into a well of light that spits you out on the other side. The flying stretches are now on the ground. Coming back from pause counts 3, 2, 1 with sound.
 
 Going through a ring gives five seconds of speed and shield, with a bubble you can see. Every power was redone so it shows: bolts that clear the track, charges, a second jump in mid-air, time that slows right before a crash, a shield that grows back, each with its own bar on screen. Every stage names its challenge on the home screen and explains it the first time. The hurricane now runs ahead of you and throws what it tore off, with a circle where each thing lands; wind comes in gusts. The menu music no longer plays over the stage music, and 24 places got their own ambient sound.
+
+Profile pictures: every character and sled you own is one. Sign-up and sign-in screens, with Google or e-mail, ready for when the server has them switched on.
 
 ## 0.14.0 (2026-12-27)
 

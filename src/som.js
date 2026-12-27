@@ -57,7 +57,7 @@ export function criarSom() {
     if (k === 0) ac.forEach((n, i) => nota('pad', n, t, dur * 7.8, .62, bus.pad, (i - 1) * .4)); if (k % 4 === 2 && animo > .45 && id !== 'mar' && id !== 'corpo') ac.forEach((n, i) => nota(id === 'fortaleza' || id === 'avesso' ? 'viola' : 'piano', n + 12, t + i * .012, dur * .8, .10, bus.con, .3));
     const b = M.baixo[comp][k]; if (b) nota('baixo', b, t, dur * 1.7, .9, bus.bax);
     for (const m of [0, 1]) { const j = k * 2 + m, q = t + m * dur / 2; if (M.ritmo.bumbo[j]) toca(id === 'corpo' ? 'coracao' : 'bumbo', q, .95); if (M.ritmo.caixa[j]) toca('caixa', q, id === 'mar' ? .16 : .42); if (M.ritmo.chimbal[j]) toca(id === 'fortaleza' || id === 'avesso' ? 'triangulo' : 'chimbal', q, (j % 4 === 0 ? .30 : .18), 1); }
-    const r = RITMO[id][comp % 4][k], n = M.melodia[comp][k]; if (n && (r === 'x' || (r === 'o' && animo > .55) || animo > .9)) { let l = 1; while (l < 4 && k + l < 8 && RITMO[id][comp % 4][k + l] !== 'x' && animo <= .9) l++; nota(M.timbre, n, t, dur * l * .95, .75, bus.mel, -.12); }
+    const r = (RITMO[id] || RITMO.fortaleza)[comp % 4][k], n = M.melodia[comp][k]; if (n && (r === 'x' || (r === 'o' && animo > .55) || animo > .9)) { let l = 1; while (l < 4 && k + l < 8 && (RITMO[id] || RITMO.fortaleza)[comp % 4][k + l] !== 'x' && animo <= .9) l++; nota(M.timbre, n, t, dur * l * .95, .75, bus.mel, -.12); }
     const co = M.contra[comp][k]; if (co && k % 2 === 1 && animo > .5 && ![1, 11].includes(abs(co - (n || M.melodia[comp][k - 1] || co)) % 12)) nota(M.timbre === 'flauta' ? 'vidro' : 'flauta', co, t, dur * 1.8, .55, bus.con, .35);
   }
   // ---- ambientes

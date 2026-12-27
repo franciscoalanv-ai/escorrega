@@ -6,6 +6,8 @@ const { sin, cos, PI, max, min } = Math, sua = t => (t = min(1, max(0, t))) * t 
 // h: altura; ritmo: velocidade relativa; rolo: giro da câmera; du: desvio lateral; giro: a pessoa roda; esc: tamanho; fov: abertura
 export const TIPOS = {
   salto: { h: x => 3 * (1 - x) + 8.6 * (x < .58 ? sua(x / .58) : 1 - ((x - .58) / .42) ** 2), ritmo: .8 },
+  // mergulha no poço de um lugar e salta do mesmo poço, já no outro
+  mergulho: { h: x => { if (x < .5) { const a = x * 2; return 3 * (1 - a) + 26 * a * (1 - a) - 2.6 * a ** 7; } const b = x * 2 - 1; return -2.6 * (1 - b) ** 7 + 27 * b * (1 - b); }, ritmo: .8 },
   // cai pelo buraco e sai pelo alto do lugar seguinte
   buraco: { h: x => x < .34 ? -11 * (x / .34) ** 1.8 : 15 * (1 - ((x - .34) / .66) ** 2), ritmo: .8 },
   passaro: { h: x => 3 * (1 - x) + 13 * sua(x / .5) * (1 - sua((x - .76) / .24)), ritmo: .56, du: x => sin(x * PI * 3) * 1.6 * sin(PI * x), carga: 'passaro', solto: .78 },

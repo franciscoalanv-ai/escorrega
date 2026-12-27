@@ -8,11 +8,14 @@ const seta = (z, w, y = .05, c = '!#ffc21e', e = .42) => lados(s => B(c, s * w *
 // a seta em cima da rampa é feita de chapinhas inclinadas, uma de cada lado, que se encontram na ponta
 const setaR = (W, H, D) => N(3, i => { const t = .24 + i * .27, h = H * t ** 1.3, a = Math.atan(H * 1.3 * t ** .3 / D); return lados(s => B(PR, s * W * .19, h + .16, (.5 - t) * D, W * .46, .16, D * .13, [a, s * -.55, 0], LI)); });
 const rampa = (W, H, D) => [...rampinha(W, H, D), ...setaR(W, H, D), ...lados(s => B(PR, s * (W / 2 + .02), .12, 0, .16, .24, D, 0, LI))];
+// poço no chão: borda de pedra e luz em anéis, larga como a pista
+const poco = (p, a, b, c) => [C(a, 0, .03, 0, 11.6, .06, 11.6, 0, LI), C(b, 0, .06, 0, 8.4, .06, 8.4, 0, LI), C(c, 0, .09, 0, 4.6, .06, 4.6, 0, LI), ...N(20, i => { const g = i / 20 * 2 * PI; return B(p, Math.sin(g) * 5.95, .22, Math.cos(g) * 5.95, 1.75, .5, .95, [0, g, 0], 3); })];
 export const PROPS_12 = {
   rampa_seta: rampa(5.2, 2.2, 7), poder_rampa: rampa(4.2, 1.5, 4.6), seta_chao: seta(0, 3.0, .06, '!#ffc21e', .5),
   // faixa azul com setas: aqui se pula. Aparece antes de toda fileira que fecha a pista
   marca_pulo: [B('!#38d8ff', 0, .03, .9, 12.4, .04, .22, 0, LI), ...[-4.2, 0, 4.2].flatMap(x => [0, 1].flatMap(k => lados(s => B(k ? '!#ffffff' : '!#38d8ff', x + s * .52, .04, -.2 - k * .8, 1.25, .05, .34, [0, s * -.72, 0], LI))))],
   // painel da passagem: luz, com um quadrado dentro do outro. É sempre o mesmo, em todas as fases
+  poco_luz: poco('#e8a83a', '!#ffd77a', '!#fff0c0', '!#ffffff'), poco_agua: poco('#8a7a68', '!#2f9fd8', '!#7fdcff', '!#e8fbff'), poco_noite: poco('#5a4a9a', '!#4a2ad0', '!#9a7aff', '!#f0e8ff'),
   tampa_luz: [B('!#ffe9b0', 0, 6, -.1, 12, 9, .1), B('!#fff4d2', 0, 6, 0, 9.4, 7, .1), B('!#fffaf0', 0, 6, .1, 6.4, 4.8, .1), B('!#ffffff', 0, 6, .2, 3.2, 2.4, .1)],
   // superfície de água e céu de estrelas: mesma porta, outro lugar do outro lado
   tampa_agua: [B('!#58c8f0', 0, 6, -.1, 12, 9, .1), ...N(5, i => B(i % 2 ? '!#8fe4ff' : '!#c8f6ff', 0, 2.3 + i * 1.85, .02 + i * .01, 12, .62, .1)), ...N(10, i => ['esf', '!#ffffff', [-5 + (i * 37 % 100) / 10, 2.2 + (i * 53 % 80) / 10, .16], [.4, .4, .1], 0, LI])],
