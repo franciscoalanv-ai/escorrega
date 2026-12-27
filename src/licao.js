@@ -6,7 +6,7 @@ const TX = {
     moeda: ['Moedas', () => 'Compram personagens e bacias na loja. Pegue as que conseguir.'],
     raspao: ['Raspão', () => 'Passe pela faixa verde, coladinho, sem bater. Cada raspão paga moeda, e um atrás do outro paga mais.'],
     pular: ['Hora de pular', t => t ? 'A faixa azul com seta avisa: ali não tem desvio. Deslize para cima.' : 'A faixa azul com seta avisa: ali não tem desvio. Aperte espaço.'],
-    rampa: ['Rampa', t => (t ? 'Passe por cima dela. No ar, deslize para cima' : 'Passe por cima dela. No ar, aperte espaço') + ' para dar cambalhota, e atravesse os três arcos.'],
+    rampa: ['Rampa', t => (t ? 'Passe por cima dela. No ar, deslize para cima' : 'Passe por cima dela. No ar, aperte espaço') + ' para dar cambalhota. Passar nos arcos dá 5 segundos de velocidade e escudo.'],
     corrimao: ['Corrimão', () => 'Suba nele e fique no meio. Desliza sozinho e está cheio de moeda.'],
     cai: ['Olhe a sombra', () => 'A mancha no chão avisa que vai cair alguma coisa bem ali. Saia de baixo.'],
     portal: ['Outro lugar', () => 'Passe pelo arco. O mundo inteiro muda em volta de você, e tudo fica mais rápido.'],
@@ -23,7 +23,7 @@ const TX = {
     moeda: ['Coins', () => 'They buy characters and sleds in the shop. Take all you can.'],
     raspao: ['Close shave', () => 'Slide over the green strip, right beside it, without crashing. Each one pays coins, and one after another pays more.'],
     pular: ['Time to jump', t => t ? 'The blue strip with an arrow means there is no way around. Swipe up.' : 'The blue strip with an arrow means there is no way around. Press space.'],
-    rampa: ['Ramp', t => (t ? 'Ride over it. In the air, swipe up' : 'Ride over it. In the air, press space') + ' to flip, and go through the three rings.'],
+    rampa: ['Ramp', t => (t ? 'Ride over it. In the air, swipe up' : 'Ride over it. In the air, press space') + ' to flip. Going through the rings gives 5 seconds of speed and shield.'],
     corrimao: ['Rail', () => 'Get on it and stay in the middle. It slides by itself and is full of coins.'],
     cai: ['Watch the shadow', () => 'A dark spot on the ground means something is about to fall there. Move away.'],
     portal: ['Another place', () => 'Go through the arch. The whole world changes around you, and everything gets faster.'],
@@ -53,7 +53,7 @@ export function criarLicao(x) {
     get ativa() { return !!at; }, get id() { return at?.id; }, get k() { return k; }, viu: id => vistas.has(id), get livre() { return !at && folga <= 0; }, fecha,
     zera() { fecha(); k = 1; folga = 0; },
     // espera: a lição só termina quando a pessoa faz o gesto (ou depois de um tempo longo)
-    ensina(id, p, espera) { if (at || vistas.has(id) || !t[id]) return false; vistas.add(id); guarda.poe('licoes', [...vistas]); const tx = t[id][1](x.toque); at = { id, p, t: 0, espera, dur: espera ? 9 : min(7, 1.6 + tx.length * .043), u0: J.u }; c.querySelector('b').textContent = t[id][0]; c.querySelector('p').textContent = tx; c.querySelector('small').textContent = espera ? '' : x.toque ? t.toque : t.tecla; c.classList.add('v'); document.body.classList.add('aulando'); if (!x.som().toca('missao', .45)) x.som().poder(); return true; },
+    ensina(id, p, espera, txt) { const q = txt ? [txt[0], () => txt[1]] : t[id]; if (at || vistas.has(id) || !q) return false; vistas.add(id); guarda.poe('licoes', [...vistas]); const tx = q[1](x.toque); at = { id, p, t: 0, espera, dur: espera ? 9 : min(7, 1.6 + tx.length * .043), u0: J.u }; c.querySelector('b').textContent = q[0]; c.querySelector('p').textContent = tx; c.querySelector('small').textContent = espera ? '' : x.toque ? t.toque : t.tecla; c.classList.add('v'); document.body.classList.add('aulando'); if (!x.som().toca('missao', .45)) x.som().poder(); return true; },
     // um toque ou um gesto. Responde se a lição ficou com ele
     toque(pulou) { if (!at || at.t < .35) return false; if (at.id === 'pular') { if (pulou) { fecha(); return false; } return true; } if (at.id === 'lados') return true; fecha(); return true; },
     passo(dt) {

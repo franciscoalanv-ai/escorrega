@@ -10,6 +10,8 @@ The first stage teaches: each new thing slows time almost to a stop, is circled 
 
 No more jumping between places. The track never stops: an arch on the ground marks the border and the next place spreads from it. The flying stretches are now on the ground. Coming back from pause counts 3, 2, 1 with sound.
 
+Going through a ring gives five seconds of speed and shield, with a bubble you can see. Every power was redone so it shows: bolts that clear the track, charges, a second jump in mid-air, time that slows right before a crash, a shield that grows back, each with its own bar on screen. Every stage names its challenge on the home screen and explains it the first time. The hurricane now runs ahead of you and throws what it tore off, with a circle where each thing lands; wind comes in gusts. The menu music no longer plays over the stage music, and 24 places got their own ambient sound.
+
 ## 0.14.0 (2026-12-27)
 
 Three new stages, 25 in all counting the season: Grandma's clock (middle of the game), the hurricane and the inside of a screen (both near the end, each with its own places, objects, ground and ambient sound). No more shields: they were almost an extra life. Close shaves pay coins only, more for each one in a row. Items that used to start with a shield have another power now.
