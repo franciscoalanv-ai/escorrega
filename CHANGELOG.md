@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.1
+
+- If your nickname belongs to your account but this device is signed out, the game now offers to sign in instead of only asking for another name.
+
 ## 0.18.0
 
 - Three lives are three lives. The free comeback with two is gone: once they run out, you pay to return with one.
