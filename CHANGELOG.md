@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.0
+
+- Varal rebuilt: launch facing the sea, glide and steer, eight places with a piece of laundry each, shells and visible gear upgrades, open sea at the end.
+
 ## 0.20.2
 
 - The shop podium stands straight and the spotlight follows the character.
