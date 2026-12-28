@@ -34,7 +34,7 @@ export const ONDA = /* glsl */`
 uniform vec4 uImp;
 float longe(float u,float s){ return length(vec2(u-uImp.x,s-uImp.y)); }
 float frente(float u,float s){ return uImp.z-longe(u,s); }
-float ergue(float u,float s){ if(uImp.z<0.) return 0.; float r=longe(u,s),f=uImp.z-r; return uImp.w*exp(-f*f*.012)*smoothstep(5.,26.,r); }
+float ergue(float u,float s){ if(uImp.z<0.) return 0.; float r=longe(u,s),f=uImp.z-r; return uImp.w*exp(-f*f*.012)*smoothstep(5.,26.,r)*smoothstep(1.,15.,s); }
 `;
 // O céu do lugar, desenhado num cubo pequeno em HDR a cada troca. É ele que ilumina e se reflete em tudo
 export const AMBIENTE = { value: null };
