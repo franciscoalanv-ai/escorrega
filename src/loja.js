@@ -12,7 +12,7 @@ export const PERSONAGENS = [
   { id: 'robo', pt: 'Robô', en: 'Robot', rar: 'i', preco: 8000 },
   { id: 'et', pt: 'ET', en: 'Alien', rar: 'i', preco: 9000 },
   { id: 'dino', pt: 'Dinossauro', en: 'Dinosaur', rar: 'i', preco: 10000 },
-  { id: 'vaqueiro', pt: 'Vaqueira', en: 'Cowgirl', rar: 'c', preco: 4200 },
+  { id: 'vaqueiro', pt: 'Vaqueiro', en: 'Cowhand', rar: 'c', preco: 4200 },
   { id: 'dragao', pt: 'Dragão', en: 'Dragon', rar: 'l', dia: 900, brasa: 30, dpt: 'A cada 30 moedas ele cospe fogo: 3 segundos correndo e queimando tudo na frente.', den: 'Every 30 coins he breathes fire: 3 seconds running and burning everything ahead.' },
   { id: 'sanfoneiro', pt: 'Sanfoneiro', en: 'Accordion player', rar: 'i', preco: 6000 },
   { id: 'zabumbeira', pt: 'Zabumbeira', en: 'Drummer', rar: 'i', preco: 6000 },

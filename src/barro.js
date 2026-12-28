@@ -3,36 +3,6 @@ import * as THREE from 'three';
 // ombro, pescoco e quadril: onde cada parte gira. perna: quanto o quadril levanta a perna para o pé apoiar na borda
 const B = (pescoco, ombro, quadril, z = .06, mais) => ({ esc: 1.03, z, y: .12, pescoco, ombro, quadril, perna: .24, ...mais });
 export const BONECOS = {
-  crianca: B([0, 1.06, .30], [.21, .93, .26], [0, .24, .30]),
-  vo: B([0, 1.03, .40], [.24, .88, .42], [0, .24, .45], -.02),
-  robo: B([0, .96, .52], [.31, .80, .50], [0, .26, .52], -.06),
-  sanfoneiro: B([0, 1.02, .46], [.30, .85, .45], [0, .22, .42], -.02),
-  esqueleto: B([0, 1.0, .46], [.24, .86, .46], [0, .24, .46], -.04),
-  mergulhador: B([0, .98, .32], [.22, .84, .34], [0, .24, .36]),
-  vaqueiro: B([0, 1.04, 0.4], [0.3, 0.9, 0.3], [0, .24, 0.35], 0.06),
-  pescador: B([0, 1.2, 0.4], [0.5, 1.0, 0.2], [0, .24, 0.1], 0.06),
-  astronauta: B([0, 1.04, 0.25], [0.35, 0.95, 0.1], [0, .24, 0.1], 0.06),
-  gato: B([0, 1.02, .25], [.22, .84, .28], [0, .24, .32], .06),
-  anjinho: B([0, 0.9, 0.3], [0.25, 0.75, 0.3], [0, .24, 0.2], 0.06),
-  diabinho: B([0, 0.88, 0.2], [0.3, 0.75, 0.2], [0, .24, 0.25], 0.06),
-  dragao: B([0, 1.0, 0.1], [0.3, 0.6, 0.1], [0, .24, 0.05], 0.06),
-  rezadeira: B([0, 1.0, 0.05], [0.3, 0.7, 0.1], [0, .24, 0.0], 0.06),
-  relojoeiro: B([0, 1.03, 0.38], [0.3, 0.95, 0.38], [0, .24, 0.35], 0.06),
-  atena: B([0, 0.98, 0.42], [0.3, 0.85, 0.42], [0, .24, 0.4], 0.06),
-  zeusinho: B([0, 1.0, 0.2], [0.45, 0.95, 0.2], [0, .24, 0.05], 0.06),
-  lourdinha: B([0, 0.85, 0.3], [0.25, 0.75, 0.25], [0, .24, 0.25], 0.06),
-  icaro: B([0, 0.92, 0.35], [0.25, 0.8, 0.35], [0, .24, 0.35], 0.06),
-  medusa: B([0, 0.98, 0.4], [0.25, 0.85, 0.4], [0, .24, 0.35], 0.06),
-  minotauro: B([0, 1.1, 0.05], [0.5, 0.9, 0.1], [0, .24, 0.05], 0.06),
-  netuno: B([0, 1.18, 0.25], [0.5, 1.0, 0.3], [0, .24, 0.15], 0.06),
-  sucateira: B([0, 1.1, 0.55], [0.25, 1.0, 0.5], [0, .24, 0.45], 0.06),
-  equilibrista: B([0, 1.12, 0.45], [0.26, 0.9, 0.48], [0, .24, 0.45], 0.06),
-  surfista: B([0, 1.02, 0.35], [0.35, 0.85, 0.35], [0, .24, 0.2], 0.06),
-  bailarina: B([0, 1.02, 0.2], [0.35, 0.9, 0.1], [0, .24, 0.05], 0.06),
-  et: B([0, 0.57, -0.08], [0.2, 0.45, -0.08], [0, .24, -0.1], 0.06),
-  dino: B([0, 0.78, 0.05], [0.45, 0.75, 0.05], [0, .24, 0.05], 0.06),
-  zabumbeira: B([0, 0.98, 0.28], [0.4, 0.8, 0.2], [0, .24, 0.0], 0.06),
-  trianguleiro: B([0, 0.93, 0.15], [0.4, 0.75, 0.1], [0, .24, 0.05], 0.06),
 };
 // senta: altura do corpo em cima do fundo desta bacia
 export const BACIAS = {
@@ -46,7 +16,7 @@ export const BACIAS = {
   boia: { raio: 1.2, alto: 1.1, y: 0, senta: 0.1 },
   melancia: { raio: 1.12, alto: 0.78, y: 0, senta: 0.3 },
 };
-const ARTE = 1; // sobe quando as malhas de barro mudarem
+const ARTE = 2; // sobe quando as malhas de barro mudarem
 const guardado = new Map(), carregador = new THREE.TextureLoader();
 export const temBarro = id => !!(BONECOS[id] || BACIAS[id]);
 export const barro = id => guardado.get(id)?.pronto || null;
