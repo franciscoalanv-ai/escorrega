@@ -3,7 +3,7 @@
 (() => {
   const caixa = document.getElementById('carrega'), tela = caixa.querySelector('canvas'), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches || localStorage.getItem('escorrega.calmo') === 'true';
   const obra = eu => {
-    let c, x, W, H, D, s, P = [], F = 0, alvo = .1, t0 = 0, ult = 0, boneco = null, abre = null, fixo, fx, areia, luz, acabou = 0, calmo = false, figs, lado = 0, vF = 0, g = 0, prox = 0, bT = null, avisou = 0; const vivas = [], pulos = []; const TT = Math.PI * 2;
+    let c, x, W, H, D, s, P = [], F = 0, alvo = .1, t0 = 0, ult = 0, boneco = null, abre = null, fixo, fx, areia, luz, acabou = 0, calmo = false, figs, lado = 0, vF = 0, g = 0, prox = 0, bT = null, avisou = 0, pronta = 0; const vivas = [], pulos = []; const TT = Math.PI * 2;
     const rnd = (a => () => (a = Math.imul(a ^ a >>> 15, 2246822519) + 0x9e3779b9 | 0, ((a ^ a >>> 13) >>> 0) / 4294967296))(77), cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sua = v => v * v * (3 - 2 * v);
     const trilha = y => W / 2 + Math.sin(y / H * 5.2 + .5) * Math.min(W * .2, 190);
     const cor = (a, k) => `rgb(${a.map(v => Math.round(cl(v * k, 0, 255))).join()})`;
@@ -26,9 +26,10 @@
     function cola(x, p, e, ang, dy) { const c = Math.cos(ang) * e, n = Math.sin(ang) * e, m = lado / 2; x.setTransform(c, n, -n, c, p.cx * D, (p.cy + dy) * D); x.drawImage(figs, p.fx, p.fy, lado, lado, -m, -m, lado, lado); }
     const base = x => x.setTransform(D, 0, 0, D, 0, 0);
     function quadro(t) {
-      if (!x || acabou) return; eu.requestAnimationFrame(quadro); t /= 1000; t0 ||= t; const real = t - (ult || t), dt = Math.min(1 / 15, real); ult = t; if (real) pulos.push(Math.round(real * 1000));
+      if (!x || acabou) return; eu.requestAnimationFrame(quadro); t /= 1000; t0 ||= t; const real = t - (ult || t), dt = Math.min(1 / 15, real); ult = t; if (real) pulos.push([abre ? 2 : pronta ? 1 : 0, Math.round(real * 1000)]);
       g += dt; // relógio próprio: se o aparelho engasgar, a cena espera em vez de pular
-      if (!abre) { const v = cl(alvo + (1 - Math.exp(-g / 5)) * .3 * (1 - alvo), 0, alvo >= 1 ? 1.12 : .93), a = (v - F) * 9 - vF * 6; vF = cl(vF + a * dt, 0, alvo >= 1 ? 1.25 : .55); F = Math.min(F + vF * dt, 1.12); }
+      if (!abre && F < 1.12) { vF = Math.min(vF + dt * 1.5, .80 * cl((1.16 - F) * 5, .25)); F = Math.min(F + vF * dt, 1.12); }
+      if (!pronta && F >= 1.12 && !vivas.length) { pronta = 1; eu.postMessage('montada'); }
       base(x); x.clearRect(0, 0, W, H);
       if (!abre) {
         x.drawImage(fixo, 0, 0, W, H); while (prox < P.length && P[prox].t <= F) { P[prox].n = g; vivas.push(P[prox++]); }
@@ -43,19 +44,18 @@
         if (abre.f >= l.length) { acabou = 1; eu.postMessage({ fim: 1, pulos }); return; }
       }
       x.globalCompositeOperation = 'source-atop'; x.fillStyle = luz; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
-      if (!avisou) { avisou = 1; eu.postMessage('de pe'); }
-      if (boneco && ba > 0) { bT ??= g; const w = T * be, bal = abre ? 0 : Math.sin(g * 7) * .035; x.save(); x.globalAlpha = ba * cl((g - bT) * 5); x.translate(bx, by); x.fillStyle = 'rgba(40,22,14,.34)'; x.beginPath(); x.ellipse(w * .02, w * .40, w * .42, w * .12, 0, 0, TT); x.fill(); x.rotate(ang + bal); x.drawImage(boneco, -w / 2, -w / 2, w, w); x.restore(); }
+      if (boneco && ba > 0) { bT ??= g; const w = T * be, bal = abre ? 0 : Math.sin(g * 7) * .035 * cl((1.12 - F) * 6); x.save(); x.globalAlpha = ba * cl((g - bT) * 5); x.translate(bx, by); x.fillStyle = 'rgba(40,22,14,.34)'; x.beginPath(); x.ellipse(w * .02, w * .40, w * .42, w * .12, 0, 0, TT); x.fill(); x.rotate(ang + bal); x.drawImage(boneco, -w / 2, -w / 2, w, w); x.restore(); }
     }
-    eu.onmessage = async e => { const m = e.data; if (m.tela) { c = m.tela; W = m.W; H = m.H; D = m.D; calmo = m.calmo; c.width = W * D; c.height = H * D; x = c.getContext('2d'); monta(); eu.requestAnimationFrame(quadro); fetch(m.img).then(r => r.ok ? r.blob() : fetch(m.img2).then(r => r.blob())).then(b => createImageBitmap(b)).then(b => boneco = b).catch(() => {}); } if (m.p) alvo = Math.max(alvo, m.p); if (m.abre) { const espera = () => F > .985 || calmo ? abre = m.abre : setTimeout(espera, 30); espera(); } };
+    eu.onmessage = async e => { const m = e.data; if (m.tela) { c = m.tela; W = m.W; H = m.H; D = m.D; calmo = m.calmo; c.width = W * D; c.height = H * D; x = c.getContext('2d'); monta(); eu.requestAnimationFrame(quadro); fetch(m.img).then(r => r.ok ? r.blob() : fetch(m.img2).then(r => r.blob())).then(b => createImageBitmap(b)).then(b => boneco = b).catch(() => {}); } if (m.p) alvo = Math.max(alvo, m.p); if (m.abre) { const espera = () => pronta || calmo ? abre = m.abre : setTimeout(espera, 30); espera(); } };
   };
   let w = null; const manda = (m, t) => w && w.postMessage(m, t); const D = Math.min(1.5, devicePixelRatio || 1), W = innerWidth, H = innerHeight, u = n => new URL(n, location.href).href; let pers = 'crianca'; try { pers = JSON.parse(localStorage.getItem('escorrega.pers')) || pers; } catch {}
-  const m = { W, H, D, calmo, img: u(`desce/${pers}.webp`), img2: u('desce/crianca.webp') };
+  const m = { W, H, D, calmo, img: u(`desce/${pers}.webp?22`), img2: u('desce/crianca.webp?22') };
   try { const o = tela.transferControlToOffscreen(); w = new Worker(URL.createObjectURL(new Blob([`(${obra})(self)`], { type: 'text/javascript' }))); manda({ ...m, tela: o }, [o]); } catch { caixa.classList.add('liso'); w = null; }
   const l = document.querySelector('#menu .logo').cloneNode(true); caixa.append(l); let fora = 0;
   const some = () => { if (!fora++) { caixa.remove(); w && w.terminate(); } }; const vai = () => { const b = document.querySelector('#menu .logo').getBoundingClientRect(), a = l.getBoundingClientRect(); if (b.width) l.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`; caixa.classList.add('abre'); };
-  // o jogo, que é pesado, só começa quando o primeiro quadro da abertura já está na tela
+  // primeiro a calçada se monta inteira, sem nada pesado junto. Só então o jogo começa: preparar o 3D segura a placa de vídeo, e com a cena parada isso não aparece
   let ligou = 0; const liga = () => { if (ligou++) return; requestAnimationFrame(() => setTimeout(() => { const j = document.getElementById('jogo'), s = document.createElement('script'); s.textContent = j.textContent; j.remove(); document.body.append(s); }, 30)); };
-  if (w) { w.onmessage = e => { if (e.data === 'de pe') liga(); else if (e.data === 'abriu') vai(); else { window.__pulos = e.data.pulos; some(); } }; w.onerror = () => { caixa.classList.add('liso'); w = null; liga(); }; setTimeout(liga, 1200); } else liga();
+  if (w) { w.onmessage = e => { if (e.data === 'montada') liga(); else if (e.data === 'abriu') vai(); else { window.__pulos = e.data.pulos; some(); } }; w.onerror = () => { caixa.classList.add('liso'); w = null; liga(); }; setTimeout(liga, 2600); } else liga();
   window.__car = p => manda({ p });
   // o jogo avisa que terminou e onde o boneco está na tela: ele escorrega até lá e as pedras se abrem em volta
   window.__abre = q => { manda({ p: 1 }); if (!w) { vai(); caixa.classList.add('foi'); setTimeout(some, 450); return; } manda({ abre: q || { x: W / 2, y: H * .55, h: 200 } }); setTimeout(some, 8000); };
