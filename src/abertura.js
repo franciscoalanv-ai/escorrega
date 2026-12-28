@@ -45,10 +45,10 @@ export function criarAbertura() {
     toque(x, y, on) { U.dedo.value.set((x - .5) * U.asp.value, .5 - y); dedo = on; }, acorda() { entra = 0; }, tamanho(w, h) { cam.aspect = U.asp.value = w / h; },
     // lado: -1 é o anjo (esquerda), 1 é o demônio (direita)
     passo(dt, calmo) {
-      t += dt; entra = min(1, entra + dt / 1.6); lado = ap(lado, alvo, 5.5, dt); U.t.value = t; U.lado.value = -lado; U.golpe.value *= Math.exp(-dt * 5); U.forca.value = ap(U.forca.value, dedo, 8, dt); const pe = cam.aspect < 1, ab = pe ? 1.3 : 1.9, e = 1 - (1 - entra) ** 3;
-      quem.forEach((q, i) => { const s = i ? 1 : -1, g = cl(lado * s, -1, 1), v = max(0, g); q.pulo = max(0, q.pulo - dt * 1.4); const pu = sin(q.pulo * PI); q.g.position.set(s * (ab + max(0, -g) * 1.1 - v * ab), (i ? -.34 : .22) * (1 - v) + (1 - e) * (i ? -4 : 4), -max(0, -g) * 1.6 + v * .3); const k = 1 + v * .12 - max(0, -g) * .10; q.g.scale.setScalar(k); q.g.rotation.y = (calmo ? 0 : sin(t * .5 + i * 2) * .035) + inc * .12;
+      t += dt; entra = min(1, entra + dt / 1.6); lado = ap(lado, alvo, 5.5, dt); U.t.value = t; U.lado.value = -lado; U.golpe.value *= Math.exp(-dt * 5); U.forca.value = ap(U.forca.value, dedo, 8, dt); const pe = cam.aspect < 1, K = pe ? .84 : .92, ab = 1.5 * K, e = 1 - (1 - entra) ** 3, a0 = abs(lado);
+      quem.forEach((q, i) => { const s = i ? 1 : -1, g = cl(lado * s, -1, 1), v = max(0, g); q.pulo = max(0, q.pulo - dt * 1.4); const pu = sin(q.pulo * PI); q.g.position.set(s * (ab + max(0, -g) * 1.1 - v * ab), (1 - e) * (i ? -6 : 6), -max(0, -g) * 1.6 + v * .3); const k = K + v * (1.12 - K) - max(0, -g) * .08; q.g.scale.setScalar(k); q.g.rotation.y = (calmo ? 0 : sin(t * .5) * .03 * (.25 + a0 * .75) * s) + inc * .12;
         q.p.g.position.y = pu * .55 + (calmo ? 0 : sin(t * 1.5 + i * 1.7) * .045); q.p.g.rotation.set(0, PI - s * (.5 - v * .12) + pu * PI * 2 * s + (calmo ? 0 : sin(t * .7 + i) * .06), sin(t * 1.1 + i) * .04); q.p.passo(t, dt, { vel: .16 + pu * .5, festa: q.pulo > .05 }); q.p.sombra && (q.p.sombra.visible = false); });
-      palco.passo(t, dt, lado); const a = abs(lado); cam.fov = pe ? 28 : 24; const z = pe ? 19.2 - a * 4 : 15.5 - a * 2; cam.position.set(inc * .8 + (calmo ? 0 : sin(t * .23) * .22), pe ? 3.0 - a * .5 : 2.6, z); cam.lookAt(0, pe ? .62 - a * .16 : .7, 0); cam.updateProjectionMatrix();
+      palco.passo(t, dt, lado); const a = abs(lado); cam.fov = pe ? 28 : 24; const as = cam.aspect, z0 = pe ? max(16.2, 2.34 / (.2493 * as)) : 15.5, z = pe ? z0 + (15.2 - z0) * a : z0 - a * 2, my = pe ? -.62 + (z0 - 15.4) * .10 : -.25; cam.position.set(inc * .8 + (calmo ? 0 : sin(t * .23) * .22), pe ? 2.2 - a * .1 : 2.2, z); cam.lookAt(0, my + ((pe ? -.35 : -.3) - my) * a, 0); cam.updateProjectionMatrix();
     },
   };
 }
