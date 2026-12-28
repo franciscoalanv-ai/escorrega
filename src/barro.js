@@ -1,7 +1,18 @@
 // bonecos e bacias de barro pintado: malha pronta em docs/barro/<id>.bin, pintura em .webp e relevo em _n.webp
 import * as THREE from 'three';
 // ombro, pescoco e quadril: onde cada parte gira. perna: quanto o quadril levanta a perna para o pé apoiar na borda
-export const BONECOS = { crianca: { esc: 1.03, z: .06, y: .12, pescoco: [0, 1.06, .30], ombro: [.21, .93, .26], quadril: [0, .24, .30], perna: .24 } };
+const B = (pescoco, ombro, quadril, z = .06, mais) => ({ esc: 1.03, z, y: .12, pescoco, ombro, quadril, perna: .24, ...mais });
+export const BONECOS = {
+  crianca: B([0, 1.06, .30], [.21, .93, .26], [0, .24, .30]),
+  vo: B([0, 1.03, .40], [.24, .88, .42], [0, .24, .45], -.02),
+  pescador: B([0, .98, .40], [.26, .80, .42], [0, .24, .45], -.04),
+  robo: B([0, .96, .52], [.31, .80, .50], [0, .26, .52], -.06),
+  sanfoneiro: B([0, 1.02, .46], [.30, .85, .45], [0, .22, .42], -.02),
+  esqueleto: B([0, 1.0, .46], [.24, .86, .46], [0, .24, .46], -.04),
+  mergulhador: B([0, .98, .32], [.22, .84, .34], [0, .24, .36]),
+  astronauta: B([0, 1.08, .30], [.30, .92, .30], [0, .28, .30], .04),
+  gato: B([0, 1.02, .25], [.22, .84, .28], [0, .24, .32], .06),
+};
 export const BACIAS = { bacia: { raio: 1.12, alto: .86, y: .02, gira: 0 } };
 const guardado = new Map(), carregador = new THREE.TextureLoader();
 export const temBarro = id => !!(BONECOS[id] || BACIAS[id]);
