@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.28.0
+
+- Varal redrawn: painted house front, tile floor, wicker chair, wooden signs, new art for every upgrade, power and chest.
+- Tap to play, tap again at full strength. In flight: mission ruler, speedometer, turbo and sheet bar.
+- Rocket, magnet, shield and wings, a chest every 6 hours, chained missions and gear each sea asks for.
+
 ## 0.27.0
 
 - Basin Train: pick up neighbors, they hook on behind you, drop them at stations. Longer trains pay much more; every hit loosens the tail.
