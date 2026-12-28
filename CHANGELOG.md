@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.30.0
+
+- Varal: one big goal at home, mission counter in flight, a full-flight demo before the first try.
+- Paneled sheet that ripples with speed, wind streaks and spray, and a push from the wind after a near miss.
+
 ## 0.29.0
 
 - New sea with reflections, depth and rolling foam; rocks and wood get grain and softer light.
