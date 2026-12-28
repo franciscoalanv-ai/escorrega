@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.0
+
+- Varal: two chests on the way to each piece, and spray that follows the real speed.
+
 ## 0.30.0
 
 - Varal: one big goal at home, mission counter in flight, a full-flight demo before the first try.
