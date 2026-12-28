@@ -2038,17 +2038,6 @@
   "status": "completed"
  },
  {
-  "chave": "most_cripta",
-  "tipo": "ambiente",
-  "loop": true,
-  "segundos": 18.0,
-  "prompt": "Underground crypt beneath an abbey: heavy stone slab grinding slowly, iron gate hinge squeaking, rats skittering over bones, damp air draught through a narrow passage, dark close stone reverb. Seamles",
-  "session_id": "N15ZJeHiYIzsRaeY7P9c",
-  "generation_id": "Lt9LLGZ2WkNl28SlKxvc",
-  "creditos": 29.997,
-  "status": "completed"
- },
- {
   "chave": "most_sinos",
   "tipo": "ambiente",
   "loop": true,
@@ -2958,5 +2947,45 @@
   "generation_id": "3ogHvhbhl64kPMkgVAsK",
   "creditos": 0,
   "nota": "reaproveita musica_mar.velho, sem gasto novo"
+ },
+ {
+  "chave": "musica_vesperas",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 69,
+  "node_id": "79tFNxdrMCUi18ouUsGv",
+  "status": "completed"
+ },
+ {
+  "chave": "musica_anjos",
+  "tipo": "musica",
+  "loop": true,
+  "segundos": 69,
+  "node_id": "iOkU03aQA15gUYg9xMBf",
+  "status": "completed"
+ },
+ {
+  "chave": "canto_monges",
+  "tipo": "efeito",
+  "loop": false,
+  "segundos": 6,
+  "node_id": "r2X6Jah2lo6remsugWkz",
+  "status": "completed"
+ },
+ {
+  "chave": "canto_anjo",
+  "tipo": "efeito",
+  "loop": false,
+  "segundos": 6,
+  "node_id": "V15kZDYDZI6a0bU9f9Kk",
+  "status": "completed"
+ },
+ {
+  "chave": "most_cripta",
+  "tipo": "ambiente",
+  "loop": true,
+  "segundos": 18,
+  "node_id": "yIhQaILRIVM2qn7iHvTm",
+  "status": "completed"
  }
 ]
