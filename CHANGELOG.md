@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.31.1
+
+- Slow computers: quality now drops at once when frames stall, and can go lower than before.
+
 ## 0.31.0
 
 - Varal: two chests on the way to each piece, and spray that follows the real speed.
