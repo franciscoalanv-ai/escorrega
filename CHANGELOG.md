@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0
+
+- Basin Train: pick up neighbors, they hook on behind you, drop them at stations. Longer trains pay much more; every hit loosens the tail.
+
 ## 0.26.0
 
 - Varal rebuilt: launch facing the sea, glide and steer, eight places with a piece of laundry each, shells and visible gear upgrades, open sea at the end.
