@@ -52,11 +52,11 @@
   const m = { W, H, D, calmo, img: u(`desce/${pers}.webp?22`), img2: u('desce/crianca.webp?22') };
   try { const o = tela.transferControlToOffscreen(); w = new Worker(URL.createObjectURL(new Blob([`(${obra})(self)`], { type: 'text/javascript' }))); manda({ ...m, tela: o }, [o]); } catch { caixa.classList.add('liso'); w = null; }
   const l = document.querySelector('#menu .logo').cloneNode(true); caixa.append(l); let fora = 0;
-  const some = () => { if (!fora++) { caixa.remove(); w && w.terminate(); } }; const vai = () => { const b = document.querySelector('#menu .logo').getBoundingClientRect(), a = l.getBoundingClientRect(); if (b.width) l.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`; caixa.classList.add('abre'); };
+  const some = () => { window.__abrindo = 0; if (!fora++) { caixa.remove(); w && w.terminate(); } }; const vai = () => { const b = document.querySelector('#menu .logo').getBoundingClientRect(), a = l.getBoundingClientRect(); if (b.width) l.style.transform = `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${b.width / a.width})`; caixa.classList.add('abre'); };
   // primeiro a calçada se monta inteira, sem nada pesado junto. Só então o jogo começa: preparar o 3D segura a placa de vídeo, e com a cena parada isso não aparece
-  let ligou = 0; const liga = () => { if (ligou++) return; requestAnimationFrame(() => setTimeout(() => { const j = document.getElementById('jogo'), s = document.createElement('script'); s.textContent = j.textContent; j.remove(); document.body.append(s); }, 30)); };
+  let ligou = 0; const liga = () => { if (ligou) return; if (document.readyState === 'loading') return document.addEventListener('DOMContentLoaded', liga, { once: true }); /* sem isto, em rede lenta o texto do jogo chegava pela metade */ ligou = 1; requestAnimationFrame(() => setTimeout(() => { const j = document.getElementById('jogo'), s = document.createElement('script'); s.textContent = j.textContent; j.remove(); document.body.append(s); }, 30)); };
   if (w) { w.onmessage = e => { if (e.data === 'montada') liga(); else if (e.data === 'abriu') vai(); else { window.__pulos = e.data.pulos; some(); } }; w.onerror = () => { caixa.classList.add('liso'); w = null; liga(); }; setTimeout(liga, 2600); } else liga();
   window.__car = p => manda({ p });
   // o jogo avisa que terminou e onde o boneco está na tela: ele escorrega até lá e as pedras se abrem em volta
-  window.__abre = q => { manda({ p: 1 }); if (!w) { vai(); caixa.classList.add('foi'); setTimeout(some, 450); return; } manda({ abre: q || { x: W / 2, y: H * .55, h: 200 } }); setTimeout(some, 8000); };
+  window.__abre = q => { window.__abrindo = 1; manda({ p: 1 }); if (!w) { vai(); caixa.classList.add('foi'); setTimeout(some, 450); return; } setTimeout(() => manda({ abre: q || { x: W / 2, y: H * .55, h: 200 } }), 160); setTimeout(some, 8000); };
 })();
