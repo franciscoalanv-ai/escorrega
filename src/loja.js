@@ -14,11 +14,11 @@ export const PERSONAGENS = [
   { id: 'dino', pt: 'Dinossauro', en: 'Dinosaur', rar: 'i', preco: 10000 },
   { id: 'vaqueiro', pt: 'Vaqueiro', en: 'Cowhand', rar: 'c', preco: 4200 },
   { id: 'dragao', pt: 'Dragão', en: 'Dragon', rar: 'l', dia: 900, brasa: 30, dpt: 'A cada 30 moedas ele cospe fogo: 3 segundos correndo e queimando tudo na frente.', den: 'Every 30 coins he breathes fire: 3 seconds running and burning everything ahead.' },
-  { id: 'sanfoneiro', pt: 'Sanfoneiro', en: 'Accordion player', rar: 'i', preco: 6000 },
-  { id: 'zabumbeira', pt: 'Zabumbeira', en: 'Drummer', rar: 'i', preco: 6000 },
-  { id: 'trianguleiro', pt: 'Trianguleiro', en: 'Triangle player', rar: 'i', preco: 6000 },
-  { id: 'equilibrista', pt: 'Biu Equilibrista', en: 'Biu the acrobat', rar: 'r', preco: 25000, raspaT: 3, dpt: 'Três raspões seguidos dão 3 segundos de velocidade e escudo.', den: 'Three close shaves in a row give 3 seconds of speed and shield.' },
-  { id: 'rezadeira', pt: 'Dona Zefa', en: 'Dona Zefa', rar: 'l', dia: 400, vidas: 2, cura: 1, dpt: 'Começa com 5 vidas, e cada lugar novo cura duas batidas.', den: 'Starts with 5 lives, and each new place heals two crashes.' },
+  { id: 'sanfoneiro', pt: 'Acordeonista', en: 'Accordion player', rar: 'i', preco: 6000 },
+  { id: 'zabumbeira', pt: 'Percussionista', en: 'Drummer', rar: 'i', preco: 6000 },
+  { id: 'trianguleiro', pt: 'Triangulista', en: 'Triangle player', rar: 'i', preco: 6000 },
+  { id: 'equilibrista', pt: 'Equilibrista', en: 'Acrobat', rar: 'r', preco: 25000, raspaT: 3, dpt: 'Três raspões seguidos dão 3 segundos de velocidade e escudo.', den: 'Three close shaves in a row give 3 seconds of speed and shield.' },
+  { id: 'rezadeira', pt: 'Curandeira', en: 'Healer', rar: 'l', dia: 400, vidas: 2, cura: 1, dpt: 'Começa com 5 vidas, e cada lugar novo cura duas batidas.', den: 'Starts with 5 lives, and each new place heals two crashes.' },
   { id: 'relojoeiro', pt: 'Seu Tempo', en: 'Mr. Time', rar: 'l', dia: 700, reflexo: 5, dpt: 'Quando você vai bater, o tempo quase para e dá para desviar. Volta a valer em 5 segundos.', den: 'When you are about to crash, time almost stops so you can dodge. Ready again in 5 seconds.' },
   { id: 'medusa', pt: 'Medusa', en: 'Medusa', rar: 'r', preco: 15000, raio: 13, dpt: 'A cada 13 segundos ela olha para a frente: o que estiver ali vira pedra e se desfaz.', den: 'Every 13 seconds she looks ahead: whatever is there turns to stone and crumbles.' },
   { id: 'minotauro', pt: 'Minotauro', en: 'Minotaur', rar: 'r', preco: 16500, investe: 15, dpt: 'A cada 15 segundos ele investe: 3 segundos correndo e quebrando tudo.', den: 'Every 15 seconds he charges: 3 seconds running through everything.' },
@@ -53,7 +53,7 @@ export const ESCORREGADORES = [
   { id: 'chapeu', pt: 'Chapéu de couro', en: 'Leather hat', rar: 'c', preco: 3200 },
   { id: 'aspirador', pt: 'Aspirador-robô', en: 'Robot vacuum', rar: 'i', preco: 6500 },
   { id: 'caixao', pt: 'Caixão', en: 'Coffin', rar: 'i', preco: 6000 },
-  { id: 'zabumba', pt: 'Zabumba', en: 'Zabumba drum', rar: 'c', preco: 3500 },
+  { id: 'zabumba', pt: 'Tambor', en: 'Drum', rar: 'c', preco: 3500 },
   { id: 'caldeirao', pt: 'Caldeirão', en: 'Cauldron', rar: 'i', preco: 7500 },
   { id: 'relogio', pt: 'Relógio de bolso', en: 'Pocket watch', rar: 'i', preco: 7000 },
   { id: 'escudo', pt: 'Escudo de bronze', en: 'Bronze shield', rar: 'i', preco: 8000 },
@@ -65,7 +65,7 @@ export const ESCORREGADORES = [
   { id: 'pneu_trator', pt: 'Pneu de trator', en: 'Tractor tyre', rar: 'r', preco: 17500, vidas: 2, dpt: 'Aguenta duas batidas a mais.', den: 'Survives two more crashes.' },
   { id: 'harpa', pt: 'Harpa', en: 'Harp', rar: 'h', dia: 1500, heroi: 1, ima: 14, dobro: 1, rasto: 'pena', dpt: 'A música traz todas as moedas até você, e cada uma vale 2.', den: 'Its music brings every coin to you, and each counts as 2.' },
   { id: 'tacho', pt: 'Tacho', en: 'Copper pot', rar: 'h', dia: 1500, heroi: 1, vidas: 1, lugarT: 1, comeca: 'turbo', rasto: 'fogo', dpt: 'Pega fogo em cada lugar novo: 4 segundos correndo e queimando tudo. E uma vida a mais.', den: 'Catches fire in each new place: 4 seconds burning through everything. And one more life.' },
-  { id: 'jangada', pt: 'Jangada da temporada', en: 'Season raft', rar: 'l', passe: 1, ima: 14, vidas: 1, dpt: 'Todas as moedas vêm até ela, e tem uma vida a mais. Vem no Passe Lendário.', den: 'Every coin comes to it, and it has one more life. Comes with the Legendary Pass.' },
+  { id: 'jangada', pt: 'Barca da temporada', en: 'Season boat', rar: 'l', passe: 1, ima: 14, vidas: 1, dpt: 'Todas as moedas vêm até ela, e tem uma vida a mais. Vem no Passe Lendário.', den: 'Every coin comes to it, and it has one more life. Comes with the Legendary Pass.' },
 ];
 // Passe da temporada: as missões já valem moedas para todo mundo. Quem tiver o passe ganha também a segunda coluna (bloqueado até existir pagamento).
 export const PASSE = { missoes: [
@@ -98,8 +98,8 @@ export const PACOTES = [
 // Conjuntos: usar a bacia que combina com o personagem dá 1 moeda a mais a cada 5.
 export const CONJUNTOS = [
   ['crianca', 'bacia', 'Quintal', 'Backyard'], ['lourdinha', 'jangada', 'Temporada', 'Season'], ['vo', 'banheira', 'Banho da vó', 'Grandma’s bath'], ['gato', 'papelao', 'Gato na caixa', 'Cat in a box'], ['surfista', 'prancha', 'Maré alta', 'High tide'], ['mergulhador', 'boia', 'Mergulho', 'Dive'], ['pescador', 'balaio', 'Pescaria', 'Fishing trip'],
-  ['esqueleto', 'caixao', 'Meia-noite', 'Midnight'], ['bailarina', 'caixinha', 'Caixinha de música', 'Music box'], ['astronauta', 'foguete', 'Lançamento', 'Lift-off'], ['robo', 'aspirador', 'Faxina', 'Cleaning day'], ['et', 'disco', 'Visita', 'Visitor'], ['dino', 'ovo', 'Ninho', 'Nest'], ['vaqueiro', 'chapeu', 'Vaquejada', 'Rodeo'], ['dragao', 'caldeirao', 'Fogo baixo', 'Low heat'],
-  ['relojoeiro', 'relogio', 'Hora certa', 'Right on time'], ['rezadeira', 'lanterna', 'Luz da noite', 'Night light'], ['equilibrista', 'tapete', 'Circo', 'Circus'], ['sanfoneiro', 'zabumba', 'Forró', 'Forró'], ['zabumbeira', 'zabumba', 'Forró', 'Forró'], ['trianguleiro', 'zabumba', 'Forró', 'Forró'],
+  ['esqueleto', 'caixao', 'Meia-noite', 'Midnight'], ['bailarina', 'caixinha', 'Caixinha de música', 'Music box'], ['astronauta', 'foguete', 'Lançamento', 'Lift-off'], ['robo', 'aspirador', 'Faxina', 'Cleaning day'], ['et', 'disco', 'Visita', 'Visitor'], ['dino', 'ovo', 'Ninho', 'Nest'], ['vaqueiro', 'chapeu', 'Rodeio', 'Rodeo'], ['dragao', 'caldeirao', 'Fogo baixo', 'Low heat'],
+  ['relojoeiro', 'relogio', 'Hora certa', 'Right on time'], ['rezadeira', 'lanterna', 'Luz da noite', 'Night light'], ['equilibrista', 'tapete', 'Circo', 'Circus'], ['sanfoneiro', 'zabumba', 'Baile', 'Dance night'], ['zabumbeira', 'zabumba', 'Baile', 'Dance night'], ['trianguleiro', 'zabumba', 'Baile', 'Dance night'],
   ['sucateira', 'pneu_trator', 'Ferro-velho', 'Scrapyard'],
   ['anjinho', 'harpa', 'Paraíso', 'Paradise'], ['diabinho', 'tacho', 'Fogo baixo', 'Low heat'],
   ['medusa', 'escudo', 'Medusa', 'Medusa'], ['minotauro', 'labirinto', 'Labirinto', 'Labyrinth'], ['icaro', 'ninho_cera', 'Perto do sol', 'Near the sun'], ['netuno', 'concha', 'Sete mares', 'Seven seas'], ['atena', 'coluna', 'Partenon', 'Parthenon'], ['zeusinho', 'nuvem', 'Olimpo', 'Olympus'],

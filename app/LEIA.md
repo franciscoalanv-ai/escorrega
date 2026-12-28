@@ -33,8 +33,8 @@ No aplicativo a loja de dinheiro fica desligada de propósito (`src/ranking.js`)
 ## Ficha da loja
 - **Nome:** Escorrega
 - **Frase curta:** Desça de bacia. A cada pulo, o mundo vira outro.
-- **Descrição:** A bacia da vó escapou no calçadão, e cada vez que ela bate no chão, o chão vira outro lugar. São 111 lugares em 25 fases: a Beira-Mar de Fortaleza, o fundo do mar, o corpo humano, o Olimpo, o Egito, o fim do mundo. A velocidade só aumenta. Junte moedas, 30 personagens, 33 bacias e as cartas que a vó escondeu em cada fase. Tem também o Varal da Vó: lance a bacia no mar, chame os vizinhos e traga as roupas que o vento levou. Dá para jogar tudo sem cadastro.
-- **Categoria:** Jogos, Arcade. **Palavras:** escorregar, corrida, bacia, fortaleza, casual
+- **Descrição:** A bacia da vó escapou no calçadão, e cada vez que ela bate no chão, o chão vira outro lugar. São 111 lugares em 25 fases: a beira-mar, o fundo do mar, o corpo humano, o Olimpo, o Egito, o fim do mundo. A velocidade só aumenta. Junte moedas, 30 personagens, 33 bacias e as cartas que a vó escondeu em cada fase. Tem também o Varal da Vó: lance a bacia no mar, chame os vizinhos e traga as roupas que o vento levou. Dá para jogar tudo sem cadastro.
+- **Categoria:** Jogos, Arcade. **Palavras:** escorregar, corrida, bacia, mitologia, casual
 - **Privacidade:** https://escorrega.app/privacidade.html
 - **Segurança dos dados:** apelido, código do aparelho e pontuação vão para o servidor quando a pessoa usa ranking, amigos ou multiplayer. Nada é vendido. Marcar "coleta" para esses três, com criptografia no envio e pedido de exclusão pelo contato.
 - **Público:** 13 anos ou mais (abaixo disso entram as regras de Família, com limites para anúncio).
