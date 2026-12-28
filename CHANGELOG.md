@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.29.0
+
+- New sea with reflections, depth and rolling foam; rocks and wood get grain and softer light.
+- Launch meter with a needle and a sweet spot; powers live in a drawer.
+- New art for coins, chests, mode buttons and multiplayer powers.
+
 ## 0.28.0
 
 - Varal redrawn: painted house front, tile floor, wicker chair, wooden signs, new art for every upgrade, power and chest.
