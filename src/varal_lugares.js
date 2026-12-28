@@ -29,13 +29,13 @@ const C = {
 };
 export const LUGARES = [
   { id: 'iracema', peca: 'pano', L: 360, som: 'praia', mus: 'fortaleza', no: 0, sol: [.66, .72], sombra: '#ffffff' },
-  { id: 'canoa', peca: 'meia', L: 580, som: 'jangadas', mus: 'voo', no: 0, sol: [.6, .3], sombra: '#fff2e0' },
-  { id: 'jeri', peca: 'vestido', L: 820, som: 'mar', mus: 'deserto', no: 0, sol: [.41, .5], sombra: '#ffd8b8' },
-  { id: 'noronha', peca: 'toalha', L: 1250, som: 'mar', mus: 'mar', no: 0, sol: [.7, .66], sombra: '#ffffff' },
-  { id: 'temporal', peca: 'lencol', L: 1650, som: 'voo_tempestade', mus: 'batalha', no: .3, sol: [.7, .5], sombra: '#9fb0c4' },
-  { id: 'farois', peca: 'rede', L: 2100, som: 'voo_noite', mus: 'noite', no: 1, sol: [.68, .3], sombra: '#8f9ae0' },
-  { id: 'gelo', peca: 'cobertor', L: 2600, som: 'nord_gelo', mus: 'neve', no: 1.8, sol: [.6, .8], sombra: '#b8e0f0' },
-  { id: 'fim', peca: 'camisa', L: 3200, som: 'fim_ceu', mus: 'ceu', no: .25, sol: [.45, .5], sombra: '#ffe4ee' },
+  { id: 'canoa', peca: 'meia', L: 640, som: 'jangadas', mus: 'voo', no: 0, sol: [.6, .3], sombra: '#fff2e0' },
+  { id: 'jeri', peca: 'vestido', L: 1000, som: 'mar', mus: 'deserto', no: 0, sol: [.41, .5], sombra: '#ffd8b8' },
+  { id: 'noronha', peca: 'toalha', L: 1550, som: 'mar', mus: 'mar', no: 0, sol: [.7, .66], sombra: '#ffffff' },
+  { id: 'temporal', peca: 'lencol', L: 2150, som: 'voo_tempestade', mus: 'batalha', no: .3, sol: [.7, .5], sombra: '#9fb0c4' },
+  { id: 'farois', peca: 'rede', L: 2850, som: 'voo_noite', mus: 'noite', no: 1, sol: [.68, .3], sombra: '#8f9ae0' },
+  { id: 'gelo', peca: 'cobertor', L: 3600, som: 'nord_gelo', mus: 'neve', no: 1.8, sol: [.6, .8], sombra: '#b8e0f0' },
+  { id: 'fim', peca: 'camisa', L: 4500, som: 'fim_ceu', mus: 'ceu', no: .25, sol: [.45, .5], sombra: '#ffe4ee' },
   { id: 'aberto', peca: '', L: 1e9, som: 'mar', mus: 'mar', no: 0, sol: [.66, .72], sombra: '#ffffff' },
 ].map(l => ({ ...l, c: C[l.id].map(q => new THREE.Color(q)) }));
 // o que fica dos lados: [função que monta, de quantos em quantos metros, distância do meio, giro livre]
