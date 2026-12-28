@@ -609,6 +609,12 @@ function desceT() { liga(); if (novato()) { licao.esquece(); J.querTut = 1; } co
   addEventListener('deviceorientation', e => { if (J.modo === 'abre' && e.gamma !== null && !calmo) ab.inclina(cl(e.gamma / 30, -1, 1)); }); }
 // guardado no aparelho: abre sem internet (só no site; no aplicativo os arquivos já estão dentro)
 setInterval(() => { if (J.modo === 'menu') amigos.olha(); }, 15000);
+// saiu versão nova: quem deixou o jogo aberto troca sozinho, só quando está parado numa tela inicial. Uma tentativa por versão
+const numV = v => v.split('.').reduce((a, n) => a * 1000 + (+n || 0), 0); let vistoV = -1e9; async function novaV() {
+  if (manual || window.Capacitor || !location.protocol.startsWith('http') || document.hidden || performance.now() - vistoV < 60000) return; vistoV = performance.now();
+  try { const v = (await (await fetch('versao.txt?' + Date.now(), { cache: 'no-store' })).text()).trim(); if (!/^\d+\.\d+\.\d+$/.test(v) || numV(v) <= numV(VERSAO) || sessionStorage.getItem('trocou') === v) return;
+    await fetch(location.href, { cache: 'reload' }); const vai = () => { if (document.hidden || !(J.modo === 'abre' && !J.escolheu || J.modo === 'menu' && J.aba === 'fases' && !$('#menu').hidden && ![...document.querySelectorAll('[role=dialog]')].some(e => e.offsetParent !== null && !e.inert && !e.hidden && e.id !== 'fim'))) return setTimeout(vai, 2000); sessionStorage.setItem('trocou', v); location.reload(); }; vai(); } catch {} }
+setInterval(novaV, 120000); setTimeout(novaV, 4000); addEventListener('visibilitychange', () => setTimeout(novaV, 300)); addEventListener('pageshow', () => setTimeout(novaV, 300));
 if ('serviceWorker' in navigator && /github\.io$|^localhost$|^(www\.)?escorrega\.app$/.test(location.hostname) && !window.Capacitor) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 dia.inicia(); { const voltou = conta_.inicia(); if (voltou && guarda.le('boas', 0)) perfil.abre(); else if (voltou) chegou_.abre(voltou); else { const nova = limpo_ && !guarda.le('boas', 0), temp = limpo_ && diasFim() >= 0 && !amigos.veioLink && !guarda.le('heroiPend', 0); if (nova) deveBoas = 1; if (temp) abre(1); else if (nova) boasV(); if (!nova) confereNome(5000); } } amigos.inicia(); if (amigos.veioLink) amigos.propoe();
 // tela de carregamento: sai quando o cenário está pronto de verdade, com letras e fotos da primeira tela
