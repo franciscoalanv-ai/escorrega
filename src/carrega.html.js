@@ -44,7 +44,7 @@
         if (abre.f >= l.length) { acabou = 1; eu.postMessage({ fim: 1, pulos }); return; }
       }
       x.globalCompositeOperation = 'source-atop'; x.fillStyle = luz; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over';
-      if (boneco && ba > 0) { bT ??= g; const w = T * be, bal = abre ? 0 : Math.sin(g * 7) * .035 * cl((1.12 - F) * 6); x.save(); x.globalAlpha = ba * cl((g - bT) * 5); x.translate(bx, by); x.fillStyle = 'rgba(40,22,14,.34)'; x.beginPath(); x.ellipse(w * .02, w * .40, w * .42, w * .12, 0, 0, TT); x.fill(); x.rotate(ang + bal); x.drawImage(boneco, -w / 2, -w / 2, w, w); x.restore(); }
+      if (boneco && ba > 0) { bT ??= g; const w = T * be, bal = abre ? 0 : Math.sin(g * 7) * .035 * (.7 + .3 * cl((1.12 - F) * 6)); x.save(); x.globalAlpha = ba * cl((g - bT) * 5); x.translate(bx, by); x.fillStyle = 'rgba(40,22,14,.34)'; x.beginPath(); x.ellipse(w * .02, w * .40, w * .42, w * .12, 0, 0, TT); x.fill(); x.rotate(ang + bal); x.drawImage(boneco, -w / 2, -w / 2, w, w); x.restore(); }
     }
     eu.onmessage = async e => { const m = e.data; if (m.tela) { c = m.tela; W = m.W; H = m.H; D = m.D; calmo = m.calmo; c.width = W * D; c.height = H * D; x = c.getContext('2d'); monta(); eu.requestAnimationFrame(quadro); fetch(m.img).then(r => r.ok ? r.blob() : fetch(m.img2).then(r => r.blob())).then(b => createImageBitmap(b)).then(b => boneco = b).catch(() => {}); } if (m.p) alvo = Math.max(alvo, m.p); if (m.abre) { const espera = () => pronta || calmo ? abre = m.abre : setTimeout(espera, 30); espera(); } };
   };
