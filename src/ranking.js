@@ -17,7 +17,7 @@ const daqui = crypto.randomUUID(); export const sala = {
 // Pagamento: servidor/functions/loja abre a página do Stripe e depois confere se foi paga. Nada é entregue só pelo endereço.
 // Fica desligado, e a loja mostra "em breve", até a chave do Stripe ser guardada nos segredos do Supabase.
 // Só no site: dentro de aplicativo de loja a venda tem que usar o pagamento da própria loja.
-const noSite = typeof location !== 'undefined' && !window.Capacitor && /(^|\.)github\.io$|^(www\.)?escorrega\.app$/.test(location.hostname);
+const noSite = typeof location !== 'undefined' && !window.Capacitor && window.top === window.self && /(^|\.)github\.io$|^(www\.)?escorrega\.app$/.test(location.hostname);
 async function loja(corpo) { const c = new AbortController(), t = setTimeout(() => c.abort(), 12000); try { const r = await fetch(SERVIDOR.url + '/functions/v1/loja', { method: corpo ? 'POST' : 'GET', signal: c.signal, headers: { apikey: SERVIDOR.chave, ...(corpo ? { 'Content-Type': 'application/json' } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined }), j = await r.json(); if (!r.ok) throw new Error('rede'); return j; } finally { clearTimeout(t); } }
 let ligada = false; const PEND = 'escorrega.pendentes', le = () => { try { const l = JSON.parse(localStorage.getItem(PEND)); return Array.isArray(l) ? l.slice(-10) : []; } catch { return []; } }, poe = l => { try { localStorage.setItem(PEND, JSON.stringify(l.slice(-10))); } catch {} };
 export const caixa = {

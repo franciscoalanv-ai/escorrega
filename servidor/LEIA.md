@@ -59,3 +59,7 @@ A função `loja` e a tabela `compras` já estão no projeto. Falta a chave do S
 2. No painel do Supabase, em Edge Functions, Secrets, crie `STRIPE_SECRET_KEY` e cole a chave.
 
 A loja sai do "em breve" sozinha. A chave nunca vai para o código, para o GitHub nem para uma conversa. Para desligar, apague o segredo.
+
+## Freio e vigia (`freio.sql`)
+Roda por último. Limita pedidos por endereço de internet, recusa marca impossível no ranking e anota o que barrou. Para ver o diário, no SQL Editor: `select * from guarda.alertas order by id desc limit 50;`
+Para desligar só o freio: `alter role authenticator reset pgrst.db_pre_request; notify pgrst, 'reload config';`
