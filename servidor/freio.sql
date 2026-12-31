@@ -98,3 +98,39 @@ alter default privileges for role postgres in schema public revoke all on sequen
 alter default privileges for role postgres in schema public revoke all on functions from anon, authenticated;
 alter default privileges for role postgres revoke execute on functions from public;
 alter role authenticator set pgrst.db_pre_request = 'guarda.porta'; notify pgrst, 'reload config';
+
+-- Apelido que aparece para os outros: sem ofensa e sem imitar alguém com letra parecida de outro alfabeto
+create table if not exists guarda.palavras (p text primary key, inteira boolean not null default false); alter table guarda.palavras enable row level security; revoke all on guarda.palavras from public, anon, authenticated, service_role;
+-- inteira: só barra se o apelido for exatamente isso (o pedaço aparece em nome normal)
+insert into guarda.palavras (p, inteira) select unnest(string_to_array('caralho,porra,buceta,boceta,xoxota,piroca,punheta,arrombad,fodase,foder,fodido,putaria,putinha,cuzao,cuzinho,vagabunda,piranhuda,merda,bosta,estupr,pedofil,hitler,nazis,suastica,fuck,bitch,pussy,cunt,nigger,nigga,faggot,rapist,porn,whore,asshole,siririca,boquete,gozada,macaconegro', ',')), false on conflict do nothing;
+insert into guarda.palavras (p, inteira) select unnest(string_to_array('cu,shit,puta,puto,pau,rola,pica,xota,foda,corno,cock,dick,slut,rape,nazi,sex,sexo,1488,traveco,retardado', ',')), true on conflict do nothing;
+create or replace function guarda.nome_bom(p text) returns boolean language plpgsql stable security definer set search_path = '' as $$
+declare k text := public.apelido_chave(p); l text; s text;
+begin
+  if p ~ '[A-Za-zÀ-ɏ]' and p ~ '[Ͱ-῿]' then return false; end if; -- mistura de alfabetos: é assim que se copia o nome de outro
+  l := translate(k, '013457@$', 'oieastas'); s := regexp_replace(l, '(.)\1+', '\1', 'g');
+  return not exists (select 1 from guarda.palavras w where case when w.inteira then w.p in (k, l) else position(w.p in k) > 0 or position(w.p in l) > 0 or (w.p !~ '(.)\1' and position(w.p in s) > 0) end);
+end $$;
+create or replace function guarda.nome_confere() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+  if new.apelido is null or guarda.nome_bom(new.apelido) then return new; end if;
+  if tg_table_name = 'jogadores' then new.apelido := null; return new; end if; raise exception 'nome';
+end $$;
+create or replace trigger nome_confere before insert or update of apelido on public.jogadores for each row execute function guarda.nome_confere();
+create or replace trigger nome_confere before insert or update of apelido on public.vagas for each row execute function guarda.nome_confere();
+create or replace trigger nome_confere before insert or update of apelido on public.corridas for each row execute function guarda.nome_confere();
+create or replace function public.apelido_pegar(p_quem uuid, p_apelido text, p_guarda boolean default true) returns text language plpgsql security definer set search_path = '' as $$
+declare v text := btrim(regexp_replace(normalize(coalesce(p_apelido, ''), nfc), '\s+', ' ', 'g')); c text := public.apelido_chave(p_apelido); eu uuid := auth.uid(); r public.apelidos;
+begin
+  if p_quem is null or char_length(v) not between 2 and 14 or v !~ '^[[:alnum:] _.-]+$' or char_length(c) < 2 or not guarda.nome_bom(v) then return 'ruim'; end if;
+  if c in ('escorrega', 'admin', 'administrador', 'suporte', 'moderador', 'oficial', 'anonimo', 'anonymous', 'support') or c ~ '^escorrega(oficial|app|suporte|admin|adm)?$' then return 'ocupado'; end if;
+  if p_guarda then perform pg_advisory_xact_lock(738202, hashtext(c)); end if;
+  select * into r from public.apelidos a where a.chave = c;
+  if found and r.quem <> p_quem and (r.usuario is null or eu is null or r.usuario <> eu) and not (r.usuario is null and r.visto < now() - interval '180 days') then return 'ocupado'; end if;
+  if not p_guarda then return 'ok'; end if;
+  delete from public.apelidos a where a.chave <> c and ((eu is not null and a.usuario = eu) or (a.quem = p_quem and (a.usuario is null or eu is null or a.usuario = eu)));
+  insert into public.apelidos as a (chave, apelido, quem, usuario) values (c, v, p_quem, eu)
+  on conflict (chave) do update set apelido = excluded.apelido, quem = excluded.quem, usuario = coalesce(excluded.usuario, case when a.quem = excluded.quem then a.usuario end), visto = now();
+  return 'ok';
+end $$;
+revoke all on function guarda.nome_bom(text), guarda.nome_confere() from public, anon, authenticated, service_role;

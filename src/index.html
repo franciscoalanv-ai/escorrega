@@ -272,6 +272,7 @@ body.reb #tela{filter:saturate(.45) sepia(.25) contrast(1.08)}body.reb #hud::aft
 #nome.lugar{font-size:clamp(17px,4.6vmin,28px);--o:2px;top:calc(var(--topo) + 112px);transform:translateY(-6px)}#nome.lugar.v{transform:none}#hud .din{font-size:25px}#hud .din::before{width:22px;height:22px}#hud #hv i{transform:scale(.86)}#hud #hv i.x{transform:rotate(-14deg) scale(.74);opacity:.7}body.inv #nome.lugar{top:auto}
 #breu{position:fixed;inset:0;pointer-events:none;opacity:0;background:#070512}
 #escuro.luz{background:radial-gradient(ellipse 74vmin 56vmin at 50% 56%,rgba(255,170,70,.10),transparent 46%,rgba(4,3,14,.66) 84%,#04030e 125%)}#mis:not(.lj) button.pre{background:var(--am);width:100%;color:#1a1836;font-size:16px;min-height:44px}#mis:not(.lj) button.pre *{color:#1a1836}
+#fpar{max-width:min(420px,88vw);font:400 21px/1.2 var(--tit);color:var(--am);text-wrap:balance}#fpar:empty{display:none}#fim .bol{background:#fbf3dc;border-style:dashed}
 </style>
 </head>
 <body>
@@ -294,7 +295,7 @@ body.reb #tela{filter:saturate(.45) sepia(.25) contrast(1.08)}body.reb #hud::aft
 <button class="lig" id="afases"></button></div></div>
 <div id="menu"><div id="topo"><h1 aria-label="Escorrega"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></h1><div class="din" id="cart">0</div></div>
 <div id="painel"><div id="linha"><button class="seta" id="ant"><svg viewBox="0 0 20 20"><path d="M13 3 6 10l7 7"/></svg></button><div><div id="viag"></div><div id="oq" aria-live="polite"></div><div id="desc"></div><div id="est" role="img"></div><button id="bmapa" hidden></button></div><button class="seta" id="seg"><svg viewBox="0 0 20 20"><path d="m7 3 7 7-7 7"/></svg></button></div><div id="mis" hidden></div><div id="pts"></div><button id="testa" hidden></button><button class="go" id="go"></button><div id="abas" role="tablist"><button role="tab" data-a="fases"></button><button role="tab" data-a="modos"></button><button role="tab" data-a="pers"></button><button role="tab" data-a="esc"></button><button role="tab" data-a="passe"></button></div></div></div>
-<div id="fim" role="dialog" aria-labelledby="ftit" inert><h2 id="ftit"></h2><p class="s"></p><div class="metas"></div><small></small><div class="l"></div></div>
+<div id="fim" role="dialog" aria-labelledby="ftit" inert><h2 id="ftit"></h2><p id="fpar"></p><p class="s"></p><div class="metas"></div><small></small><div class="l"></div></div>
 <div id="rank" role="dialog" aria-labelledby="rtit" hidden><h2 id="rtit"></h2><div class="ab"><button id="rhoje"></button><button id="rgeral"></button></div><div id="rlista"></div><div id="rmeu"><input id="rnome" maxlength="14" autocomplete="nickname"><button class="go" id="renv"></button></div><button class="se" id="rfecha"></button></div>
 <div id="foto" role="dialog" hidden><img alt=""><div><button class="go" id="fbaixa"></button><button class="se" id="ffecha"></button></div></div>
 <div id="vitrine" role="dialog" aria-labelledby="vtit" hidden><div id="vtopo"><h2 id="vtit"></h2><p id="vsub"></p><p id="vdata"></p></div>
